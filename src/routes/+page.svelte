@@ -128,7 +128,6 @@
 		quartet: [
 			{ type: 'img', key: 'spiralize', logo: 'logo-spiralize.svg', url: 'https://spiralize.org' },
 			{ type: 'img', key: 'nondualize', logo: 'logo-nondualize.svg', url: 'https://nondualize.org' },
-			{ type: 'img', key: 'communize', logo: 'logo-communize.svg', url: 'https://communize.org' },
 			{	type: 'img',	key: 'universalize',	logo: 'logo-universalize.svg',	url: 'https://universalize.org' }
 		],
 		library: [
