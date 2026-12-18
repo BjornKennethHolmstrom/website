@@ -22,6 +22,7 @@ export const coreTranslations = {
 		navWorkingpapers: 'Working Papers',
   navBooks: 'Books',
   navFrameworks: 'Frameworks',
+  navPoliticalPhilosophyHeart: 'Political Philosophy of the Heart',
   navSystemicOptimization: 'Systemic Optimization',
   navVarietyGap: 'The Variety Gap',
   navEUPilot: 'EU Subsidiarity Protocol',
@@ -488,6 +489,7 @@ export const coreTranslations = {
 		navBlog: 'Blogg',
   navEssays: 'Essäer',  // or 'Manifest'
   navFrameworks: 'Ramverk',
+  navPoliticalPhilosophyHeart: 'Hjärtats politiska filosofi',
   navSystemicOptimization: 'Systemisk optimering',
   navVarietyGap: 'Variationsgapet',
   navEUPilot: 'EU subsidiaritetsprotokoll',

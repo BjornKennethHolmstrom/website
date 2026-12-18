@@ -1,0 +1,158 @@
+[
+  {
+    "slug": "declaration",
+    "title": {
+      "en": "Declaration",
+      "sv": "Deklaration"
+    },
+    "group": "foundation",
+    "description": {
+      "en": "The essence of the philosophy.",
+      "sv": "Filosofins kärna."
+    }
+  },
+  {
+    "slug": "vision",
+    "title": {
+      "en": "The world we are reaching for",
+      "sv": "Världen vi strävar efter"
+    },
+    "group": "foundation",
+    "description": {
+      "en": "A vision of freedom, belonging and wonder.",
+      "sv": "En vision om frihet, tillhörighet och förundran."
+    }
+  },
+  {
+    "slug": "outline",
+    "title": {
+      "en": "Outline and index",
+      "sv": "Översikt och innehåll"
+    },
+    "group": "foundation",
+    "description": {
+      "en": "The foundations and seven guiding principles.",
+      "sv": "Grunden och de sju vägledande principerna."
+    }
+  },
+  {
+    "slug": "integrating-virtues",
+    "title": {
+      "en": "Integrating virtues",
+      "sv": "Att integrera dygder"
+    },
+    "group": "foundation",
+    "description": {
+      "en": "Complementary virtues and their shadows.",
+      "sv": "Kompletterande dygder och deras skuggsidor."
+    }
+  },
+  {
+    "slug": "heart-as-knowing",
+    "title": {
+      "en": "Heart as a way of knowing",
+      "sv": "Hjärtat som ett sätt att förstå"
+    },
+    "group": "foundation",
+    "description": {
+      "en": "Ethical attention, inquiry and openness.",
+      "sv": "Etisk uppmärksamhet, undersökande och öppenhet."
+    }
+  },
+  {
+    "slug": "heart-test",
+    "title": {
+      "en": "The Heart Test",
+      "sv": "Hjärtats sju frågor"
+    },
+    "group": "living",
+    "description": {
+      "en": "Seven questions to examine our actions.",
+      "sv": "Sju frågor för att granska våra handlingar."
+    }
+  },
+  {
+    "slug": "living",
+    "title": {
+      "en": "Living the Philosophy of the Heart",
+      "sv": "Att leva hjärtats filosofi"
+    },
+    "group": "living",
+    "description": {
+      "en": "Invitations for everyday life.",
+      "sv": "Inbjudningar i vardagen."
+    }
+  },
+  {
+    "slug": "cultivating",
+    "title": {
+      "en": "Cultivating the heart",
+      "sv": "Att odla hjärtat"
+    },
+    "group": "living",
+    "description": {
+      "en": "Personal, relational and institutional practices.",
+      "sv": "Personliga, relationella och institutionella sätt att utvecklas."
+    }
+  },
+  {
+    "slug": "anger-conflict-power",
+    "title": {
+      "en": "Anger, conflict and power",
+      "sv": "Ilska, konflikt och makt"
+    },
+    "group": "political",
+    "description": {
+      "en": "Confront harm without dehumanising people.",
+      "sv": "Att möta skada utan att avhumanisera människor."
+    }
+  },
+  {
+    "slug": "values-conflict",
+    "title": {
+      "en": "When Values Conflict",
+      "sv": "När värden står i konflikt"
+    },
+    "group": "political",
+    "description": {
+      "en": "Hard choices and competing needs.",
+      "sv": "Svåra val och motstridiga behov."
+    }
+  },
+  {
+    "slug": "institutional-expression",
+    "title": {
+      "en": "Institutional expression",
+      "sv": "Institutionella uttryck"
+    },
+    "group": "political",
+    "description": {
+      "en": "Possible governance forms and safeguards.",
+      "sv": "Möjliga former för samhällsstyrning och skyddsmekanismer."
+    }
+  },
+  {
+    "slug": "political-organisation",
+    "title": {
+      "en": "The Heart and Political Organisation",
+      "sv": "Hjärtat och politisk organisering"
+    },
+    "group": "political",
+    "description": {
+      "en": "A philosophy that informs action without being owned by a party.",
+      "sv": "En filosofi som vägleder handling utan att tillhöra ett parti."
+    }
+  },
+  {
+    "slug": "introduction",
+    "title": {
+      "en": "An introduction",
+      "sv": "En introduktion"
+    },
+    "group": "resource",
+    "description": {
+      "en": "A concise overview of the philosophy.",
+      "sv": "En kort introduktion till filosofin."
+    }
+  }
+]
