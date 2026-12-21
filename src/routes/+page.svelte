@@ -64,18 +64,24 @@
 	const projects = {
 		systems: [
    {
+     type: 'img',
+     key: 'couplingLab',
+     logo: 'logo-coupling-lab.svg',
+     url: 'https://bjornkennethholmstrom.github.io/coupling-lab/',
+     githubUrl: 'https://github.com/BjornKennethHolmstrom/coupling-lab',
+     badge: 'NEW'
+   },
+   {
 		 	type: 'emoji',
 		 	key: 'coordination',
 		 	emoji: '🌐',
 		 	url: '/coordination-imperative',
-		 	badge: 'NEW'
 		 },
    {
     type: 'emoji',
     key: 'varietyGapFramework',
     emoji: '🔦',
     url: '/variety-gap-framework',
-    badge: 'NEW'
    },
 			{
 				type: 'img',
