@@ -28,12 +28,6 @@
 	 }
  }
 
-	function handleOverlayKeydown(event: KeyboardEvent) {
-		if (event.key === 'Enter' || event.key === ' ') {
-			event.preventDefault();
-			closeMobileMenu();
-		}
-	}
 </script>
 
 <header
@@ -49,7 +43,7 @@
 			</a>
 
 			<!-- Desktop Navigation -->
-			<div class="hidden items-center gap-4 md:flex">
+			<div class="hidden items-center gap-4 xl:flex">
     <div class="group relative">
         <button class="flex items-center gap-1 text-sm font-medium text-[var(--color-page-text)] opacity-70 transition-opacity hover:opacity-100">
             {$t.navFrameworks || 'Frameworks'}
@@ -166,7 +160,7 @@
 				</a>
 				<a
 					href="/contact"
-					class="text-sm font-medium text-[var(--color-page-text)] opacity-70 transition-opacity hover:opacity-100"
+					class="text-sm font-semibold text-[var(--color-page-text)] underline decoration-amber-500 decoration-2 underline-offset-4 transition-colors hover:text-[var(--color-page-accent)]"
 				>
 					{$t.navContact}
 				</a>
@@ -193,7 +187,7 @@
 			<!-- Mobile Menu Button -->
 			<button
 				onclick={() => mobileMenuOpen = !mobileMenuOpen}
-				class="flex flex-col items-center justify-center gap-1 p-2 md:hidden"
+				class="flex flex-col items-center justify-center gap-1 p-2 xl:hidden"
 				aria-label="Toggle menu"
 				aria-expanded={mobileMenuOpen}
 				aria-controls="mobile-menu"
@@ -207,25 +201,16 @@
 
 	<!-- Mobile Menu Overlay -->
 	{#if mobileMenuOpen}
-		<div 
-	   id="mobile-menu"
-	   role="button"
-	   tabindex="0"
-	   aria-label="Close menu"
-	   onclick={closeMobileMenu}
-	   onkeydown={(e) => {
-		   handleOverlayKeydown(e);
-		   e.stopPropagation();
-	   }}
-		>
-  <div 
-	  class="flex h-full flex-col items-center justify-center gap-8"
-	  onclick={(e) => e.stopPropagation()}
-  >
+        <nav id="mobile-menu"
+            class="max-h-[calc(100dvh-4rem)] overflow-y-auto xl:hidden"
+            aria-label={currentLang === 'sv' ? 'Mobilmeny' : 'Mobile menu'}
+        >
+            <div class="flex flex-col items-center justify-center gap-5 px-4 py-6">
     <div class="flex flex-col">
         <button
             class="flex w-full items-center justify-between text-xl font-medium text-[var(--color-page-text)] opacity-70 transition-opacity hover:opacity-100"
             onclick={() => frameworksMobileOpen = !frameworksMobileOpen}
+            aria-expanded={frameworksMobileOpen}
         >
             {$t.navFrameworks || 'Frameworks'}
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform" class:rotate-180={frameworksMobileOpen}><polyline points="6 9 12 15 18 9"/></svg>
@@ -311,6 +296,7 @@
         <button
             class="flex w-full items-center justify-between text-xl font-medium text-[var(--color-page-text)] opacity-70 transition-opacity hover:opacity-100"
             onclick={() => otherMenuOpen = !otherMenuOpen}
+            aria-expanded={otherMenuOpen}
         >
             {$t.navOther || 'Other'}
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform" class:rotate-180={otherMenuOpen}><polyline points="6 9 12 15 18 9"/></svg>
@@ -358,14 +344,14 @@
 				</a>
 				<a
 					href="/contact"
-					class="text-xl font-medium text-[var(--color-page-text)] opacity-70 transition-opacity hover:opacity-100"
+					class="text-xl font-semibold text-[var(--color-page-text)] underline decoration-amber-500 decoration-2 underline-offset-4 transition-colors hover:text-[var(--color-page-accent)]"
 					onclick={closeMobileMenu}
 				>
 					{$t.navContact}
 				</a>
 
 			</div>
-		</div>
+		</nav>
 	{/if}
 </header>
 

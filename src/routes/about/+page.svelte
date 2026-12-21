@@ -1,4 +1,3 @@
-```svelte
 <script lang="ts">
 	import { t } from '$lib/stores/languageStore';
 	import ShareButtons from '$lib/components/ShareButtons.svelte';
@@ -82,6 +81,10 @@
 			>
 				{$t.about.cta_button}
 			</a>
+            <p class="mt-8">{$t.exchange.invitation}</p>
+            <a href="/contact" class="not-prose inline-block font-semibold text-[var(--color-page-text)] underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-[var(--color-page-accent)]">
+                {$t.exchange.cta} →
+            </a>
 		</div>
 	</article>
 
@@ -92,5 +95,3 @@
 		/>
 	</div>
 </section>
-```
-

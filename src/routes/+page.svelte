@@ -574,9 +574,21 @@
     </p>  -->
 
     <!-- Professionell rollbeskrivning -->
-    <p class="text-base text-slate-400">
+    <p class="mx-auto max-w-2xl text-lg leading-relaxed text-slate-300">
         {$t.description}
     </p>
+    <p class="mx-auto mt-6 max-w-xl leading-relaxed text-slate-200">
+        {$t.exchange.invitation}
+    </p>
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="/contact" class="inline-flex items-center gap-2 rounded-md bg-amber-400 px-5 py-3 font-semibold text-slate-950 transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400">
+            {$t.exchange.cta}
+            <span aria-hidden="true">→</span>
+        </a>
+        <a href="#explore" class="inline-flex items-center rounded-md border border-slate-600 px-5 py-3 font-medium text-slate-200 transition-colors hover:border-amber-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400">
+            {$t.exchange.browse}
+        </a>
+    </div>
 		</div>
 	</section>
 
@@ -588,7 +600,7 @@
  </aside>
 
  <!-- Reader's Guide Banner -->
- <section class="bg-[var(--color-page-bg)] border-b border-[var(--color-separator)]">
+ <section id="explore" class="scroll-mt-24 bg-[var(--color-page-bg)] border-b border-[var(--color-separator)]">
    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
      <div class="relative rounded-2xl bg-[var(--color-card-bg)] shadow-sm border border-[var(--color-separator)] p-6 md:p-10 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-6">
        

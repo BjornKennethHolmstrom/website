@@ -10,8 +10,9 @@
 		<div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
 			<a href="https://github.com/BjornKennethHolmstrom" class="hover:underline">GitHub</a>
 			<span>&bull;</span>
-			<span class="opacity-50">Discord</span> <span>&bull;</span>
-			<a href="mailto:bjorn.kenneth.holmstrom@gmail.com" class="hover:underline">E-post</a>
+			<a href="/contact" class="font-medium hover:underline">{$t.navContact}</a>
+			<span>&bull;</span>
+			<a href="mailto:bjorn.kenneth.holmstrom@gmail.com" class="hover:underline">{$t.contact.info.email}</a>
 
 			<span>&bull;</span>
 			<a href="/rss.xml" class="hover:underline">

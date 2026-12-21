@@ -28,7 +28,7 @@ export const coreTranslations = {
   navEUPilot: 'EU Subsidiarity Protocol',
   navAfricaPilot: 'Africa — Informal Trust Ledger',
   navIndiaPilot: 'India — DPI 2.0',
-		navContact: 'Contact',
+		navContact: 'Exchange',
   navAbout: 'About',
   navRSS: 'RSS Feed',
   navOther: 'Other',
@@ -41,7 +41,12 @@ export const coreTranslations = {
 		// Hero
   title: 'Governance, Systems & Consciousness',
   ingress: 'From engineering physics to mysticism, from psychosis to systems design – my journey has taught me that the deepest problems require the integration of the personal, the political and the existential.',
-  description: 'This site collects AI-generated explorations of governance architectures, collective intelligence, societal feedback systems and consciousness development, made from my questions and prompts.',
+  description: 'A personal space for exploring governance, systems, collective intelligence and consciousness through questions, models, software and AI-assisted writing.',
+  exchange: {
+    invitation: 'Have a question, a different perspective, or something you would like to explore together? I welcome an exchange of ideas.',
+    cta: 'Exchange ideas & collaborate',
+    browse: 'Explore writings & projects'
+  },
   help: 'Show welcome guide',
 
   // Reader's Guide
@@ -369,41 +374,64 @@ export const coreTranslations = {
 		// Footer
   ethos: 'Built with open source and respect for your privacy. No trackers. This is my personal hub for organizing work I hope will outlive me. All frameworks and writings are offered to the commons under open licenses.',
   copyright: `© ${new Date().getFullYear()} Björn Kenneth Holmström. Code under MIT; content shared under CC BY-SA 4.0 to the extent it is protected — AI-generated text may not be.`,
-  // Contact page
-		contact: {
-			meta: {
-				title: 'Contact | Björn Kenneth Holmström',
-				description: 'Get in touch with Björn Kenneth Holmström. Share questions, reflections, or feedback.'
-			},
-			hero: {
-				title: 'Get in Touch',
-				subtitle: "Questions, reflections, or a simple 'hello'? I'd love to hear from you."
-			},
-			form: {
-				name: 'Name',
-				namePlaceholder: 'Your name',
-				email: 'Email',
-				emailPlaceholder: 'your.email@example.com',
-				message: 'Message',
-				messagePlaceholder: 'Share your thoughts, questions, or reflections...',
-				submit: 'Send Message',
-				submitting: 'Sending...',
-				successTitle: 'Message Sent!',
-				successMessage: "Thank you for reaching out. I'll get back to you soon.",
-				errorTitle: 'Something went wrong',
-				errorMessage: 'Please try again or email me directly at bjorn.kenneth.holmstrom@gmail.com',
-				sendAnother: 'Send another message',
-				tryAgain: 'Try again'
-			},
-			info: {
-				title: 'Other Ways to Connect',
-				description: "You can also find me here:",
-				github: "GitHub",
-				discord: "Discord (The Butterfly Hub)",
-    soon: "Soon",
-				email: "Email"
-			}
-		},
+  // Exchange and contact
+  contact: {
+    meta: {
+      title: 'Exchange & collaboration | Björn Kenneth Holmström',
+      description: 'An invitation to exchange ideas, share perspectives and explore questions together, freely and without payment.'
+    },
+    hero: {
+      title: 'What could we explore together?',
+      subtitle: 'An invitation to exchange ideas, learn from one another and perhaps create something together.'
+    },
+    introduction: {
+      title: 'Contributing freely',
+      body: 'I spend part of my time exploring questions that interest me, sharing what I discover and creating things that might be useful to others. I would also like this website to be a place where other people’s questions, insights and experiences can meet my own.',
+      second: 'You do not need a finished proposal, specialist knowledge or the same worldview as me. A small observation, a difficult question or a different perspective is as welcome as a larger idea.',
+      cta: 'Write to me'
+    },
+    principles: {
+      title: 'How I would like us to meet',
+      items: [
+        { title: 'Freely', body: 'There is no fee or expectation of anything in return.' },
+        { title: 'As equals', body: 'We can learn from each other without needing to agree.' },
+        { title: 'At our own pace', body: 'Both of us are free to choose whether and how to continue. I cannot promise a response, deadline or outcome.' },
+        { title: 'With care', body: 'Share knowledge openly where appropriate, respect authorship and ask before sharing private contributions.' }
+      ]
+    },
+    ways: {
+      title: 'What might bring us together?',
+      items: [
+        { value: 'Question or idea', title: 'A question or idea', body: 'Something you are curious about, an insight you want to share, or a connection between things that are usually considered separately.' },
+        { value: 'Feedback or different perspective', title: 'A different perspective', body: 'A critique, lived experience, a counterexample or a source that challenges something I have published.' },
+        { value: 'Problem to explore', title: 'A problem to explore', body: 'A social, mathematical or technical puzzle that might benefit from looking at it together from another angle.' },
+        { value: 'Creative or open-source collaboration', title: 'Something to create', body: 'A small experiment, a model, a text, a tool or an open-source project we might enjoy developing together.' }
+      ]
+    },
+    form: {
+      title: 'Let’s start with a message',
+      intro: 'A few words are enough. What is on your mind?',
+      name: 'Name (optional)',
+      namePlaceholder: 'Your name',
+      email: 'Email',
+      emailPlaceholder: 'your.email@example.com',
+      topic: 'What brings you here? (optional)',
+      topicPlaceholder: 'Choose a topic, if you like',
+      topicOther: 'Something else / just saying hello',
+      message: 'Message',
+      messagePlaceholder: 'Tell me a little about your question, idea or perspective…',
+      submit: 'Send message',
+      privacy: 'This form uses Formspree to deliver your message. Please avoid including sensitive personal information. You can also write directly by email.'
+    },
+    info: {
+      title: 'Other ways to connect',
+      description: 'If you prefer, you can write directly or explore the source code and discussions of my public projects.',
+      github: 'GitHub — projects and code',
+      email: 'Email',
+      direct: 'Write an email',
+      note: 'This is a personal, non-commercial invitation to explore together, not a booking form for professional services.'
+    }
+  },
   welcomeModal: {
     title: 'Welcome!',
     subtitle: 'This website holds many dimensions – here are three paths in, depending on what you seek.',
@@ -500,7 +528,7 @@ export const coreTranslations = {
   navReports: 'Rapporter',
 		navWorkingpapers: 'Arbetsdokument',
   navBooks: 'Böcker',
-		navContact: 'Kontakt',
+		navContact: 'Utbyte',
   navAbout: 'Om',
   navRSS: 'RSS-flöde',
   navOther: 'Övrigt',
@@ -513,7 +541,12 @@ export const coreTranslations = {
 		// Hero
   title: 'Samhällsstyrning, system och medvetande',
 		ingress: 'Från teknisk fysik till mystik, från psykos till systemdesign – min resa har lärt mig att de djupaste problemen kräver integration av det personliga, det politiska och det existentiella.',
-  description: 'Här samlas AI-genererade utforskningar av styrningsarkitekturer, kollektiv intelligens, samhälleliga återkopplingssystem och medvetandeutveckling, skapade utifrån mina frågor och instruktioner.',
+  description: 'En personlig plats för att utforska samhällsstyrning, system, kollektiv intelligens och medvetande genom frågor, modeller, mjukvara och AI-assisterade texter.',
+  exchange: {
+    invitation: 'Har du en fråga, ett annat perspektiv eller något du skulle vilja utforska tillsammans? Jag välkomnar ett utbyte av idéer.',
+    cta: 'Utbyt idéer och samarbeta',
+    browse: 'Utforska texter och projekt'
+  },
   help: 'Visa vägledning',
 
   // Reader's Guide
@@ -841,41 +874,64 @@ export const coreTranslations = {
 		// Footer
 		ethos: 'Byggt med öppen källkod och respekt för din integritet. Inga spårare. Detta är min personliga knutpunkt för att organisera arbete som jag hoppas kommer att överleva mig. Alla ramverk och texter erbjuds till allmänheten under öppna licenser.',
 		copyright: `© ${new Date().getFullYear()} Björn Kenneth Holmström. Kod under MIT; innehåll delas under CC BY-SA 4.0 i den mån det är skyddat – AI-genererad text är det kanske inte.`,
-  // Contact page
-		contact: {
-			meta: {
-				title: 'Kontakt | Björn Kenneth Holmström',
-				description: 'Kontakta Björn Kenneth Holmström. Dela frågor, reflektioner eller feedback.'
-			},
-			hero: {
-				title: 'Hör av dig',
-				subtitle: "Frågor, reflektioner, eller ett enkelt 'hej'? Jag vill gärna höra från dig."
-			},
-			form: {
-				name: 'Namn',
-				namePlaceholder: 'Ditt namn',
-				email: 'E-post',
-				emailPlaceholder: 'din.epost@exempel.se',
-				message: 'Meddelande',
-				messagePlaceholder: 'Dela dina tankar, frågor eller reflektioner...',
-				submit: 'Skicka meddelande',
-				submitting: 'Skickar...',
-				successTitle: 'Meddelande skickat!',
-				successMessage: 'Tack för att du hörde av dig. Jag återkommer snart.',
-				errorTitle: 'Något gick fel',
-				errorMessage: 'Försök igen eller mejla mig direkt på bjorn.kenneth.holmstrom@gmail.com',
-				sendAnother: 'Skicka ett till meddelande',
-				tryAgain: 'Försök igen'
-			},
-			info: {
-				title: 'Andra sätt att nå mig',
-				description: "Du kan också hitta mig här:",
-				github: "GitHub",
-				discord: "Discord (The Butterfly Hub)",
-    soon: "Snart",
-				email: "E-post"
-			}
-		},
+  // Utbyte och kontakt
+  contact: {
+    meta: {
+      title: 'Utbyte och samarbete | Björn Kenneth Holmström',
+      description: 'En inbjudan till att utbyta idéer, dela perspektiv och utforska frågor tillsammans, frivilligt och utan betalning.'
+    },
+    hero: {
+      title: 'Vad skulle vi kunna utforska tillsammans?',
+      subtitle: 'En inbjudan till att utbyta idéer, lära av varandra och kanske skapa något tillsammans.'
+    },
+    introduction: {
+      title: 'Att bidra i frihet',
+      body: 'Min sysselsättning är att utforska frågor som intresserar mig, dela med mig av det jag upptäcker och skapa sådant som kanske kan vara till nytta för andra. Jag skulle också vilja att den här webbplatsen blir en plats där andras frågor, insikter och erfarenheter kan möta mina egna.',
+      second: 'Du behöver inte ha ett färdigt förslag, särskilda förkunskaper eller dela min världsbild. En liten iakttagelse, en svår fråga eller ett annat perspektiv är lika välkommet som en större idé.',
+      cta: 'Skriv till mig'
+    },
+    principles: {
+      title: 'Hur jag skulle vilja att vi möts',
+      items: [
+        { title: 'Frivilligt', body: 'Det kostar ingenting och det finns inga förväntningar på en motprestation.' },
+        { title: 'Som jämlikar', body: 'Vi kan lära av varandra utan att behöva vara överens.' },
+        { title: 'I vår egen takt', body: 'Vi är båda fria att välja om och hur vi vill fortsätta. Jag kan inte lova svar, en tidsplan eller ett visst resultat.' },
+        { title: 'Med omsorg', body: 'Dela kunskap öppet när det är lämpligt, respektera upphovspersoner och fråga innan privata bidrag delas vidare.' }
+      ]
+    },
+    ways: {
+      title: 'Vad skulle kunna föra oss samman?',
+      items: [
+        { value: 'Question or idea', title: 'En fråga eller idé', body: 'Något du är nyfiken på, en insikt du vill dela eller ett samband mellan sådant som vanligtvis betraktas var för sig.' },
+        { value: 'Feedback or different perspective', title: 'Ett annat perspektiv', body: 'Kritik, en levd erfarenhet, ett motexempel eller en källa som utmanar något jag har publicerat.' },
+        { value: 'Problem to explore', title: 'Ett problem att utforska', body: 'En samhällelig, matematisk eller teknisk fråga som vi kanske kan belysa tillsammans från en annan vinkel.' },
+        { value: 'Creative or open-source collaboration', title: 'Något att skapa', body: 'Ett litet experiment, en modell, en text, ett verktyg eller ett projekt med öppen källkod som vi skulle tycka om att utveckla tillsammans.' }
+      ]
+    },
+    form: {
+      title: 'Vi kan börja med ett meddelande',
+      intro: 'Några ord räcker. Vad funderar du på?',
+      name: 'Namn (frivilligt)',
+      namePlaceholder: 'Ditt namn',
+      email: 'E-post',
+      emailPlaceholder: 'din.epost@exempel.se',
+      topic: 'Vad för dig hit? (frivilligt)',
+      topicPlaceholder: 'Välj ett ämne om du vill',
+      topicOther: 'Något annat / bara säga hej',
+      message: 'Meddelande',
+      messagePlaceholder: 'Berätta lite om din fråga, idé eller ditt perspektiv…',
+      submit: 'Skicka meddelande',
+      privacy: 'Formuläret använder Formspree för att förmedla ditt meddelande. Undvik gärna att lämna känsliga personuppgifter. Du kan också skriva direkt via e-post.'
+    },
+    info: {
+      title: 'Andra sätt att få kontakt',
+      description: 'Om du föredrar det kan du skriva direkt eller utforska källkoden och diskussionerna i mina publika projekt.',
+      github: 'GitHub – projekt och kod',
+      email: 'E-post',
+      direct: 'Skriv ett mejl',
+      note: 'Det här är en personlig, icke-kommersiell inbjudan till gemensamt utforskande, inte en bokning av professionella tjänster.'
+    }
+  },
   welcomeModal: {
     title: 'Välkommen!',
     subtitle: 'Den här webbplatsen rymmer många dimensioner – här är tre ingångar, beroende på vad du söker.',
