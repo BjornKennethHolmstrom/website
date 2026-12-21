@@ -129,7 +129,7 @@
 		awareness: [
 			{ type: 'img', key: 'spiralize', logo: 'logo-spiralize.svg', url: 'https://spiralize.org' },
 			{ type: 'img', key: 'nondualize', logo: 'logo-nondualize.svg', url: 'https://nondualize.org' },
-			{ type: 'emoji', key: 'communize', emoji: '🤝', url: 'https://globalgovernanceframeworks.github.io/Communize/' },
+			{ type: 'img', key: 'communize', logo: 'logo-communize.svg', url: 'https://globalgovernanceframeworks.github.io/Communize/' },
 			{	type: 'img',	key: 'universalize',	logo: 'logo-universalize.svg',	url: 'https://universalize.org' }
 		] as const,
 		library: [
