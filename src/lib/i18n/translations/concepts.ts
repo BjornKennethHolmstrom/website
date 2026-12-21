@@ -5,16 +5,15 @@ export const conceptsTranslations = {
 		concepts: {
 			meta: {
 				title: 'Concepts & Lab | Björn Kenneth Holmström',
-				description: 'An exploration of conceptual projects, software ideas, and future experiments.'
+				description: 'A collection of conceptual projects, software ideas, and creative explorations — not a development roadmap.'
 			},
 			hero: {
 				title: 'Concepts & Lab',
-				subtitle: 'An exploration of conceptual projects, software ideas, and future experiments.'
+				subtitle: 'A collection of conceptual projects, software ideas, and creative explorations — not a development roadmap.'
 			},
 			categories: {
 				default: 'Conceptual Projects',
-				bkh: 'BKH Software Aligned',
-				upcoming: 'Upcoming'
+				bkh: 'BKH Software Aligned'
 			},
 
 			// --- Default Concepts ---
@@ -86,10 +85,10 @@ export const conceptsTranslations = {
 				tagline: 'Mathematical Optimization With End-user Devices.'
 			},
 
-			// --- Upcoming ---
+			// --- Game concept ---
 			HeaRTS: {
 				title: 'HeaRTS',
-				tagline: 'A forthcoming conceptual game project.'
+				tagline: 'A game concept, with no planned release.'
 			}
 		}
 	},
@@ -97,16 +96,15 @@ export const conceptsTranslations = {
   concepts: {
    meta: {
        title: 'Koncept & labb | Björn Kenneth Holmström',
-       description: 'En utforskning av konceptuella projekt, mjukvaruidéer och framtida experiment.'
+       description: 'En samling konceptuella projekt, mjukvaruidéer och kreativa utforskanden – inte en utvecklingsplan.'
    },
    hero: {
        title: 'Koncept & labb',
-       subtitle: 'En utforskning av konceptuella projekt, mjukvaruidéer och framtida experiment.'
+       subtitle: 'En samling konceptuella projekt, mjukvaruidéer och kreativa utforskanden – inte en utvecklingsplan.'
    },
    categories: {
        default: 'Konceptuella projekt',
-       bkh: 'BKH mjukvaruanpassade',
-       upcoming: 'Kommande'
+       bkh: 'BKH mjukvaruanpassade'
    },
 
    // --- Standardkoncept ---
@@ -178,10 +176,10 @@ export const conceptsTranslations = {
        tagline: 'Matematisk optimering med slutanvändarenheter.'
    },
 
-   // --- Kommande ---
+   // --- Spelkoncept ---
    HeaRTS: {
        title: 'HeaRTS',
-       tagline: 'Ett kommande konceptuellt spelprojekt.'
+       tagline: 'Ett spelkoncept utan planerad lansering.'
    }
   }
 	}

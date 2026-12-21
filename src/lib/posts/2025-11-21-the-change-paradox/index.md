@@ -627,7 +627,7 @@ This essay is designed to spark dialogue across the developmental spectrum. I'd 
 
 **Further Resources:**
 - [Spiralize](https://spiralize.org) - Interactive tools for exploring Spiral Dynamics and developmental psychology
-- [Communize](https://communize.org) - Practical guides for building community resilience and shared infrastructure
+- [Communize](https://globalgovernanceframeworks.github.io/Communize/) - Practical guides for building community resilience and shared infrastructure
 
 ---
 

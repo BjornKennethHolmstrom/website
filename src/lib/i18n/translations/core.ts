@@ -47,7 +47,7 @@ export const coreTranslations = {
     cta: 'Exchange ideas & collaborate',
     browse: 'Explore writings & projects'
   },
-  help: 'Show welcome guide',
+  help: 'Open the site guide',
 
   // Reader's Guide
   readerGuideBannerBadge: "NEW",
@@ -58,7 +58,7 @@ export const coreTranslations = {
 
 		// Clusters
 		clusterSystems: 'Planetary & Societal Systems',
-		clusterQuartet: 'The Awareness Quartet',
+		clusterAwareness: 'The Awareness Quartet',
   clusterPersonal: 'Personal Spaces & Labs',
 		clusterLibrary: 'Writings & Research',
   clusterArchitecture: 'Open Source Architectures',
@@ -296,8 +296,8 @@ export const coreTranslations = {
 		spiralizeTagline: 'Explore Spiral Dynamics and consciousness development.',
 		nondualizeTitle: 'Nondualize.org',
 		nondualizeTagline: 'Explore non-dual awareness and the nature of consciousness.',
-		communizeTitle: 'Communize.org',
-		communizeTagline: 'Explore community building and the creation of commons.',
+		communizeTitle: 'Communize',
+		communizeTagline: 'Explore community building, belonging and the creation of commons.',
 		universalizeTitle: 'Universalize.org',
 		universalizeTagline: 'Explore universal perspective and cosmic responsibility.',
 		spiritualizedTitle: 'Spiritualized.org',
@@ -433,45 +433,44 @@ export const coreTranslations = {
     }
   },
   welcomeModal: {
-    title: 'Welcome!',
-    subtitle: 'This website holds many dimensions – here are three paths in, depending on what you seek.',
-    close: 'Close',
-    goToHomepage: 'Go to homepage',
-    dontShowAgain: 'Don\'t show this again',
+    trigger: 'Guide',
+    title: 'Where would you like to begin?',
+    subtitle: 'Choose a path into the writings, projects and explorations on this site.',
+    close: 'Close guide',
+    exchangeTitle: 'Bring your own questions',
+    exchangeDescription: 'Share an idea, challenge a perspective, or explore something together — freely and at our own pace.',
+    exchangeCta: 'Exchange & collaborate',
     categories: {
-      systems: {
-        title: 'Systems Thinker & Changemaker',
-        quote: '"I want to understand how we can redesign society\'s fundamental structures."',
-        links: {
-          coordination: 'The Coordination Imperative',
-          varietyGapFramework: 'The Variety Gap',
-          reports: 'Reports',
-          workingpapers: 'Working papers',
-          subsidiarity: 'Swedish Subsidiarity',
-          ggf: 'Global Governance Frameworks',
-          fjaril: 'Fjärilspartiet'
-        }
-      },
-      spiritual: {
-        title: 'Spiritual Seeker',
-        quote: '"I\'m curious about meditation, awakening, and non-duality."',
-        links: {
-          spiritualized: 'Spiritualized.org',
-          poems: 'Poems',
-          enlightenment: 'Enlightenment',
-          nondualize: 'Nondualize.org'
-        }
-      },
-      creative: {
-        title: 'Creative Soul',
-        quote: '"I want to see your art, music, and personal projects."',
-        links: {
-          art: 'Art gallery',
-          music: 'Music',
-          photography: 'Photography',
-          minecraft: 'Minecraft worlds'
-        }
-      }
+      reading: { title: 'Read & investigate', description: 'From accessible syntheses and reflections to more detailed investigations and working papers.' },
+      systems: { title: 'Governance & societal transformation', description: 'Explore how institutions, coordination and the underlying structures of society could evolve.' },
+      consciousness: { title: 'Consciousness & perspectives', description: 'Explore meaning, awareness, human development, belonging, non-duality and our place in the whole.' },
+      creating: { title: 'Create & experiment', description: 'Discover art, music, tools, simulations and ideas that might become something new.' }
+    },
+    links: {
+      readerGuide: 'Reader’s Guide',
+      essays: 'Essays',
+      workingPapers: 'Working papers',
+      reports: 'Country & institutional reports',
+      books: 'Books',
+      blog: 'Blog',
+      heart: 'Political Philosophy of the Heart',
+      systemicOptimization: 'Systemic Optimization',
+      varietyGap: 'The Variety Gap',
+      coordination: 'The Coordination Imperative',
+      ggf: 'Global Governance Frameworks',
+      subsidiarity: 'Swedish Subsidiarity',
+      fjarilspartiet: 'Fjärilspartiet',
+      spiralize: 'Spiralize',
+      nondualize: 'Nondualize',
+      communize: 'Communize',
+      universalize: 'Universalize',
+      spiritualized: 'Spiritualized',
+      enlightenment: 'Reflections on enlightenment',
+      creations: 'Art, music & other creations',
+      apps: 'Apps & tools',
+      concepts: 'Concepts & ideas',
+      simulator: 'Governance Simulator',
+      mycel: 'Mycel'
     }
   },
   archive: {
@@ -547,7 +546,7 @@ export const coreTranslations = {
     cta: 'Utbyt idéer och samarbeta',
     browse: 'Utforska texter och projekt'
   },
-  help: 'Visa vägledning',
+  help: 'Öppna webbplatsguiden',
 
   // Reader's Guide
   readerGuideBannerBadge: "NYHET",
@@ -558,7 +557,7 @@ export const coreTranslations = {
 
 		// Clusters
 		clusterSystems: 'Planetära och samhälleliga system',
-		clusterQuartet: 'Medvetandets kvartett',
+		clusterAwareness: 'Medvetandets kvartett',
   clusterPersonal: 'Personliga rum och labb',
 		clusterLibrary: 'Skrifter och forskning',
   clusterArchitecture: 'Öppen källkodsarkitektur',
@@ -795,8 +794,8 @@ export const coreTranslations = {
 		spiralizeTagline: 'Utforska Spiral Dynamics och medvetandeutveckling.',
 		nondualizeTitle: 'Nondualize.org',
 		nondualizeTagline: 'Utforska icke-dualitet och medvetandets natur.',
-		communizeTitle: 'Communize.org',
-		communizeTagline: 'Utforska gemenskap och skapandet av allmänningar.',
+		communizeTitle: 'Communize',
+		communizeTagline: 'Utforska gemenskapsbyggande, tillhörighet och skapandet av allmänningar.',
 		universalizeTitle: 'Universalize.org',
 		universalizeTagline: 'Utforska universellt perspektiv och kosmiskt ansvar.',
 		spiritualizedTitle: 'Spiritualized.org',
@@ -933,45 +932,44 @@ export const coreTranslations = {
     }
   },
   welcomeModal: {
-    title: 'Välkommen!',
-    subtitle: 'Den här webbplatsen rymmer många dimensioner – här är tre ingångar, beroende på vad du söker.',
-    close: 'Stäng',
-    goToHomepage: 'Gå till startsidan',
-    dontShowAgain: 'Visa inte detta igen',
+    trigger: 'Guide',
+    title: 'Var vill du börja?',
+    subtitle: 'Välj en ingång till webbplatsens texter, projekt och utforskanden.',
+    close: 'Stäng guiden',
+    exchangeTitle: 'Ta med dina egna frågor',
+    exchangeDescription: 'Dela en idé, utmana ett perspektiv eller utforska något tillsammans – frivilligt och i vår egen takt.',
+    exchangeCta: 'Utbyte och samarbete',
     categories: {
-      systems: {
-        title: 'Systemtänkare & samhällsförändrare',
-        quote: '"Jag vill förstå hur vi kan designa om samhällets grundläggande strukturer."',
-        links: {
-          coordination: 'The Coordination Imperative',
-          varietyGapFramework: 'Variationsgapet',
-          reports: 'Rapporter',
-          workingpapers: 'Arbetsdokument',
-          subsidiarity: 'Svensk Subsidiaritet',
-          ggf: 'Global Governance Frameworks',
-          fjaril: 'Fjärilspartiet'
-        }
-      },
-      spiritual: {
-        title: 'Andligt sökande',
-        quote: '"Jag är nyfiken på meditation, uppvaknande och icke-dualitet."',
-        links: {
-          spiritualized: 'Spiritualized.org',
-          poems: 'Dikter',
-          enlightenment: 'Upplysning',
-          nondualize: 'Nondualize.org'
-        }
-      },
-      creative: {
-        title: 'Kreativ själ',
-        quote: '"Jag vill se dina konstverk, musik och personliga projekt."',
-        links: {
-          art: 'Konstgalleri',
-          music: 'Musik',
-          photography: 'Fotografi',
-          minecraft: 'Minecraft-världar'
-        }
-      }
+      reading: { title: 'Läsa och undersöka', description: 'Från lättillgängliga synteser och reflektioner till mer ingående undersökningar och arbetsdokument.' },
+      systems: { title: 'Samhällsstyrning och samhällsomvandling', description: 'Utforska hur institutioner, samordning och samhällets grundläggande strukturer kan utvecklas.' },
+      consciousness: { title: 'Medvetande och perspektiv', description: 'Utforska mening, medvetenhet, mänsklig utveckling, tillhörighet, icke-dualitet och vår plats i helheten.' },
+      creating: { title: 'Skapa och experimentera', description: 'Upptäck konst, musik, verktyg, simuleringar och idéer som kanske blir något nytt.' }
+    },
+    links: {
+      readerGuide: 'Läsguide',
+      essays: 'Essäer',
+      workingPapers: 'Arbetsdokument',
+      reports: 'Land- och institutionsrapporter',
+      books: 'Böcker',
+      blog: 'Blogg',
+      heart: 'Hjärtats politiska filosofi',
+      systemicOptimization: 'Systemisk optimering',
+      varietyGap: 'Variationsgapet',
+      coordination: 'The Coordination Imperative',
+      ggf: 'Global Governance Frameworks',
+      subsidiarity: 'Svensk Subsidiaritet',
+      fjarilspartiet: 'Fjärilspartiet',
+      spiralize: 'Spiralize',
+      nondualize: 'Nondualize',
+      communize: 'Communize',
+      universalize: 'Universalize',
+      spiritualized: 'Spiritualized',
+      enlightenment: 'Reflektioner kring upplysning',
+      creations: 'Konst, musik och andra skapelser',
+      apps: 'Appar och verktyg',
+      concepts: 'Koncept och idéer',
+      simulator: 'Styrningssimulator',
+      mycel: 'Mycel'
     }
   },
   archive: {
