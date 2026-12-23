@@ -8,7 +8,7 @@ The principles are not a blueprint. The appropriate legitimacy strategy for any 
 
 ## 6.1 Transparency by Default—Within Functional Bounds
 
-The transparency trap of Section 3.2 demonstrates that suppressing observation channels to maintain apparent L is a strategy with a mathematically inevitable catastrophic termination. The only sustainable strategy is the opposite: transparency by default.
+The transparency trap of Section 3.2 demonstrates that suppressing observation channels to maintain apparent L is a strategy that tends to end in a deeper fall than honesty would have caused. The only sustainable strategy is the opposite: transparency by default.
 
 Transparency by default means that governance information—statistics, performance metrics, policy analyses, evaluation reports—should be publicly accessible unless there is a specific, legitimate, and bounded reason for confidentiality. The burden of proof falls on those who would restrict access, not on those who would provide it. The default is openness; secrecy is the exception that must be justified.
 
@@ -67,7 +67,7 @@ A controller that does not measure its own L is operating open-loop on the param
 
 ## 6.4 Circuit-Breaker Mechanisms
 
-When L breaches a critical threshold—L_crit, the point below which the legitimacy trap becomes self-reinforcing—the controller's normal operating logic becomes counterproductive. Ambitious interventions fail because actuation is depleted; the failures further reduce L. The controller is in a region of the state space where the only sustainable strategy is to reduce ambition, increase transparency, and rebuild L before attempting large-scale action. But the controller in the low-L regime is also subject to political pressure to *act*—to solve the problems that the depleted L prevents it from solving.
+When L breaches a critical threshold—L_crit, the point below which the legitimacy trap becomes self-reinforcing, where such a point exists (Section 2.4)—the controller's normal operating logic becomes counterproductive. Ambitious interventions fail because actuation is depleted; the failures further reduce L. The controller is in a region of the state space where the only sustainable strategy is to reduce ambition, increase transparency, and rebuild L before attempting large-scale action. But the controller in the low-L regime is also subject to political pressure to *act*—to solve the problems that the depleted L prevents it from solving.
 
 The circuit-breaker mechanism is a structural device that interrupts this dynamic. When L falls below a pre-specified threshold, certain classes of decision are automatically paused, transferred, or subjected to heightened scrutiny. The circuit-breaker prevents the controller from destroying its remaining legitimacy through continued action on a corrupted signal.
 

@@ -8,7 +8,7 @@ Principerna är ingen ritning. Den lämpliga legitimitetsstrategin för en speci
 
 ## 6.1 Transparens som standard — inom funktionella gränser
 
-Transparensfällan i Avsnitt 3.2 demonstrerar att undertryckande av observationskanaler för att upprätthålla skenbar L är en strategi med en matematiskt oundviklig katastrofal avslutning. Den enda hållbara strategin är den motsatta: transparens som standard.
+Transparensfällan i Avsnitt 3.2 demonstrerar att undertryckande av observationskanaler för att upprätthålla skenbar L är en strategi som tenderar att sluta i ett djupare fall än ärlighet skulle ha orsakat. Den enda hållbara strategin är den motsatta: transparens som standard.
 
 Transparens som standard innebär att styrningsinformation — statistik, prestationsmått, policyanalyser, utvärderingsrapporter — bör vara offentligt tillgänglig såvida det inte finns ett specifikt, legitimt och avgränsat skäl för sekretess. Bevisbördan faller på dem som skulle begränsa tillgången, inte på dem som skulle tillhandahålla den. Standard är öppenhet; sekretess är det undantag som måste rättfärdigas.
 
@@ -54,7 +54,7 @@ En regulator som inte mäter sitt eget L opererar i öppen slinga på den parame
 
 ## 6.4 Strömbrytarmekanismer
 
-När L överskrider en kritisk tröskel — L_krit, den punkt under vilken legitimitetsfällan blir självförstärkande — blir regulatorns normala operativa logik kontraproduktiv. Ambitiösa interventioner misslyckas eftersom aktiveringen är utarmad; misslyckandena minskar L ytterligare. Regulatorn befinner sig i en region av tillståndsrymden där den enda hållbara strategin är att minska ambitionen, öka transparensen och återuppbygga L innan storskalig handling försöks. Men regulatorn i låg-L-regimen är också underkastad politiskt tryck att *agera* — att lösa de problem som det utarmade L förhindrar den från att lösa.
+När L underskrider en kritisk tröskel — L_krit, den punkt under vilken legitimitetsfällan blir självförstärkande, där en sådan punkt finns (Avsnitt 2.4) — blir regulatorns normala operativa logik kontraproduktiv. Ambitiösa interventioner misslyckas eftersom aktiveringen är utarmad; misslyckandena minskar L ytterligare. Regulatorn befinner sig i en region av tillståndsrymden där den enda hållbara strategin är att minska ambitionen, öka transparensen och återuppbygga L innan storskalig handling försöks. Men regulatorn i låg-L-regimen är också underkastad politiskt tryck att *agera* — att lösa de problem som det utarmade L förhindrar den från att lösa.
 
 Strömbrytarmekanismen är en strukturell anordning som avbryter denna dynamik. När L faller under ett förspecificerat tröskelvärde pausas, överförs eller underkastas vissa klasser av beslut automatiskt förhöjd granskning. Strömbrytaren förhindrar regulatorn från att förstöra sin återstående legitimitet genom fortsatt handling på en korrumperad signal.
 

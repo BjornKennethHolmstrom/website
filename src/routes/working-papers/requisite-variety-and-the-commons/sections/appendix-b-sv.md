@@ -17,7 +17,8 @@ Lagringsplatsen innehåller nu sex simulatorversioner:
 | `paper_i_multinode_unadjusted.py` | Artikel I | v3 med instabil förstärkning — instabilitetsdemo |
 | `paper_ii_fractal_multiscale.py` | Artikel II | Flerskalig störning, tre arkitekturer |
 | `paper_iii_representation_observability.py` | Artikel III | Representationskedjans observerbarhet, fyra arkitekturer |
-| `paper_iv_commons_requisite_variety.py` | Artikel IV | Styrning av allmänningar, erforderlig variation, fem arkitekturer |
+| `paper_iv_commons_requisite_variety.py` | Artikel IV | Styrning av allmänningar, fem arkitekturer (som publicerat) |
+| `paper_iv_corrected_comparison.py` | Artikel IV | Rättad jämförelse: andelar, och information under en gemensam regel |
 
 ## Reproducera resultaten
 
@@ -29,7 +30,13 @@ python paper_iv_commons_requisite_variety.py
 
 ```
 
-Simuleringen är seedad (`numpy.random.default_rng(seed=42)`). Standardparametrarna reproducerar exakt figur 1 och den kvantitativa sammanfattningstabellen i del III.
+Simuleringen är seedad (`numpy.random.default_rng(seed=42)`). Standardparametrarna reproducerar exakt figur 1 och de publicerade kolumnerna i tabellen i del 3.
+
+Den rättade jämförelsen (figur 2 och den andra tabellen) har ett eget skript som bara behöver NumPy och Matplotlib och körs på några sekunder:
+
+```bash
+python paper_iv_corrected_comparison.py
+```
 
 ## Viktiga arkitektoniska skillnader från v5
 
@@ -37,33 +44,35 @@ v6 är en strukturell avvikelse från v5:s modell för preferensöverföring. D�
 
 **Resurstillståndets rymd.** Istället för medborgarnas preferensvektorer är tillståndet ett resursbestånd på 12 områden som utvecklas under logistisk tillväxt med diffusion, flerskaliga störningar och utvinning av 20 användargrupper.
 
-**Observationskanal.** Funktionen `observe_resource` implementerar fördröjd, möjligen aggregerad och möjligen brusig observation av resurstillståndet. Arkitektur B observerar med en 12-stegs fördröjning; E observerar med en 1-stegs fördröjning och får direkt åtkomst till den långsamma signalen för bärkraft.
+**Observationskanal.** Funktionen `observe_resource` returnerar det nuvarande totala beståndet med brus. Den beräknar en fördröjd tidpunkt (`t_obs`) men använder den inte. För Arkitektur E returnerar den också den långsamma signalen för bärkraft, som `compute_extraction` inte använder.
 
 **Utvinningsbeslut.** Funktionen `compute_extraction` implementerar fem kvalitativt olika utvinningslogiker: obegränsad individuell optimering (A), kvotefterlevnad under årlig undersökning (B), prisresponsiv utvinning (C), efterlevnad av samhällsregler med graderade sanktioner (D), och säsongsanpassad utvinning med starkt socialt ansvarsutkrävande (E).
 
-**Flerskaliga störningar.** Funktionen `carrying_capacity` genererar hela trebands-störningsmiljön. Den långsamma trenden är endast observerbar för Arkitektur E, som har `slow_signal=True`.
+**Flerskaliga störningar.** Funktionen `carrying_capacity` genererar hela trebands-störningsmiljön. Den långsamma komponenten är en cykel, inte en trend.
 
 **Rumslig dynamik.** Områdenas anslutningsbarhet genereras av `generate_patch_connectivity`, som skapar en bandad diffusionsmatris. Utvinning allokeras över områden proportionellt mot det aktuella beståndet.
 
 ## Ändra parametrarna
 
-**Magnitud för den långsamma trenden.** Att öka `SLOW_AMP` (standard 20) gör årtiondets nedgång i bärkraft större, vilket ökar prestandagapet mellan E och D. Gapet mellan B och A breddas också, eftersom en större långsam trend innebär att B:s fördröjda kvoter ligger längre efter de aktuella förhållandena.
+Den första versionen beskrev vad som skulle hända när parametrarna ändrades. Påståendena nedan kommer från att den publicerade koden har körts 100 gånger för varje ändring.
 
-**Observationsfördröjning (Arkitektur B).** Att minska `obs_lag` från 12 till 6 förbättrar avsevärt B:s prestanda. Detta utforskar frågan: vid vilken observationsfrekvens blir statlig förvaltning gynnsam snarare än skadlig? Övergångspunkten är arkitektoniskt informativ.
+**Den långsamma cykelns storlek.** Att öka `SLOW_AMP` från 20 till 30 höjer kollapserna för både D (från 8 % till 12 %) och E (från 7 % till 10 %). Gapet mellan E och D vidgas inte, och inte heller gapet mellan B och A.
 
-**Sanktioneringsstyrka.** Att minska D:s och E:s sanktioneringsparametrar mot A:s och B:s nivåer avslöjar hur stor del av prestandafördelen hos gemensamhetsförvaltningen som kan tillskrivas sanktionering kontra enbart observationsdimensionalitet. Svaret är att merparten av fördelen kvarstår även med svag sanktionering, vilket bekräftar att observationsdimensionalitet är den primära drivkraften.
+**Observationsfördröjning (Arkitektur B).** Att ändra `obs_lag` påverkar inget resultat, eftersom fördröjningen inte används. `paper_iv_corrected_comparison.py` har en fördröjning som fungerar.
 
-**Kollapströskel.** Att öka θ från 0.20 till 0.35 gör en kollaps lättare att utlösa och förskjuter alla arkitekturers kollapsrisk uppåt. Den relativa rangordningen bevaras, men de absoluta gapen förändras.
+**Sanktioneringsstyrka.** Att minska D:s sanktionering från 0,8 till 0,3 höjer dess andel månader i kollaps från 8 % till 31 %, och utan sanktionering blir den 49 %. Sanktioneringen är en stor del av D:s fördel i denna modell. För E har parametern ingen effekt.
+
+**Kollapströskel.** Att öka θ från 0,20 till 0,35 höjer kollapserna till omkring 75 % av månaderna för D och E och till 90 % eller mer för de andra. Rangordningen bevaras.
 
 **Antal användare (N_users).** Att öka N_users samtidigt som resursparametrarna hålls konstanta höjer utvinningstrycket över alla arkitekturer. Detta utforskar problemet med styrning av allmänningar under befolkningstillväxt — en betydande utvidgning till den verkliga världen som inte modellerats i grundsimuleringen.
 
 ## Utöka modellen
 
-**Hysteres och regimskiften.** Att ersätta logistisk tillväxt med en bistabil dynamikmodell (t.ex. en dubbelbrunnspotential i beståndsrymden) skulle testa om prestandarangordningen bevaras när kollaps får irreversibla konsekvenser. Förutsägelsen: gapet mellan E och alla andra arkitekturer breddas avsevärt, eftersom den medvetenhet om långsamma variabler som endast E har är precis det som möjliggör tidiga ingripanden innan tröskeln korsas.
+**Hysteres och regimskiften.** Att ersätta logistisk tillväxt med en bistabil dynamikmodell (t.ex. en dubbelbrunnspotential i beståndsrymden) skulle testa om prestandarangordningen bevaras när kollaps får irreversibla konsekvenser. Förutsägelsen: information om långsam förändring blir värdefull, eftersom ett tidigt ingripande innan en tröskel korsas inte längre kan ersättas av försiktighet efteråt. Det kräver en regel som använder den långsamma signalen.
 
 **Adaptiv styrning.** Att låta styrningsparametrar utvecklas över tid — arkitekturer som lär sig av utfall och justerar sina observationssystem — skulle modellera framväxten av adaptiv förvaltning. Förutsägelsen: arkitekturer med högre initial observationsdimensionalitet anpassar sig snabbare eftersom de kan observera vad deras styrningsbeslut producerar.
 
-**Flera resurstyper.** Att utöka till kopplade resurssystem (fiske + skog + vatten) med interaktioner dem emellan skulle modellera styrning av biologisk mångfald. Förutsägelsen: den observationsdimensionalitet som krävs för stabil styrning skalar med antalet kopplade resurstyper, vilket ytterligare breddar fördelen för inbäddad gemensamhetsförvaltning över administrativa system med fasta observationskanaler.
+**Flera resurstyper.** Att utöka till kopplade resurssystem (fiske + skog + vatten) med interaktioner dem emellan skulle modellera styrning av biologisk mångfald. Förutsägelsen: den observationsdimensionalitet som krävs för stabil styrning skalar med antalet kopplade resurstyper.
 
 ## Bidra
 

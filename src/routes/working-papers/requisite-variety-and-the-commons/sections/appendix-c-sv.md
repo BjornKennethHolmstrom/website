@@ -4,7 +4,7 @@
 
 Precis som med de föregående artiklarna i denna serie utvecklades koncepten här genom en utökad dialog med flera AI-system – Claude (Anthropic), ChatGPT (OpenAI), Gemini (Google), DeepSeek och Grok (xAI) – snarare än genom direkt läsning av den primära litteraturen. Referenserna nedan är de källor som dessa system identifierade som grundläggande, och de tillhandahålls för läsare som vill engagera sig direkt i den primära litteraturen.
 
-Det specifika bidraget i denna artikel – att formalisera styrningen av allmänningar som ett problem med erforderlig variation, demonstrera statens förvaltningsparadox och karaktärisera traditionell ekologisk kunskap som ett observationssystem för långsamma variabler – växte fram ur denna samarbetsprocess. De underliggande teoretiska verktygen tillhör sedan länge etablerade traditioner inom cybernetik, ekologi och institutionell ekonomi. Denna artikel sammanför dem med en simulering som gör de strukturella resultaten kvantitativt synliga.
+Det specifika bidraget i denna artikel – att formalisera styrningen av allmänningar som ett problem med erforderlig variation och karaktärisera traditionell ekologisk kunskap som ett observationssystem för långsamma variabler – växte fram ur denna samarbetsprocess. Det gjorde också felet som rättades i december 2026: den första versionen drog slutsatser av simuleringen som ingen hade kontrollerat mot koden. Det upptäcktes när resultatet prövades i en annan modell, [Institutional Coupling Lab](https://bjornkennethholmstrom.github.io/coupling-lab/). De underliggande teoretiska verktygen tillhör sedan länge etablerade traditioner inom cybernetik, ekologi och institutionell ekonomi. Denna artikel sammanför dem med en simulering som prövar en del av argumentet.
 
 ---
 
@@ -28,7 +28,7 @@ Den grundläggande texten om cybernetik. Wieners behandling av återkopplingssty
 
 **Ostrom, E. (1990).** *Governing the Commons: The Evolution of Institutions for Collective Action.* Cambridge University Press.
 
-Det grundläggande empiriska och teoretiska arbetet om självstyrande institutioner för allmänningar. Ostroms åtta designprinciper omtolkas i denna artikel som en uppsättning mekanismer för att öppna observationskanaler – institutionella arrangemang som ökar den effektiva observationsdimensionaliteten. Prestandaskillnaden mellan Arkitektur C och D i simuleringen motsvarar den skillnad i observationsdimensionalitet som Ostroms principer skapar.
+Det grundläggande empiriska och teoretiska arbetet om självstyrande institutioner för allmänningar. Ostroms åtta designprinciper omtolkas i denna artikel som en uppsättning mekanismer för att öppna observationskanaler – institutionella arrangemang som ökar den effektiva observationsdimensionaliteten. Simuleringen prövar inte denna läsning.
 
 **Ostrom, E. (2005).** *Understanding Institutional Diversity.* Princeton University Press.
 
@@ -56,7 +56,7 @@ Den mest omfattande behandlingen av traditionell ekologisk kunskap som en resurs
 
 **Gadgil, M., Berkes, F., & Folke, C. (1993).** Indigenous and traditional knowledge of the environment. *Ambio*, 22(2–3), 151–156.
 
-En grundläggande artikel som etablerar traditionell ekologisk kunskap som en form av ekologisk övervakning och styrning vilken verkar över tidsskalor som är otillgängliga för modern vetenskap. Argumentet att TEK ger information om långsamma variabler är direkt relevant för resultaten för Arkitektur E.
+En grundläggande artikel som etablerar traditionell ekologisk kunskap som en form av ekologisk övervakning och styrning vilken verkar över tidsskalor som är otillgängliga för modern vetenskap. Argumentet att TEK ger information om långsamma variabler är direkt relevant för diskussionen om Arkitektur E.
 
 **Tengö, M., Brondizio, E. S., Elmqvist, T., Malmer, P., & Spierenburg, M. (2014).** Connecting diverse knowledge systems for enhanced ecosystem governance. *Ambio*, 43(5), 579–591.
 
@@ -84,6 +84,24 @@ Den grundläggande texten om adaptiv förvaltning – det ramverk som närmast f
 
 ---
 
+## Fiskeriförvaltning i praktiken
+
+*Tillagt i december 2026. Lästa som sammanfattningar.*
+
+**Carpenter, G., Kleinjans, R., Villasante, S., & O'Leary, B. C. (2016).** Landing the blame: The influence of EU Member States on quota setting. *Marine Policy*, 64, 9–15. doi:10.1016/j.marpol.2015.11.001.
+
+EU:s fångstgränser sattes i genomsnitt 20 % över den vetenskapliga rådgivningen mellan 2001 och 2015.
+
+**Edgar, G. J., m.fl. (2024).** Stock assessment models overstate sustainability of the world's fisheries. *Science*, 385, 860–865. doi:10.1126/science.adl6282.
+
+En jämförelse mellan tidiga och senare uppskattningar av 230 bestånd.
+
+**Hilborn, R., m.fl. (2020).** Effective fisheries management instrumental in improving fish stock status. *Proceedings of the National Academy of Sciences*, 117(4), 2218–2224. doi:10.1073/pnas.1909726116.
+
+Bestånd under stark förvaltning har i genomsnitt vuxit, och är i bättre skick än bestånd i regioner med svag förvaltning.
+
+---
+
 ## Rumslig styrning och bioregionalism
 
 **Sale, K. (1985).** *Dwellers in the Land: The Bioregional Vision.* Sierra Club Books.
@@ -100,7 +118,7 @@ Ramverket för social-ekologiska system (SES) som en integrativ metod för att a
 
 **Cobo, J. M. (1983).** *Study of the Problem of Discrimination Against Indigenous Populations.* United Nations Economic and Social Council.
 
-Det grundläggande FN-dokumentet som etablerar det internationella ramverket för urfolksrättigheter. Artikelns argument att resurssuveränitet är ett tekniskt krav snarare än enbart ett rättighetsbaserat anspråk kompletterar snarare än ersätter det rättighetsramverk som Cobo utvecklar.
+Det grundläggande FN-dokumentet som etablerar det internationella ramverket för urfolksrättigheter. Artikelns argument att resurssuveränitet också har en strukturell sida, vid sidan av det rättighetsbaserade anspråket, kompletterar snarare än ersätter det rättighetsramverk som Cobo utvecklar.
 
 **Anaya, S. J. (2004).** *Indigenous Peoples in International Law.* 2nd ed. Oxford University Press.
 

@@ -93,7 +93,7 @@
       ],
       contextTitle: 'Context',
       contextIntro: 'The tragedy of the commons has a standard explanation: individual incentives to extract exceed collective incentives to conserve. This paper offers a different diagnosis: the tragedy of the commons is an architectural failure before it is a motivational one. Individual extraction decisions made without feedback from the collective resource state constitute an open-loop system — an actuator with no sensor.',
-      contextOutro: 'Ashby\'s Law of Requisite Variety is the central tool: a governance system must observe at least as many signal dimensions as the resource system has disturbance bands. Physical, seasonal, and relational proximity is the mechanism by which communities acquire that variety. State management is shown to perform worse than open access. Recognition of indigenous resource sovereignty is not an act of cultural generosity — it is a structural observation about which governance systems have the requisite variety to do the job.',
+      contextOutro: 'Ashby\'s Law of Requisite Variety is the central tool: a governance system cannot respond differently to states it cannot tell apart. Physical, seasonal, and relational proximity is how communities come to see more of them. The simulation, corrected in December 2026, shows that how much may be taken comes first, and that late information does harm where the rule leaves no margin. The case for indigenous resource sovereignty rests on the argument about observation, on field research, and on rights — not on the simulation.',
       allWorkingpapers: '← All Working Papers',
       downloads: 'Downloads',
       downloadPDF: 'Download PDF',
@@ -136,7 +136,7 @@
       ],
       contextTitle: 'Kontext',
       contextIntro: 'Allmänningens tragedi har en standardförklaring: individuella incitament att utvinna överstiger kollektiva incitament att bevara. Denna vitbok erbjuder en annan diagnos: allmänningens tragedi är ett arkitektoniskt misslyckande innan det är ett motivationsmisslyckande. Individuella utvinningsbeslut utan återkoppling från det kollektiva resurstillståndet utgör ett öppet system — ett styrorgan utan sensor.',
-      contextOutro: 'Ashbys lag om nödvändig variation är det centrala verktyget: ett styrningssystem måste observera minst lika många signaldimensioner som resurssystemet har störningsband. Fysisk, säsongsmässig och relationell närhet är mekanismen genom vilken samhällen förvärvar denna variation. Statlig förvaltning visas prestera sämre än fri tillgång. Erkännandet av ursprungsbefolkningars resurssouveränitet är inte en akt av kulturell generositet — det är en strukturell observation om vilka styrningssystem som har den nödvändiga variationen för att utföra arbetet.',
+      contextOutro: 'Ashbys lag om nödvändig variation är det centrala verktyget: ett styrningssystem kan inte svara olika på tillstånd som det inte kan skilja åt. Genom fysisk, säsongsmässig och relationell närhet kan samhällen se fler av dem. Simuleringen, som rättades i december 2026, visar att det först och främst avgör hur mycket som får tas, och att sen information gör skada där regeln inte lämnar någon marginal. Argumentet för ursprungsbefolkningars resurssuveränitet vilar på resonemanget om observation, på fältforskning och på rättigheter — inte på simuleringen.',
       allWorkingpapers: '← Alla arbetsdokument',
       downloads: 'Nedladdningar',
       downloadPDF: 'Ladda ner PDF',
@@ -150,12 +150,12 @@
     en: {
       title: 'Requisite Variety and the Commons',
       subtitle: 'Why Proximity Governs: Observation Dimensionality and Resource Sovereignty',
-      description: 'The tragedy of the commons is an architectural failure — a missing feedback loop — not a motivational one. Ashby\'s Law of Requisite Variety determines which governance systems can stabilize renewable resources. State management performs worse than open access. Indigenous resource sovereignty is a structural engineering requirement. Paper IV in the Governance as Engineering series.',
+      description: 'The tragedy of the commons is an architectural failure — a missing feedback loop — not a motivational one. A corrected simulation shows that how much may be taken comes first, and that late information does harm where the rule leaves no margin. A structural argument for observation from close by, and for indigenous resource sovereignty. Paper IV in the Governance as Engineering series.',
     },
     sv: {
       title: 'Nödvändig variation och allmänningen',
       subtitle: 'Varför närhet styr: Observationsdimensionalitet och resurssouveränitet',
-      description: 'Allmänningens tragedi är ett arkitektoniskt misslyckande — en saknad återkopplingsslinga — inte ett motivationsmisslyckande. Ashbys lag om nödvändig variation avgör vilka styrningssystem som kan stabilisera förnybara resurser. Statlig förvaltning presterar sämre än fri tillgång. Ursprungsbefolkningars resurssouveränitet är ett strukturellt ingenjörskrav. Rapport IV i serien Styrning som ingenjörskonst.',
+      description: 'Allmänningens tragedi är ett arkitektoniskt misslyckande — en saknad återkopplingsslinga — inte ett motivationsmisslyckande. En rättad simulering visar att det först och främst avgör hur mycket som får tas, och att sen information gör skada där regeln inte lämnar någon marginal. Ett strukturellt argument för observation på nära håll och för ursprungsbefolkningars resurssuveränitet. Rapport IV i serien Styrning som ingenjörskonst.',
     },
   };
 

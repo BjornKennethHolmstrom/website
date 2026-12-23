@@ -2,7 +2,7 @@
 
 ## Scenariodesign
 
-Simulatorn modellerar en rumsligt fördelad förnybar resurs – ett representativt fiskevatten, en skog eller en akvifär – bestående av tolv resursområden med logistisk tillväxtdynamik och nästa-granne-diffusion. Tjugo användargrupper utvinner från resursen över 360 tidsteg som representerar trettio år. Alla arkitekturer står inför identiska initiala förhållanden, identisk resursdynamik och identiska störningsmiljöer. Prestandaskillnader kan enbart tillskrivas observationsdimensionalitet och återkopplingsloopens arkitektur.
+Simulatorn modellerar en rumsligt fördelad förnybar resurs – ett representativt fiskevatten, en skog eller en akvifär – bestående av tolv resursområden med logistisk tillväxtdynamik och nästa-granne-diffusion. Tjugo användargrupper utvinner från resursen över 360 tidsteg som representerar trettio år. Alla arkitekturer står inför identiska initiala förhållanden, identisk resursdynamik och identiska störningsmiljöer. Arkitekturerna skiljer sig både i vad de beskrivs se och i hur mycket deras regler låter användarna ta. Den första versionen av artikeln tillskrev det förra alla skillnader.
 
 **Resursdynamik.** Varje område utvecklas enligt logistisk tillväxt:
 
@@ -10,11 +10,23 @@ $$dR/dt = r \cdot R \cdot (1 - R/K) - E(t)$$
 
 Där $r = 0.08$ är den inneboende tillväxthastigheten, $K$ är bärkraften (tidsvarierande) och $E(t)$ är utvinningen vid tiden $t$. Områdena är kopplade genom diffusion med hastigheten $\beta = 0.02$, vilket representerar resursrörelse mellan intilliggande rumsliga områden.
 
-**Flerskaliga störningar.** Bärkraften varierar över tre samtidiga störningsband: snabba månatliga stokastiska chocker ($\sigma = 3.0$), en medellång säsongscykel (amplitud $\pm 8$, period 12 månader) och en långsam decennienedgång (amplitud $-20$ enheter under 240 månader, representerande långsiktig miljöförstöring). Den långsamma trenden minskar den effektiva bärkraften med cirka 20% under simuleringshorisonten – en förändring som endast kan upptäckas av styrsystem med observationsbaslinjer som sträcker sig över flera årtionden.
+**Flerskaliga störningar.** Bärkraften varierar över tre samtidiga störningsband: snabba månatliga stokastiska chocker ($\sigma = 3.0$), en medellång säsongscykel (amplitud $\pm 8$, period 12 månader) och en långsam cykel (amplitud 20 enheter, period 240 månader). Den långsamma komponenten sänker bärkraften till 80 efter fem år, höjer den till 120 efter femton och sänker den till 80 igen efter tjugofem. Den första versionen beskrev den som en nedgång på omkring 20 % under simuleringen, vilket den inte är.
 
 **Kollapströskel.** Resursbestånd under 20% av bärkraften definieras som kollaps – en nivå från vilken logistisk dynamik ger extremt långsam återhämtning och som kan motsvara en tröskel för regimskifte i verkliga ekosystem.
 
 ## De fem arkitekturerna
+
+Beskrivningarna nedan säger vad varje arkitektur är tänkt att representera. I koden ändrar antalet observationsdimensioner bara bruset i det observerade totala beståndet. Fördröjningarna, den rumsliga fördelningen, den sociala signalen och den långsamma signalen påverkar inget beslut. Det som skiljer är uttagsregeln:
+
+| Arkitektur | Vad användarna tar på en månad | Genomsnittlig andel av beståndet |
+|---|---|---|
+| A — Öppen tillgång | Ungefär 2,3 enheter var (46 totalt), tills nästan inget är kvar | — |
+| B — Statlig förvaltning | 30 % av det observerade beståndet, som delvis överskrids och delvis inte utnyttjas | 28 % |
+| C — Marknadsmekanism | Ungefär 36 enheter totalt, mindre först när beståndet nästan är borta | — |
+| D — Gemensamhetsförvaltning | 6,4 % av det observerade beståndet; den som tar för mycket får en sanktion | 5,6 % |
+| E — Bioregional / urfolk | 8 % av det observerade beståndet, gånger en säsongsfaktor | 5,6 % |
+
+Som bäst återskapar resursen ungefär 24 enheter i månaden, eller 4 % av ett halvfullt bestånd.
 
 **Arkitektur A — Öppen tillgång.** Ingen styrmekanism. Varje användargrupp maximerar utvinningen baserat på lokal beståndssynlighet, utan samordning eller aggregerad signal. Representerar Hardins ursprungliga scenario – ren individuell optimering utan återkoppling.
 
@@ -30,30 +42,51 @@ Där $r = 0.08$ är den inneboende tillväxthastigheten, $K$ är bärkraften (ti
 
 ![Simuleringsutdata: fyra rader med paneler. Översta raden: resursbeståndstrajektorier för alla fem arkitekturer över 30 år. Mitten till vänster: diagram över erforderlig variationstäckning som visar vilka arkitekturer som observerar vilka störningsfrekvensband. Mitten till höger: extraktionsojämlikhet (Gini-koefficient) över tid. Nederst till vänster: långsam variabelspårning — 24-månaders rullande medelvärde av beståndet som representation för trenddetektering. Nederst till höger: sammanfattande stapeldiagram över medelbestånd, kollapsrisk och extraktionsojämlikhet.](/working-papers/images/requisite-variety-and-the-commons/ggf-simulator-v6.png)
 
-*Figur 1: Resultat från GGF Governance Simulator v6. Översta panelen: Arkitekturerna A, B och C kollapsar till nära noll i bestånd under de första fem åren och förblir i det kollapsade tillståndet under merparten av den 30-åriga simuleringen. Arkitektur D bibehåller ett bestånd över 20% av $K$ med betydande variabilitet. Arkitektur E bibehåller ett stabilt bestånd och är den enda arkitekturen som synbart spårar och reagerar på den långsamma decennienedgången i bärkraft. Mitten-vänster: diagram över erforderlig variation som visar att endast arkitekturerna D och E täcker det medellånga (säsongsmässiga) störningsbandet, och endast E täcker det långsamma (decennium) bandet. Mitten-höger: E uppnår lägre utvinningsolikhet (Gini) än någon annan arkitektur, inklusive A, vilket visar att jämlikhet och hållbarhet är samprodukter av styrning med hög variation. Nere till vänster: endast E:s 24-månaders rullande medelvärde spårar den sanna trenden för bärkraft; alla andra upptäcker den långsamma nedgången först efter att resurskollapsen redan har börjat. Nere till höger: sammanfattande mätvärden bekräftar det monotona förhållandet mellan observationsdimensionalitet och styrningsprestanda.*
+*Figur 1: Den publicerade simuleringens resultat, en körning med slumpfrö 42. Översta panelen: arkitekturerna A, B och C kollapsar under de första åren; D och E behåller ett bestånd över eller nära 20 % av K. Panelerna om variationstäckning och spårning av långsamma variabler visar hur arkitekturerna beskrevs, inte något som simuleringen prövar: den långsamma signalen används inte i något beslut. Den publicerade skillnaden mellan D och E i figuren beror på slumpen (se nedan).*
 
-## Att läsa resultaten
+## Vad de publicerade reglerna visar
 
-**Arkitektur B är sämre än Arkitektur A.** Statlig förvaltning uppnår en kollapsrisk på 98.9% jämfört med öppen tillgång på 93.6% – ett resultat som motsäger standardrekommendationen post-Hardin. Mekanismen är observationsfördröjningen som förvärras av endimensionell aggregering. Den årliga kvoten är kalibrerad mot förra årets bestånd. I en minskande resurs är förra årets bestånd högre än årets – så kvoten godkänner utvinning på en nivå som det nuvarande beståndet inte kan upprätthålla. Ingripandet påskyndar nedgången. Öppen tillgång reagerar åtminstone omedelbart på lokala förhållanden, även utan samordning; statlig förvaltning reagerar långsamt på globala förhållanden, och dess långsamma svar anländer som ett destabiliserande ingripande snarare än ett stabiliserande.
+| Arkitektur | Medelbestånd, publicerat | Kollaps, publicerat | Medelbestånd, 100 körningar | Kollaps, 100 körningar (5–95 %) |
+|---|---|---|---|---|
+| A — Öppen tillgång | 4,2 % | 93,6 % | 4,4 % | 93,2 % (92–94 %) |
+| B — Statlig förvaltning | 3,7 % | 98,9 % | 3,5 % | 98,9 % (99–99 %) |
+| C — Marknadsmekanism | 9,6 % | 86,4 % | 9,1 % | 86,8 % (84–89 %) |
+| D — Gemensamhetsförvaltning | 27,2 % | 30,3 % | 30,7 % | 8,0 % (0–28 %) |
+| E — Bioregional / urfolk | 31,1 % | 3,6 % | 31,0 % | 6,7 % (0–23 %) |
 
-Detta är inte ett fynd om välmenande institutioners misslyckande. Det är ett fynd om vad som händer när hög observationsfördröjning kombineras med endimensionell aggregering i en miljö med flerskaliga störningar. Ett statligt förvaltningssystem med bättre regelefterlevnad, bättre genomdrivande och mer ärlig rapportering skulle fortfarande möta samma arkitektoniska begränsning: den signal det tar emot är för långsam och för grov för att stödja en stabil styrning av allmänningen.
+Kollaps är andelen månader då beståndet ligger under 20 % av bärkraften.
 
-**Hoppet från C till D är ett variationshopp.** Marknadsmekanism (C) och gemensamhetsförvaltning (D) verkar båda med återkoppling – pris i ena fallet, samhällsövervakning i det andra. Skillnaden är observationsdimensionaliteten: 1 mot 3. Denna förändring minskar kollapsrisken från 86.4% till 30.3% och höjer genomsnittsbeståndet från 9.6% till 27.2% av bärkraften. Prestandaförbättringen kan tillskrivas de ytterligare signaldimensionerna – rumslig fördelning och socialt tryck – som låter Arkitektur D särskilja tillstånd som framstår som identiska för Arkitektur C:s endimensionella prissignal. Ostroms designprinciper fungerar inte för att de installerar bättre värderingar, utan för att de öppnar ytterligare observationskanaler.
+**Den tillåtna andelen förklarar rangordningen.** Arkitektur B klarar sig sämst eftersom dess regel tillåter ett uttag som är flera gånger större än vad resursen kan återskapa. När staten får gemenskapens andel är den i kollaps 28 % av månaderna i stället för 99 %. (Den skillnad som återstår mot gemenskapen kommer av sanktionerna, som håller dess faktiska uttag på 5,6 % av beståndet, mot 6,0 % för staten.) När gemenskapen får statens andel är den i kollaps 99 % av månaderna. Den fördröjning på tolv månader som den första versionen angav som mekanism beräknas i koden men används aldrig: med 0, 12 eller 120 månaders fördröjning blir resultaten identiska.
 
-**Hoppet från D till E är det långsamma variabelhoppet.** Att lägga till de långsamma ekologiska signaldimensionerna – och den utökade tidsmässiga baslinjen som krävs för att tolka dem – minskar kollapsrisken från 30.3% till 3.6%. Arkitektur E är den enda arkitekturen där den 30-åriga banan inte tillbringar betydande tid i det kollapsade tillståndet. Det är också den enda arkitekturen vars panel för spårning av långsamma variabler visar någon överensstämmelse med den sanna trenden för bärkraft. Alla andra arkitekturer upptäcker den långsamma nedgången i efterhand – efter att deras bestånd redan har kollapsat – eftersom de saknar den observationsbaslinje som krävs för att upptäcka en gradvis trend över brusgolvet från övervakning med korta fönster.
+**Det publicerade steget från D till E var slump.** Över 100 körningar med olika slumpmässiga störningar klarar sig gemenskapen och den bioregionala arkitekturen lika bra. Båda tar i genomsnitt 5,6 % av beståndet i månaden.
 
-**Jämlikhet och hållbarhet samproduceras.** Arkitektur E har den lägsta utvinningsolikheten (Gini 0.032) tillsammans med det högsta upprätthållandet av genomsnittsbeståndet (31.1% av $K$). Marknadsmekanismen (C) har den högsta ojämlikheten (0.096) och nära total kollaps. Öppen tillgång (A) har låg ojämlikhet (0.018) eftersom alla användare blir lika utarmade av det kollapsade beståndet. Mönstret bekräftar att jämlikhet och ekologisk hållbarhet inte står i strid med varandra i styrsystem med hög variation – de är samprodukter av samma arkitektoniska egenskaper: nära återkoppling, flerdimensionell observation och styrningsregler anpassade till resursens faktiska dynamik.
+**Sanktioner har betydelse.** Utan sanktioner ökar gemenskapens andel månader i kollaps från 8 % till 49 %. Den första versionen hävdade att merparten av gemenskapens fördel skulle kvarstå utan dem.
 
-## Kvantitativ sammanfattning
+**Siffrorna för ojämlikhet är indata.** De publicerade Gini-koefficienterna (från 0,018 till 0,096) följer av hur mycket slumpmässig variation varje uttagsregel fick. De är inte ett resultat av bättre observation, och påståendet att jämlikhet och hållbarhet samproducerades har dragits tillbaka.
 
-| Arkitektur | Medelbestånd | Kollapsrisk | Gini | Obs. dim. |
-| --- | --- | --- | --- | --- |
-| A — Öppen tillgång | 4.2% | 93.6% | 0.018 | 1 |
-| B — Statlig förvaltning | 3.7% | 98.9% | 0.058 | 1 |
-| C — Marknadsmekanism | 9.6% | 86.4% | 0.096 | 1 |
-| D — Gemensamhetsförvaltning | 27.2% | 30.3% | 0.085 | 3 |
-| E — Bioregional / urfolk | 31.1% | 3.6% | 0.032 | 6 |
-| *Tabell: Sammanfattning av simuleringsdata.* |  |  |  |  |
+## Samma regel, olika information
 
-Förhållandet mellan observationsdimensionalitet och styrningsprestanda är monotont och icke-linjärt. Det största prestandahoppet – i minskning av kollapsrisk – sker mellan dimensionalitet 1 och dimensionalitet 3 (Ostrom-hoppet: från 86–99% till 30%). Det näst största sker mellan dimensionalitet 3 och 6 (det långsamma variabelhoppet: från 30% till 3.6%). Båda hoppen motsvarar tillägget av kvalitativt nya signaldimensioner – inte förbättringar av befintliga.
+För att pröva vad information bidrar med måste alla följa samma regel. I jämförelsen nedan är resursen oförändrad, och tre saker varierar: hur gammal informationen är, om varje plats ses för sig eller bara genomsnittet, och om den långsamma förändringen i bärkraft är känd. Den *försiktiga regeln* tar det som resursen kan återskapa när den är som mest produktiv, och mindre när beståndet ser ut att ligga under halva bärkraften.
 
+![Två paneler med liggande staplar som visar andelen månader i kollaps. Till vänster: de publicerade reglerna. Öppen tillgång 93, staten 99, gemenskapen 7, bioregional 7, staten med gemenskapens andel 28, samma med 12 månader gammal information 46, gemenskapen med statens andel 99. Till höger: en regel för alla. En fast andel på 6,4 procent ger 50 och 53 med en respektive tolv månader gammal information. En fast andel på 4 procent ger 0 och 0, och 51 med 60 månader gammal information. Den försiktiga regeln ger 0 i alla fall utom med 60 månader gammal information, 48.](/working-papers/images/requisite-variety-and-the-commons/paper_iv_corrected_comparison.png)
+
+*Figur 2: Den rättade jämförelsen (figurens text är på engelska). Andel månader i kollaps, genomsnitt av 500 körningar med olika slumpmässiga störningar.*
+
+| Regel och information | Medelbestånd | Kollaps | Uttag per månad |
+|---|---|---|---|
+| Fast andel 6,4 %, 1 månad gammal | 22,5 % | 50,0 % | 16,4 |
+| Fast andel 6,4 %, 12 månader gammal | 19,9 % | 53,2 % | 16,1 |
+| Fast andel 4 %, 1 månad gammal | 50,3 % | 0,0 % | 23,0 |
+| Fast andel 4 %, 12 månader gammal | 48,6 % | 0,1 % | 22,9 |
+| Fast andel 4 %, 60 månader gammal | 32,2 % | 51,0 % | 16,6 |
+| Försiktig regel, 1 månad gammal, bara genomsnittet | 52,6 % | 0,0 % | 22,9 |
+| Försiktig regel, 12 månader gammal, bara genomsnittet | 52,1 % | 0,0 % | 22,8 |
+| Försiktig regel, 60 månader gammal, bara genomsnittet | 34,1 % | 47,8 % | 15,9 |
+| Försiktig regel, varje plats ses | 53,1 % | 0,0 % | 22,9 |
+| Försiktig regel, långsam signal känd | 51,5 % | 0,0 % | 23,0 |
+
+**Försiktigheten kommer först.** En regel som tar 4 % av beståndet i stället för 6,4 % gör slut på kollapserna och ger ett större uttag: 23 enheter i månaden i stället för 16.
+
+**Fördröjning har betydelse när den är lång eller när marginalen är liten.** Med gemenskapens publicerade andel höjer en årsgammal siffra statens kollaps från 28 % till 46 % av månaderna. Med en försiktig regel gör ett år ingen skillnad. Det gör fem år, vilken regeln än är.
+
+**Rumslig detalj och den långsamma signalen gör ingen skillnad här.** Det är ett påstående om modellen, inte om verkliga allmänningar. Alla tolv platser i modellen är likadana, så det tillför lite att se var och en av dem. Den långsamma förändringen är liten och går tillbaka, så en försiktig regel klarar den utan att känna till den. En modell som skulle kunna visa deras värde behöver platser som skiljer sig åt, förändringar som inte går tillbaka och trösklar bortom vilka en plats inte återhämtar sig.

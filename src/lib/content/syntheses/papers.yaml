@@ -31,8 +31,8 @@ meta:
   self_subseries_count: 3
   brief_reconciled_through: "XXVIII"   # registry-derived overview only; source checks of XXVIII remain open
   atlas_reconciled_through: "XXVIII"
-  atlas_version: "v2.3-GA-R02-integration-draft"
-  last_updated: "2026-11-25"
+  atlas_version: "v2.4-draft"
+  last_updated: "2026-12-23"
   companion_series:
     - id: SO
       title: Systemic Optimization
@@ -114,9 +114,21 @@ papers:
     status: published
     question: Where does requisite variety actually have to live?
     depends_on: []
-    establishes: [requisite variety lives at the point of contact; proximity is an engineering requirement]
-    formal_tier: []
+    establishes:
+      - "the permitted share decides the published ranking of regimes (within the model)"
+      - "late information costs in proportion to how little margin the harvest rule leaves; caution substitutes for some observation (within the model)"
+      - "requisite variety at the point of contact, and proximity as its source: an argument, not a simulation result"
+    formal_tier: [N]           # exploratory 500-seed comparison, not preregistered
     governance_tier: IP
+    evidence: [paper_iv_corrected_comparison.py (500 seeds per case), published run reproduced exactly with seed 42]
+    corrections:
+      - "2026-12-23 WITHDRAWN: 'state management performs worse than open access because of lag and one-dimensional observation'. obs_lag is computed but never used (lags 0-120 give identical output); the state's rule takes 30% of observed stock a month, the community's 6.4%. Swapping shares swaps outcomes (state 27.6%, community 98.8% of months in collapse)."
+      - "2026-12-23 WITHDRAWN: 'observation dimensionality determines performance' and the D-to-E 'slow variable jump' (30.3% to 3.6%). One seed; over 100 seeds D 8.0%, E 6.7%. K_obs and the spatial distribution never enter a decision."
+      - "2026-12-23 WITHDRAWN: equity as a co-product. Gini values follow from the noise assigned to each rule."
+      - "2026-12-23 CORRECTED: the slow component is a cycle (80 at month 60, 120 at month 180), not a net decline; the FLI values in Appendix A are not computed by the code; the sanctioning, lag and slow-amplitude statements in Appendix B were false."
+    unresolved:
+      - "dependents V, Self I and any text citing the IV simulation: not audited against this correction"
+      - "value of spatial, slow and social observation: needs unlike patches, irreversible change and thresholds"
     successors: ["~Self-I"]
 
   - id: "V"
@@ -252,9 +264,22 @@ papers:
     establishes:
       - legitimacy is the first endogenous coupling state
       - multiplies actuation, divides observation noise, cannot be set directly
-      - collapses with hysteresis when borrowed rather than built
-    formal_tier: []
+      - "a self-sustaining low-L state needs a problem that grows when ungoverned (L* = (a-1)/K, a > 1), or openness close to zero (within the model)"
+      - "where problems heal, borrowed legitimacy needs more openness than built to escape the trap (about 0.3 against 0.15-0.2, within the model)"
+      - "revealed deception makes L fall deeper than honesty does, but not for longer (within the model)"
+    formal_tier: [R, N]        # R: L* for the linear plant; N: exploratory sweeps, not preregistered
     governance_tier: IP
+    evidence: [paper_xiii_stability_check.py (400 runs per case), paper's own sweeps rerun with its own seeds]
+    corrections:
+      - "2026-12-23 CORRECTED: text gave A = 0.95 and K = 0.75; published figures used A = 1.05 (K = 0.96)."
+      - "2026-12-23 WITHDRAWN: 'structural properties of any system in which legitimacy couples actuation and observation'. With A = 0.95 and openness of 0.3 or more the trap share is 0%."
+      - "2026-12-23 WITHDRAWN: 'the trap emerges as drop:recovery asymmetry increases' (Fig. B.5). At A = 1.05 it is 98% at ratio 1; at A = 0.95 with an open controller it is 0% up to ratio 10."
+      - "2026-12-23 WITHDRAWN: hysteresis gap and self-sustaining low L in Scenario 3 / Fig. B.2. L = 0.3 without a shock returns to 0.6 in 4-23 steps."
+      - "2026-12-23 CORRECTED: Fig. B.4 trap share after revelation is 0-15% in the recalculated cells, not past a 50% contour, and suppression duration has no clear effect."
+    unresolved:
+      - "lasting distrust after a crisis is an observation from cases, not derived here"
+      - "dependents Self II, Self III (and XXVIII's trust T): not audited against this correction. self_iii_operator.py reuses this loop with A = 0.95, so its trap may rest on low openness rather than on legitimacy alone"
+      - "Circle Criterion never evaluated numerically"
     successors: ["-Self-II", "-Self-III"]   # XXVIII's trust T overlaps without citing — see XXVIII.unresolved
 
   - id: "XIV"

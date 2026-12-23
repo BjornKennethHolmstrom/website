@@ -2,7 +2,7 @@
 
 ## Scenario design
 
-The simulator models a spatially distributed renewable resource — a representative fishery, forest, or aquifer — consisting of twelve resource patches with logistic growth dynamics and nearest-neighbour diffusion. Twenty user groups extract from the resource over 360 time steps representing thirty years. All architectures face identical initial conditions, identical resource dynamics, and identical disturbance environments. Performance differences are attributable to observation dimensionality and feedback loop architecture alone.
+The simulator models a spatially distributed renewable resource — a representative fishery, forest, or aquifer — consisting of twelve resource patches with logistic growth dynamics and nearest-neighbour diffusion. Twenty user groups extract from the resource over 360 time steps representing thirty years. All architectures face identical initial conditions, identical resource dynamics, and identical disturbance environments. The architectures differ both in what they are described as seeing and in how much their rules let users take. The first version of this paper attributed all differences to the former.
 
 **Resource dynamics.** Each patch evolves according to logistic growth:
 
@@ -12,11 +12,23 @@ dR/dt = r · R · (1 - R/K) - E(t)
 
 Where r = 0.08 is the intrinsic growth rate, K is the carrying capacity (time-varying), and E(t) is extraction at time t. Patches are coupled through diffusion at rate β = 0.02, representing resource movement between adjacent spatial areas.
 
-**Multi-scale disturbances.** Carrying capacity varies across three simultaneous disturbance bands: fast monthly stochastic shocks (σ = 3.0), a medium seasonal cycle (amplitude ±8, period 12 months), and a slow decadal decline (amplitude −20 units over 240 months, representing long-run environmental degradation). The slow trend reduces effective carrying capacity by approximately 20% over the simulation horizon — a change only detectable by governance systems with multi-decadal observation baselines.
+**Multi-scale disturbances.** Carrying capacity varies across three simultaneous disturbance bands: fast monthly stochastic shocks (σ = 3.0), a medium seasonal cycle (amplitude ±8, period 12 months), and a slow cycle (amplitude 20 units, period 240 months). The slow component takes carrying capacity down to 80 after five years, up to 120 after fifteen and down to 80 again after twenty-five. The first version described it as a decline of about 20% over the simulation, which it is not.
 
 **Collapse threshold.** Resource stock below 20% of carrying capacity is defined as collapse — a level from which logistic dynamics produce extremely slow recovery and which may correspond to a regime shift threshold in real ecosystems.
 
 ## The five architectures
+
+The descriptions below say what each architecture is meant to represent. In the code, the number of observation dimensions changes only the noise in the observed total stock. The lags, the spatial distribution, the social signal and the slow signal do not affect any decision. What does differ is the extraction rule:
+
+| Architecture | What users take in a month | Average share of the stock |
+|---|---|---|
+| A — Open access | About 2.3 units each (46 in all), until little is left | — |
+| B — State management | 30% of the observed stock, partly exceeded and partly unused | 28% |
+| C — Market mechanism | About 36 units in all, less only when the stock is nearly gone | — |
+| D — Community commons | 6.4% of the observed stock; those who take too much are sanctioned | 5.6% |
+| E — Bioregional / indigenous | 8% of the observed stock, times a seasonal factor | 5.6% |
+
+At its best the resource renews about 24 units a month, or 4% of a half-full stock.
 
 **Architecture A — Open access.** No governance mechanism. Each user group maximises extraction based on local stock visibility, with no coordination or aggregate signal. Represents Hardin's original scenario — pure individual optimisation without feedback.
 
@@ -32,28 +44,51 @@ Where r = 0.08 is the intrinsic growth rate, K is the carrying capacity (time-va
 
 ![Simulation output: four rows of panels. Top row: resource stock trajectories for all five architectures over 30 years. Middle left: requisite variety coverage diagram showing which architectures observe which disturbance frequency bands. Middle right: extraction inequality (Gini coefficient) over time. Bottom left: slow variable tracking — 24-month rolling mean of stock as proxy for trend detection. Bottom right: summary bar chart of mean stock, collapse risk, and extraction inequality.](/working-papers/images/requisite-variety-and-the-commons/ggf-simulator-v6.png)
 
-*Figure 1: GGF Governance Simulator v6 output. Top panel: Architectures A, B, and C collapse to near-zero stock within the first five years and remain in the collapsed regime for most of the 30-year simulation. Architecture D maintains stock above 20% of K with significant variability. Architecture E maintains stable stock and is the only architecture to visibly track and respond to the slow decadal carrying capacity decline. Middle-left: requisite variety diagram showing that only Architectures D and E cover the medium (seasonal) disturbance band, and only E covers the slow (decadal) band. Middle-right: E achieves lower extraction inequality (Gini) than any other architecture, including A, demonstrating that equity and sustainability are co-products of high-variety governance. Bottom-left: only E's 24-month rolling mean tracks the true carrying capacity trend; all others discover the slow decline only after resource collapse has already begun. Bottom-right: summary metrics confirm the monotonic relationship between observation dimensionality and governance performance.*
+*Figure 1: The published simulator output, one run with seed 42. Top panel: Architectures A, B and C collapse within the first years; D and E keep a stock above or near 20% of K. The panels on requisite variety coverage and slow variable tracking show how the architectures were described, not something the simulation tests: the slow signal is not used in any decision. The published difference between D and E in this figure is due to chance (see below).*
 
-## Reading the results
+## What the published rules show
 
-**Architecture B is worse than Architecture A.** State management achieves a 98.9% collapse risk versus open access at 93.6% — a result that contradicts the standard post-Hardin prescription. The mechanism is the observation lag compounding with single-dimension aggregation. The annual quota is calibrated to last year's stock. In a declining resource, last year's stock is higher than this year's — so the quota authorises extraction at a level that the current stock cannot sustain. The intervention accelerates the decline. Open access at least responds immediately to local conditions, even without coordination; state management responds slowly to global conditions, and its slow response arrives as a destabilising intervention rather than a stabilising one.
-
-This is not a finding about the failure of well-meaning institutions. It is a finding about what happens when high observation latency is combined with single-dimension aggregation in a multi-scale disturbance environment. A state management system with better compliance, better enforcement, and more honest reporting would still face the same architectural constraint: the signal it receives is too slow and too coarse to support stable commons governance.
-
-**The jump from C to D is a variety jump.** Market mechanism (C) and community commons (D) both operate with feedback — price in one case, community monitoring in the other. The difference is observation dimensionality: 1 versus 3. This shift reduces collapse risk from 86.4% to 30.3% and raises mean stock from 9.6% to 27.2% of carrying capacity. The performance improvement is attributable to the additional signal dimensions — spatial distribution and social pressure — that allow Architecture D to distinguish states that appear identical to Architecture C's single-dimension price signal. Ostrom's design principles work not because they install better values but because they open additional observation channels.
-
-**The jump from D to E is the slow variable jump.** Adding the slow ecological signal dimensions — and the extended temporal baseline needed to interpret them — reduces collapse risk from 30.3% to 3.6%. Architecture E is the only architecture in which the 30-year trajectory does not spend significant time in the collapsed regime. It is also the only architecture whose slow variable tracking panel shows any correspondence to the true carrying capacity trend. All other architectures discover the slow decline retrospectively — after their stock has already collapsed — because they lack the observation baseline required to detect a gradual trend above the noise floor of short-window monitoring.
-
-**Equity and sustainability are co-produced.** Architecture E has the lowest extraction inequality (Gini 0.032) alongside the highest mean stock maintenance (31.1% of K). The market mechanism (C) has the highest inequality (0.096) and near-total collapse. Open access (A) has low inequality (0.018) because all users are equally impoverished by the collapsed stock. The pattern confirms that equity and ecological sustainability are not in tension in high-variety governance systems — they are co-products of the same architectural properties: close feedback, multi-dimensional observation, and governance rules matched to the resource's actual dynamics.
-
-## Quantitative summary
-
-| Architecture | Mean stock | Collapse risk | Gini | Obs dims |
+| Architecture | Mean stock, published | Collapse, published | Mean stock, 100 runs | Collapse, 100 runs (5–95%) |
 |---|---|---|---|---|
-| A — Open access | 4.2% | 93.6% | 0.018 | 1 |
-| B — State management | 3.7% | 98.9% | 0.058 | 1 |
-| C — Market mechanism | 9.6% | 86.4% | 0.096 | 1 |
-| D — Community commons | 27.2% | 30.3% | 0.085 | 3 |
-| E — Bioregional / indigenous | 31.1% | 3.6% | 0.032 | 6 |
+| A — Open access | 4.2% | 93.6% | 4.4% | 93.2% (92–94%) |
+| B — State management | 3.7% | 98.9% | 3.5% | 98.9% (99–99%) |
+| C — Market mechanism | 9.6% | 86.4% | 9.1% | 86.8% (84–89%) |
+| D — Community commons | 27.2% | 30.3% | 30.7% | 8.0% (0–28%) |
+| E — Bioregional / indigenous | 31.1% | 3.6% | 31.0% | 6.7% (0–23%) |
 
-The relationship between observation dimensionality and governance performance is monotonic and non-linear. The largest performance jump — in collapse risk reduction — occurs between dimensionality 1 and dimensionality 3 (the Ostrom jump: from 86–99% to 30%). The second largest occurs between dimensionality 3 and 6 (the slow variable jump: from 30% to 3.6%). Both jumps correspond to the addition of qualitatively new signal dimensions — not improvements to existing ones.
+Collapse is the share of months in which the stock is below 20% of carrying capacity.
+
+**The permitted share explains the ranking.** Architecture B does worst because its rule permits a catch several times larger than the resource can renew. When the state is given the community's share, it is in collapse 28% of the months instead of 99%. (The remaining difference to the community comes from sanctions, which keep its actual catch at 5.6% of the stock, against 6.0% for the state.) When the community is given the state's share, it is in collapse 99% of the months. The observation lag of twelve months, which the first version of this paper named as the mechanism, is calculated in the code but never used: with a lag of 0, 12 or 120 months the results are identical.
+
+**The published step from D to E was chance.** Over 100 runs with different random shocks the community and the bioregional architecture do equally well. Both take 5.6% of the stock a month on average.
+
+**Sanctions matter.** Without sanctions, the community's share of months in collapse rises from 8% to 49%. The first version claimed that most of the community's advantage would remain without them.
+
+**The inequality figures are inputs.** The published Gini coefficients (from 0.018 to 0.096) follow from how much random variation each extraction rule was given. They are not a result of better observation, and the claim that equity and sustainability were co-produced has been withdrawn.
+
+## The same rule, different information
+
+To test what information contributes, every regime must follow the same rule. In the comparison below the resource is unchanged, and three things vary: how old the information is, whether each place is seen by itself or only the average, and whether the slow change in carrying capacity is known. The *cautious rule* takes what the resource can renew at its most productive, and less when the stock seems to be below half of capacity.
+
+![Two panels of horizontal bars showing the share of months in collapse. Left: the published rules. Open access 93, state 99, community 7, bioregional 7, state with the community's share 28, the same with information 12 months old 46, community with the state's share 99. Right: one rule for everyone. A fixed share of 6.4 percent gives 50 and 53 with information one and twelve months old. A fixed share of 4 percent gives 0 and 0, and 51 with information 60 months old. The cautious rule gives 0 in every case except with information 60 months old, 48.](/working-papers/images/requisite-variety-and-the-commons/paper_iv_corrected_comparison.png)
+
+*Figure 2: The corrected comparison. Share of months in collapse, average of 500 runs with different random shocks.*
+
+| Rule and information | Mean stock | Collapse | Harvest per month |
+|---|---|---|---|
+| Fixed share 6.4%, 1 month old | 22.5% | 50.0% | 16.4 |
+| Fixed share 6.4%, 12 months old | 19.9% | 53.2% | 16.1 |
+| Fixed share 4%, 1 month old | 50.3% | 0.0% | 23.0 |
+| Fixed share 4%, 12 months old | 48.6% | 0.1% | 22.9 |
+| Fixed share 4%, 60 months old | 32.2% | 51.0% | 16.6 |
+| Cautious rule, 1 month old, average only | 52.6% | 0.0% | 22.9 |
+| Cautious rule, 12 months old, average only | 52.1% | 0.0% | 22.8 |
+| Cautious rule, 60 months old, average only | 34.1% | 47.8% | 15.9 |
+| Cautious rule, every place seen | 53.1% | 0.0% | 22.9 |
+| Cautious rule, slow signal known | 51.5% | 0.0% | 23.0 |
+
+**Caution comes first.** A rule that takes 4% of the stock instead of 6.4% ends collapse, and gives a larger harvest: 23 units a month instead of 16.
+
+**Delay matters when it is long, or when the margin is thin.** With the published community share, a year-old total raises the state's collapse from 28% to 46% of the months. With a cautious rule a year makes no difference. Five years does, whatever the rule.
+
+**Spatial detail and the slow signal make no difference here.** This is a statement about the model, not about real commons. All twelve places in the model are alike, so seeing each of them adds little. The slow change is small and comes back, so a cautious rule handles it without knowing it. A model that could show their value would need places that differ, change that does not return, and thresholds beyond which a place does not recover.

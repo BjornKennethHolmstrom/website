@@ -32,7 +32,7 @@ export const synthesesTranslations = {
       { ...papersEn.I, digest: 'A slow institution trying to manage a fast crisis always arrives out of phase — amplifying instability rather than correcting it. Response speed is a structural property of the architecture, not a matter of effort or political will.' },
       { ...papersEn.II, digest: 'No single institution can handle both a flooding crisis this week and a demographic shift unfolding over decades. Stable governance requires different controllers at different scales, each handling only what it can actually reach.' },
       { ...papersEn.III, digest: 'After roughly three layers of representation — citizen to councillor to parliament to cabinet — the noise from aggregation exceeds the surviving signal. What politicians hear bears little resemblance to what citizens actually want, regardless of how competent or honest the representatives are.' },
-      { ...papersEn.IV, digest: 'What determines whether a shared resource survives is not how strictly the rules are enforced but how well the governance system can observe the resource. Annual aggregate surveys authorise destruction they cannot perceive. Communities embedded in the landscape, watching continuously from multiple angles, do not.' },
+      { ...papersEn.IV, digest: 'What determines whether a shared resource survives is first how much may be taken, and then how well that fits what is seen. A picture that is a year old does harm when the limit leaves no margin, and little when it does. Communities embedded in the landscape, watching from many angles, can notice what an annual total hides.' },
       { ...papersEn.V, digest: 'When several architectural failures coincide, their costs multiply rather than add. A governance system carrying spatial blindness, slow feedback, preference invisibility, and a narrow dashboard at the same time can be very active while barely functioning — and cannot see this in its own outputs.' },
       { ...papersEn.VI, digest: 'What a system values is not the same as what it can observe. Objectives, observation channels, models, decisions and actuation can fail in different ways. In a specified static model, adequate regulation depends on whether hidden disturbance directions matter for the task, not simply on the number of dimensions. Optimization can change exposure to evidence, but blindness and target degradation are conditional outcomes, not inevitable consequences of a narrow scorecard.' },
       { ...papersEn.VII, digest: 'Across fifteen country studies, reforms that adjust the rules without changing the underlying architecture are absorbed by it. The institutions targeted have immune systems — predictable adaptive responses that dilute, capture, or outlast the reform. The only reliable entry point is a protected space where a different architecture can demonstrate results.' },
@@ -80,7 +80,7 @@ export const synthesesTranslations = {
         description: "Why the state's deafness to the sacred is not a cultural oversight but a structural catastrophe.",
         borderColor: 'border-l-purple-500 dark:border-l-purple-400',
         furtherReading: [
-                  { ...papersEn.IV, reason: 'The simulation behind the claim: indigenous bioregional governance reduces ecological collapse risk from over ninety percent to under four — because it perceives dimensions the state cannot.' },
+                  { ...papersEn.IV, reason: 'The argument behind the claim: observation from close by, over generations, perceives what annual totals miss. The paper\'s corrected simulation adds that a cautious limit comes first.' },
                   { ...papersEn.VI, reason: 'How values can influence observation priorities and exposure without determining what can be observed: a framework for examining neglected distinctions, including those important to ancestral traditions.' },
                   { ...papersEn.X, reason: 'Why the keepers must be protected: a civilisation needs structurally independent observers, and traditions that perceive what the consensus cannot are exactly that.' },
                 ],
@@ -92,7 +92,7 @@ export const synthesesTranslations = {
         description: 'How narrow observation channels can permit damage they do not reveal.',
         borderColor: 'border-l-green-500 dark:border-l-green-400',
         furtherReading: [
-                  { ...papersEn.IV, reason: 'The full commons analysis behind the cod story: why state management can underperform open access, and why Ostrom\'s principles work — they open observation channels.' },
+                  { ...papersEn.IV, reason: 'The full commons analysis behind the cod story: how old information and limits without a margin work together, and how Ostrom\'s principles can be read as observation channels.' },
                   { ...papersEn.VI, reason: 'The task-relative variety gap: why a narrow dashboard can omit relevant distinctions, and why optimization-induced blindness needs evidence about the actual observation and policy architecture.' },
                   { ...papersEn.II, reason: 'Why the slow variable is invisible: no single-scale controller can cover fast shocks, seasonal cycles, and decadal trends at once — only nested, fractal architectures can.' },
                   { ...papersEn.X, reason: 'The new fragility: when every monitoring system shares the same models and data, their blind spots become correlated — and the next collapse is invisible to all of them at once.' },
@@ -109,7 +109,7 @@ export const synthesesTranslations = {
                   { ...papersEn.III, reason: 'The mathematics of the narrowed channel: why routing all signals through one node destroys the variety they carry, however capable the leader.' },
                   { ...papersEn.VII, reason: 'The immune system across fifteen jurisdictions: the Control-Blindness-Shock Loop and its cousins, documented from Russia and China to democratic systems.' },
                   { ...papersEn.IX, reason: 'Incumbent resistance modelled as an adaptive controller: why it structurally outpaces reform coalitions, and why forcing change faster than the system\'s latency allows triggers crisis rather than correction.' },
-                  { ...papersEn.XIII, reason: 'The engine inside the loop: legitimacy as the gain the strongman cannot command, why borrowed legitimacy collapses suddenly, and how suppressing observation to protect it accumulates the hidden debt that the eventual shock is paying off.' },
+                  { ...papersEn.XIII, reason: 'The engine inside the loop: legitimacy as the gain the strongman cannot command, why borrowed legitimacy can fall suddenly, and how suppressing observation to protect it accumulates the hidden debt that the eventual shock is paying off.' },
                 ],
       },
       {
@@ -159,7 +159,7 @@ export const synthesesTranslations = {
         description: 'Why the Earth is speaking and our institutions cannot hear it—and what Earth‑attuned governance requires.',
         borderColor: 'border-l-teal-500 dark:border-l-teal-400',
         furtherReading: [
-                  { ...papersEn.IV, reason: 'The commons result at the heart of the essay: observation dimensionality, not enforcement capacity, determines whether ecosystems survive their governance.' },
+                  { ...papersEn.IV, reason: 'The commons argument at the heart of the essay, corrected in December 2026: the limit comes first, and the less that is seen, the wider its margin must be.' },
                   { ...papersEn.II, reason: 'Why institutions are deaf to the slow signals: the frequency-latency constraint, and the nested architectures that close all frequency bands at once.' },
                   { ...papersEn.X, reason: 'Planetary sensing as an ensemble problem: why Earth observation consolidated into shared models and pipelines reproduces, at global scale, the blindness the essay describes.' },
                   { ...papersEn.XII, reason: 'Why hearing the Earth is not yet governing it: perception has no perimeter but authority does, and a living system is defined by the couplings a boundary cuts — the case for boundaries matched to the Earth\'s seams rather than the inherited map.' },
@@ -216,7 +216,7 @@ export const synthesesTranslations = {
       { ...papersSv.I, digest: 'En långsam institution som försöker hantera en snabb kris anländer alltid i fel fas — och förstärker instabiliteten snarare än att korrigera den. Svarshastigheten är en strukturell egenskap i arkitekturen, inte en fråga om ansträngning eller politisk vilja.' },
       { ...papersSv.II, digest: 'Ingen enskild institution kan hantera både en översvämningskris den här veckan och en demografisk förändring som utspelar sig under decennier. Stabil styrning kräver olika reglernivåer vid olika skalor, där varje nivå bara hanterar det den faktiskt kan nå.' },
       { ...papersSv.III, digest: 'Efter ungefär tre representationslager — medborgare, kommunfullmäktige, riksdag, regering — överstiger bruset från aggregering den kvarvarande signalen. Vad politiker hör liknar föga vad medborgarna faktiskt vill, oavsett hur kompetenta eller ärliga representanterna är.' },
-      { ...papersSv.IV, digest: 'Det som avgör om en gemensam resurs överlever är inte hur strikt reglerna efterlevs, utan hur väl styrningssystemet kan observera resursen. Årliga aggregerade mätningar godkänner förstörelse de inte kan uppfatta. Samhällen inbäddade i landskapet, som kontinuerligt följer det från flera håll, gör inte det.' },
+      { ...papersSv.IV, digest: 'Det som avgör om en gemensam resurs överlever är först hur mycket som får tas, och sedan hur väl det passar det man ser. En bild som är ett år gammal gör skada när gränsen inte lämnar någon marginal, och liten när den gör det. Samhällen inbäddade i landskapet, som följer det från många håll, kan märka det som en årssiffra döljer.' },
       { ...papersSv.V, digest: 'När flera arkitekturfel sammanfaller multipliceras kostnaderna i stället för att adderas. Ett styrningssystem som samtidigt bär rumslig blindhet, långsam återkoppling, preferensosynlighet och ett smalt mätindex kan vara mycket aktivt och knappt fungera — och kan inte se detta i sina egna utdata.' },
       { ...papersSv.VI, digest: 'Vad ett system värdesätter är inte detsamma som vad det kan observera. Mål, observationskanaler, modeller, beslut och aktueringsförmåga kan brista på olika sätt. I en angiven statisk modell beror adekvat reglering på om dolda störningsriktningar spelar roll för uppgiften, inte enbart på antalet dimensioner. Optimering kan förändra exponeringen för evidens, men blindhet och försämring av målet är villkorade utfall, inte oundvikliga följder av ett smalt mätindex.' },
       { ...papersSv.VII, digest: 'I femton landsstudier absorberas reformer som justerar reglerna utan att förändra den bakomliggande arkitekturen av den. De institutioner som är måltavlor har immunsystem — förutsägbara adaptiva reaktioner som späder ut, kapar eller överlever reformen. Den enda pålitliga ingångspunkten är ett skyddat rum där en annan arkitektur kan visa resultat.' },
@@ -266,7 +266,7 @@ export const synthesesTranslations = {
           'Varför statens dövhet för det heliga inte är en kulturell förbiseelse utan en strukturell katastrof.',
         borderColor: 'border-l-purple-500 dark:border-l-purple-400',
         furtherReading: [
-                  { ...papersSv.IV, reason: 'Simuleringen bakom påståendet: ursprungsfolkens bioregionala styrning sänker risken för ekologisk kollaps från över nittio procent till under fyra — eftersom den uppfattar dimensioner staten inte kan se.' },
+                  { ...papersSv.IV, reason: 'Argumentet bakom påståendet: observation på nära håll, genom generationer, uppfattar det som årssiffror missar. Rapportens rättade simulering tillägger att en försiktig gräns kommer först.' },
                   { ...papersSv.VI, reason: 'Hur värden kan påverka observationsprioriteringar och exponering utan att bestämma vad som kan observeras: ett ramverk för att undersöka försummade distinktioner, även sådana som är viktiga för förfädernas traditioner.' },
                   { ...papersSv.X, reason: 'Varför bärarna måste skyddas: en civilisation behöver strukturellt oberoende observatörer, och traditioner som uppfattar vad konsensus inte kan är just sådana.' },
                 ],
@@ -279,7 +279,7 @@ export const synthesesTranslations = {
           'Hur smala observationskanaler kan möjliggöra skador de inte synliggör.',
         borderColor: 'border-l-green-500 dark:border-l-green-400',
         furtherReading: [
-                  { ...papersSv.IV, reason: 'Hela allmänningsanalysen bakom torskberättelsen: varför statlig förvaltning kan prestera sämre än fritt tillträde, och varför Ostroms principer fungerar — de öppnar observationskanaler.' },
+                  { ...papersSv.IV, reason: 'Hela allmänningsanalysen bakom torskberättelsen: hur gammal information och gränser utan marginal samverkar, och hur Ostroms principer kan läsas som observationskanaler.' },
                   { ...papersSv.VI, reason: 'Det uppgiftsrelativa variationsgapet: varför en smal instrumentpanel kan utelämna relevanta distinktioner och varför optimeringsinducerad blindhet kräver evidens om den faktiska observations- och policyarkitekturen.' },
                   { ...papersSv.II, reason: 'Varför den långsamma variabeln är osynlig: ingen styrning på en enda skala kan täcka snabba chocker, säsongscykler och decennietrender samtidigt — bara nästlade, fraktala arkitekturer kan.' },
                   { ...papersSv.X, reason: 'Den nya skörheten: när alla övervakningssystem delar samma modeller och data blir deras blinda fläckar korrelerade — och nästa kollaps är osynlig för alla på en gång.' },
@@ -297,7 +297,7 @@ export const synthesesTranslations = {
                   { ...papersSv.III, reason: 'Matematiken bakom den förträngda kanalen: varför signaler som tvingas genom en enda nod förlorar den variation de bär, oavsett hur skicklig ledaren är.' },
                   { ...papersSv.VII, reason: 'Immunsystemet i femton länder: kontroll–blindhet–chock-loopen och dess släktingar, dokumenterade från Ryssland och Kina till demokratiska system.' },
                   { ...papersSv.IX, reason: 'Etablissemangets motstånd modellerat som en adaptiv regulator: varför det strukturellt är snabbare än reformkoalitioner, och varför förändring som forceras snabbare än systemets latens tillåter utlöser kris snarare än korrigering.' },
-                  { ...papersSv.XIII, reason: 'Motorn inne i slingan: legitimitet som den förstärkning den starke mannen inte kan beordra fram, varför lånad legitimitet kollapsar plötsligt, och hur undertryckandet av observation för att skydda den ackumulerar den dolda skuld som den slutliga chocken betalar av.' },
+                  { ...papersSv.XIII, reason: 'Motorn inne i slingan: legitimitet som den förstärkning den starke mannen inte kan beordra fram, varför lånad legitimitet kan falla plötsligt, och hur undertryckandet av observation för att skydda den ackumulerar den dolda skuld som den slutliga chocken betalar av.' },
                 ],
       },
       {
@@ -351,7 +351,7 @@ export const synthesesTranslations = {
           'Varför jorden talar och våra institutioner inte kan höra den – och vad en jordförankrad styrning kräver.',
         borderColor: 'border-l-teal-500 dark:border-l-teal-400',
         furtherReading: [
-                  { ...papersSv.IV, reason: 'Allmänningsresultatet i essäns kärna: observationens dimensionalitet, inte tillsynskapaciteten, avgör om ekosystem överlever sin styrning.' },
+                  { ...papersSv.IV, reason: 'Allmänningsargumentet i essäns kärna, rättat i december 2026: gränsen kommer först, och ju mindre man ser, desto bredare måste dess marginal vara.' },
                   { ...papersSv.II, reason: 'Varför institutionerna är döva för de långsamma signalerna: frekvens–latens-begränsningen, och de nästlade arkitekturer som täcker alla frekvensband samtidigt.' },
                   { ...papersSv.X, reason: 'Planetär avkänning som ett ensembleproblem: varför jordobservation konsoliderad till delade modeller och pipelines återskapar, i global skala, den blindhet essän beskriver.' },
                   { ...papersSv.XII, reason: 'Varför att höra jorden ännu inte är att styra den: perception har ingen omkrets men auktoritet har det, och ett levande system definieras av de kopplingar en gräns skär av — argumentet för gränser matchade mot jordens sömmar snarare än den nedärvda kartan.' },

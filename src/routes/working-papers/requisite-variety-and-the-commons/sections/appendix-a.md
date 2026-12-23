@@ -32,10 +32,10 @@ K(t) = K_base + A_med·sin(2π·t/P_med) + A_slow·sin(2π·t/P_slow)
 Where:
 - K_base = 100 (baseline per patch)
 - A_med = 8, P_med = 12 months (seasonal cycle)
-- A_slow = −20, P_slow = 240 months (decadal decline)
+- A_slow = −20, P_slow = 240 months (slow cycle)
 - σ_fast = 3.0 (fast stochastic shock per patch per step)
 
-The slow component produces a net carrying capacity decline of approximately 20 units at peak (around month 120), representing long-run environmental degradation.
+The slow component lowers carrying capacity to 80 around month 60, raises it to 120 around month 180 and lowers it to 80 again around month 300. (The first version described this as a net decline.)
 
 ## Ashby variety analysis
 
@@ -57,7 +57,7 @@ The requisite variety condition V(R) ≥ V(D) is met when the governance system 
 - obs_dims ≥ 2 to distinguish seasonal from baseline states
 - obs_dims ≥ 3 with multi-decadal baseline to distinguish slow trends from variability
 
-Only Architecture E satisfies all three conditions in the simulation.
+Only Architecture E is described as satisfying all three conditions. In the published code none of them affects a decision.
 
 ## Feedback loop integrity
 
@@ -72,7 +72,7 @@ Where:
 - obs_latency_penalty = 1 + lag/T (lag in months, T = 360)
 - obs_dims_factor = min(obs_dims / V_disturbance_bands, 1.0)
 
-Open access (A) has corr `<` 0 (extraction rises with stock) but FLI ≈ 0.15 because there is no aggregate coordination. State management (B) has structured quotas but FLI ≈ 0.12 due to the latency penalty. Architecture E achieves FLI ≈ 0.78 — the only architecture with substantial feedback loop integrity across all disturbance bands.
+Open access (A) has corr `<` 0 when extraction does not follow the stock. The values given in the first version (0.15 for A, 0.12 for B and 0.78 for E) are not calculated by the published code and could not be reproduced. They have been withdrawn. The measure itself remains as a proposal.
 
 ## Extraction allocation across patches
 
@@ -117,13 +117,13 @@ Where θ = 0.20 is the collapse threshold fraction and 𝟙(·) is the indicator
 | σ_fast | 3.0 | Fast stochastic shock std dev |
 | A_med | 8.0 | Seasonal amplitude |
 | P_med | 12 | Seasonal period (months) |
-| A_slow | −20.0 | Slow trend amplitude |
-| P_slow | 240 | Slow trend period (months) |
+| A_slow | −20.0 | Slow cycle amplitude |
+| P_slow | 240 | Slow cycle period (months) |
 | θ_collapse | 0.20 | Collapse threshold (fraction of K) |
-| Random seed | 42 | For reproducibility |
+| Random seed | 42 | Published run; 100 and 500 runs in the corrected tables |
 | Warmup | 10 | Steps excluded from metrics |
 
-**Architecture observation parameters (obs_lag, obs_dims, quota_rigidity, sanctioning, slow_signal):**
+**Architecture parameters.** Of these, `obs_dims` changes only the noise in the observed total stock, `quota_rigidity` is used for B and `sanctioning` for D. `obs_lag` and `slow_signal` have no effect on extraction:
 
 | | A | B | C | D | E |
 |---|---|---|---|---|---|

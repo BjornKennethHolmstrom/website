@@ -4,7 +4,7 @@
 
 As with the preceding papers in this series, the concepts here were developed through extended dialogue with multiple AI systems — Claude (Anthropic), ChatGPT (OpenAI), Gemini (Google), DeepSeek, and Grok (xAI) — rather than through direct reading of the primary literature. The references below are the sources those systems identified as foundational, provided for readers who wish to engage with the primary literature directly.
 
-The specific contribution of this paper — formalising commons governance as a requisite variety problem, demonstrating the state management paradox, and characterising traditional ecological knowledge as a slow-variable observation system — emerged from this collaborative process. The underlying theoretical tools belong to long-established traditions in cybernetics, ecology, and institutional economics. This paper brings them together with a simulation that makes the structural results quantitatively visible.
+The specific contribution of this paper — formalising commons governance as a requisite variety problem and characterising traditional ecological knowledge as a slow-variable observation system — emerged from this collaborative process. So did the error corrected in December 2026: the first version drew conclusions from the simulation that nobody had checked against its code. It was found when the result was tested in another model, the [Institutional Coupling Lab](https://bjornkennethholmstrom.github.io/coupling-lab/). The underlying theoretical tools belong to long-established traditions in cybernetics, ecology, and institutional economics. This paper brings them together with a simulation that tests a part of the argument.
 
 ---
 
@@ -28,7 +28,7 @@ The foundational text of cybernetics. Wiener's treatment of feedback control in 
 
 **Ostrom, E. (1990).** *Governing the Commons: The Evolution of Institutions for Collective Action.* Cambridge University Press.
 
-The foundational empirical and theoretical work on self-governing commons institutions. Ostrom's eight design principles are reinterpreted in this paper as a set of observation channel opening mechanisms — institutional arrangements that increase effective observation dimensionality. The performance gap between Architecture C and D in the simulation corresponds to the observation dimensionality difference that Ostrom's principles create.
+The foundational empirical and theoretical work on self-governing commons institutions. Ostrom's eight design principles are reinterpreted in this paper as a set of observation channel opening mechanisms — institutional arrangements that increase effective observation dimensionality. The simulation does not test this reading.
 
 **Ostrom, E. (2005).** *Understanding Institutional Diversity.* Princeton University Press.
 
@@ -56,7 +56,7 @@ The most comprehensive treatment of traditional ecological knowledge as a govern
 
 **Gadgil, M., Berkes, F., & Folke, C. (1993).** Indigenous and traditional knowledge of the environment. *Ambio*, 22(2–3), 151–156.
 
-A foundational paper establishing traditional ecological knowledge as a form of ecological monitoring and governance that operates across timescales unavailable to modern science. The argument that TEK provides information about slow variables is directly relevant to the Architecture E findings.
+A foundational paper establishing traditional ecological knowledge as a form of ecological monitoring and governance that operates across timescales unavailable to modern science. The argument that TEK provides information about slow variables is directly relevant to the discussion of Architecture E.
 
 **Tengö, M., Brondizio, E. S., Elmqvist, T., Malmer, P., & Spierenburg, M. (2014).** Connecting diverse knowledge systems for enhanced ecosystem governance. *Ambio*, 43(5), 579–591.
 
@@ -84,6 +84,24 @@ The foundational text of adaptive management — the framework that most closely
 
 ---
 
+## Fisheries management in practice
+
+*Added in December 2026. Read as abstracts and summaries.*
+
+**Carpenter, G., Kleinjans, R., Villasante, S., & O'Leary, B. C. (2016).** Landing the blame: The influence of EU Member States on quota setting. *Marine Policy*, 64, 9–15. doi:10.1016/j.marpol.2015.11.001.
+
+European catch limits were set 20% above scientific advice on average between 2001 and 2015.
+
+**Edgar, G. J., et al. (2024).** Stock assessment models overstate sustainability of the world's fisheries. *Science*, 385, 860–865. doi:10.1126/science.adl6282.
+
+A comparison of early and later assessments of 230 stocks.
+
+**Hilborn, R., et al. (2020).** Effective fisheries management instrumental in improving fish stock status. *Proceedings of the National Academy of Sciences*, 117(4), 2218–2224. doi:10.1073/pnas.1909726116.
+
+Stocks under strong management have on average grown, and are in better condition than stocks in weakly managed regions.
+
+---
+
 ## Spatial governance and bioregionalism
 
 **Sale, K. (1985).** *Dwellers in the Land: The Bioregional Vision.* Sierra Club Books.
@@ -100,7 +118,7 @@ The Social-Ecological System (SES) framework as an integrative approach to analy
 
 **Cobo, J. M. (1983).** *Study of the Problem of Discrimination Against Indigenous Populations.* United Nations Economic and Social Council.
 
-The foundational UN document establishing the international framework for indigenous rights. The paper's argument that resource sovereignty is an engineering requirement rather than solely a rights-based claim supplements rather than replaces the rights framework Cobo develops.
+The foundational UN document establishing the international framework for indigenous rights. The paper's argument that resource sovereignty also has a structural side, beside the rights-based claim, supplements rather than replaces the rights framework Cobo develops.
 
 **Anaya, S. J. (2004).** *Indigenous Peoples in International Law.* 2nd ed. Oxford University Press.
 

@@ -105,7 +105,7 @@ The parameter \(\alpha(t)\) is not constant. It takes different values depending
 \tag{A.2}
 \]
 
-This piecewise definition captures the empirical regularity that trust is lost more quickly than it is rebuilt. A worsening delivery gap (positive change in squared error) produces a strong negative update; an improving delivery gap produces only a weak positive update. The hysteresis loop in the main text follows directly from this asymmetry.
+This piecewise definition captures the empirical regularity that trust is lost more quickly than it is rebuilt. A worsening delivery gap (positive change in squared error) produces a strong negative update; an improving delivery gap produces only a weak positive update. It makes recovery slower than decline. It does not by itself produce a lasting low‑\(L\) state (see Figures B.5 and B.6).
 
 **Split‑state transparency and the betrayal mechanism.**  
 When the controller suppresses information, the reported state seen by the public diverges from the true state. We model this by a suppression parameter \(\lambda \in [0,1]\) and a promised reference state \(\mathbf{x}_{\text{promised}}\) (typically the target \(\mathbf{0}\)):
@@ -156,7 +156,11 @@ When the sector bounds are narrow—i.e. the asymmetry \(\alpha_{\text{drop}} / 
 
 When the sector bounds are wide—large \(\alpha_{\text{drop}}\) relative to \(\alpha_{\text{recovery}}\), and large \(\gamma\)—the stability disk shrinks. The Circle Criterion may be violated, meaning there exist gain trajectories (legitimacy paths) that destabilise the loop. In that case the system is only **conditionally stable**: a sufficiently large perturbation that drives \(L\) below a critical value \(L_{\text{crit}}\) will cause the loop to diverge from the high‑\(L\) equilibrium and enter the legitimacy trap. This corresponds to a *borrowed*‑legitimacy regime, where the high sensitivity to delivery failures and the catastrophic betrayal penalty make the system vulnerable to a self‑reinforcing collapse.
 
-The locus of \(L_{\text{crit}}\) is not a universal constant but depends on the specific parameters \(\alpha_{\text{drop}}, \alpha_{\text{recovery}}, \beta, \gamma, \delta\) and on the dynamic characteristics of the plant (the eigenvalues of \(\mathbf{A}\)). In the simulation of Part IV, \(L_{\text{crit}}\) is identified numerically as the separatrix of the basins of attraction.
+The locus of \(L_{\text{crit}}\) is not a universal constant but depends on the specific parameters \(\alpha_{\text{drop}}, \alpha_{\text{recovery}}, \beta, \gamma, \delta\) and on the dynamic characteristics of the plant (the eigenvalues of \(\mathbf{A}\)). The last of these is decisive. For \(\mathbf{A} = a\,\mathbf{I}\), \(\mathbf{B} = \mathbf{I}\) and gain \(K\), the governed state is stable when \(a - L K < 1\), so that
+\[
+L^{*} = \frac{a - 1}{K}, \qquad a > 1,
+\]
+and no such threshold exists for \(a \le 1\). With \(a = 1.05\) and \(K \approx 0.96\), \(L^{*} \approx 0.05\). The Circle Criterion has not been evaluated numerically in this paper; the statements about sector bounds above are qualitative.
 
 ## A.5 Built vs. Borrowed Legitimacy: Parameter Sets
 

@@ -36,10 +36,10 @@ Där:
 
 * `K_base = 100` (baslinje per område)
 * `A_med = 8`, `P_med = 12` månader (säsongscykel)
-* `A_slow = −20`, `P_slow = 240` månader (decennienedgång)
+* `A_slow = −20`, `P_slow = 240` månader (långsam cykel)
 * `σ_fast = 3.0` (snabb stokastisk chock per område per tidsteg)
 
-Den långsamma komponenten producerar en nettominskning av bärkraften på cirka 20 enheter vid sin topp (runt månad 120), vilket representerar en långsiktig miljöförstöring.
+Den långsamma komponenten sänker bärkraften till 80 omkring månad 60, höjer den till 120 omkring månad 180 och sänker den till 80 igen omkring månad 300. (Den första versionen beskrev detta som en nettominskning.)
 
 ## Ashbys variationsanalys
 
@@ -63,7 +63,7 @@ Villkoret för erforderlig variation `V(R) ≥ V(D)` uppfylls när styrsystemet 
 * `obs_dims ≥ 2` för att skilja säsongsmässiga från baslinjetillstånd
 * `obs_dims ≥ 3` med baslinje över flera årtionden för att skilja långsamma trender från variabilitet
 
-Endast Arkitektur E uppfyller alla tre villkor i simuleringen.
+Endast Arkitektur E beskrivs som att den uppfyller alla tre villkor. I den publicerade koden påverkar inget av dem något beslut.
 
 ## Återkopplingsloopens integritet
 
@@ -80,7 +80,7 @@ Där:
 * `obs_latency_penalty = 1 + lag/T` (fördröjning i månader, `T = 360`)
 * `obs_dims_factor = min(obs_dims / V_disturbance_bands, 1.0)`
 
-Öppen tillgång (A) har corr `<` 0 (utvinningen ökar med beståndet) men `FLI ≈ 0.15` eftersom det inte finns någon aggregerad samordning. Statlig förvaltning (B) har strukturerade kvoter men `FLI ≈ 0.12` på grund av straffet för fördröjning. Arkitektur E uppnår `FLI ≈ 0.78` — den enda arkitekturen med en betydande integritet i återkopplingsloopen över alla störningsband.
+Öppen tillgång (A) har corr `<` 0 när uttaget inte följer beståndet. Värdena som angavs i den första versionen (0,15 för A, 0,12 för B och 0,78 för E) beräknas inte av den publicerade koden och har inte gått att återskapa. De har dragits tillbaka. Måttet i sig står kvar som ett förslag.
 
 ## Utvinningsallokering över områden
 
@@ -128,13 +128,13 @@ Där `θ = 0.20` är fraktionen för kollapströskeln och `𝟙(·)` är indikat
 | σ_fast | 3.0 | Standardavvikelse för snabb stokastisk chock |
 | A_med | 8.0 | Säsongsmässig amplitud |
 | P_med | 12 | Säsongsmässig period (månader) |
-| A_slow | −20.0 | Amplitud för långsam trend |
-| P_slow | 240 | Period för långsam trend (månader) |
+| A_slow | −20.0 | Amplitud för långsam cykel |
+| P_slow | 240 | Period för långsam cykel (månader) |
 | θ_collapse | 0.20 | Kollapströskel (andel av K) |
-| Random seed | 42 | För reproducerbarhet |
+| Random seed | 42 | Den publicerade körningen; 100 och 500 körningar i de rättade tabellerna |
 | Warmup | 10 | Steg som exkluderas från mätvärden |
 
-**Observationsparametrar för arkitektur (obs_lag, obs_dims, quota_rigidity, sanctioning, slow_signal):**
+**Arkitekturernas parametrar.** Av dessa ändrar `obs_dims` bara bruset i det observerade totala beståndet, `quota_rigidity` används för B och `sanctioning` för D. `obs_lag` och `slow_signal` har ingen effekt på uttaget:
 
 |  | A | B | C | D | E |
 | --- | --- | --- | --- | --- | --- |

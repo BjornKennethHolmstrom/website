@@ -1,4 +1,4 @@
-# Governance as Engineering — Dependency Atlas (v2.3, GA-R02 integration draft)
+# Governance as Engineering — Dependency Atlas (v2.4 draft)
 
 *Internal structural map of the series. Where `brief.md` tells a reader what GaE says, this document records whether GaE hangs together: which claims rest on which, by what kind of relation, how strong each is, which branches are closed, and which open dependency would unlock the most downstream work.*
 
@@ -11,6 +11,8 @@
 *v2.2 accepted (2026-11-25): GA-F01–04 accepted source corrections propagated to the central registry, atlas and briefs. Historical reported values, exact mathematics, stored-table replays and exploratory diagnostics are separated. Dependent paper texts were not audited at that gate; see §9 and the GA-R01 handoff.*
 
 *v2.3 draft: VIII and Self I v0.2 accepted; their corrected VI dependency is explicit, not a validation of institutional or personal measures. The Self I imports from I–V are historical thematic context; XX supplies the scoped ordering criterion. Other dependent sources remain open.*
+
+*v2.4 draft (2026-12-23): source corrections to IV and XIII after a re-reading of their simulation code (§9). IV's ranking of regimes and XIII's universal legitimacy trap are withdrawn; both keep a narrower numerical result. Dependents have not been audited.*
 
 ---
 
@@ -241,7 +243,7 @@ XV ── motivates ──▶ XXVIII (slow permeability as a second loop that th
 ### 3.7 Actuation & the legitimacy coupling state
 
 **XI** — codimension law: one dimension lost per deficient layer; effort superlinear in depth. `[R]` (codimension) / `[IP]` (energy).
-**XIII** — legitimacy: the first endogenous coupling state; multiplies actuation, divides observation noise, collapses with hysteresis when borrowed. `[IP]`. *A coupling state, not an actuation stage.*
+**XIII** — legitimacy: the first endogenous coupling state; multiplies actuation, divides observation noise. A self-sustaining trap needs a problem that grows when ungoverned (`L* = (a−1)/K`) `[R]` scope: linear plant, or openness near zero `[N]` exploratory. Governance reading `[IP]`; corrected 2026-12-23, see §9. *A coupling state, not an actuation stage.*
 
 ```
 XI  ── derives (dual) ──▶ Self-II constitutional self-uncontrollability (via observer–plant identity)
@@ -559,6 +561,10 @@ Source-level verification of exact claims and anchors is required before closing
 
 - **XXVIII methods gap — open.** No preregistration, no committed nulls, no matched comparator, floor evaluated only under the shock it was designed for. Before XXVIII carries downstream weight: register the floor claim with a no-shock price arm and a comparator, gate exploration's uncertainty reduction by exposure (SO-L6), and relate trust T to XIII's legitimacy. Cycle two's mostly-`[IP]` style should not be read as licence to skip this.
 
+- **IV simulation — corrected 2026-12-23.** The code computes an observation lag but never uses it; the slow signal and the spatial distribution never enter a decision. The published ranking follows from the harvest share each rule permits (state 30% a month, community 6.4%). Withdrawn: state management worse than open access *because of* observation; the C→D and D→E "variety jumps"; equity as a co-product. Retained, `[N]` exploratory: the permitted share comes first, and delay costs in proportion to how little margin the rule leaves. The Ashby argument for proximity stays `[IP]` and is not supported by this simulation. Dependents (V, Self I) not audited.
+
+- **XIII simulation — corrected 2026-12-23.** The text stated A = 0.95; the figures used A = 1.05. Withdrawn: the trap as a property of any legitimacy-coupled system, asymmetry as its cause, hysteresis as a simulation result. Retained: `L* = (a−1)/K` for a > 1 `[R]` scoped; the openness needed to escape the trap where problems heal, higher for borrowed than for built legitimacy `[N]` exploratory; deeper but not longer falls after revealed deception `[N]` exploratory. Dependents (Self II, Self III) and the overlap with XXVIII's trust T not audited.
+
 - **`[N]` sub-labels — proposal.** `[N]` currently covers both preregistered confirmatory results and declared or post hoc exploratory ones. SO's vocabulary (C / PD / ED / EP / ST) separates them. Recommend adopting it as a sub-label on `[N]` in this atlas and `papers.yaml`; the public brief need not change.
 
 - **XXVII mutual-information claim — LIVE CORRECTION, affects the paper and the brief.** External review reports that the strong claim — *the two geometries carry identical marginal MI at every displacement level, so any value difference is information-independent* — is false at nonuniform POMDP beliefs. The defensible statement: the geometries share output cardinality, `q`, `m`, likelihood spectrum, and **uniform-prior one-observation** MI, but can differ in **belief-conditioned** MI and sequential value, because they assign the likelihood levels to different latent classes. Tier consequences: scalar-`q` non-representability stays `[R]`; attenuation and geometry dependence stay `[N]`; the *general* alignment claim stays `[IP]`; the "cannot be an information-quantity effect" *inference* must be narrowed or dropped. Both brief tables and prose now use the qualified formulation. The paper key-claims and §5.2 and the actual simulation remain to be checked; the source-level correction is not closed.
@@ -579,7 +585,7 @@ Full claims in §3; this is number → object.
 | I | (latency/fidelity) | fidelity | responsiveness ceilings; averaging problem | IP |
 | II | (multi-frequency) | disturbance | single-speed mismatch | IP |
 | III | (representation chain) | fidelity | constitutional unobservability | IP |
-| IV | (point of contact) | dimensional adequacy | requisite variety at contact | IP |
+| IV | (point of contact) | dimensional adequacy | requisite variety at contact; permitted share and margin (corrected 2026-12-23) | N (exploratory) / IP |
 | V | (coordination tax) | composition | multiplicative compounding | R |
 | VI | The Variety Gap | task-relative adequacy | distinct evaluation/observation/model/decision/actuation; static hidden-direction condition | R (scoped) / IP |
 | VII | (reform) | reform | reform disappoints; protected experimental space | H |
@@ -588,7 +594,7 @@ Full claims in §3; this is number → object.
 | X | (distributed sensing) | diversity | correlation tax; ρ_eff≈0.97 tested | R / **E** |
 | XI | (actuation) | actuation | codimension law; uncontrollability | R / IP |
 | XII | (boundary) | boundary | boundary as design variable; pooling paradox | IP |
-| XIII | (legitimacy) | coupling state | legitimacy as endogenous coupling | IP |
+| XIII | (legitimacy) | coupling state | legitimacy as endogenous coupling; trap conditions (corrected 2026-12-23) | R (scoped) / N (exploratory) / IP |
 | XIV | (learning) | learning | conditional information acquisition; RLS and sunset rank | R (scoped) / IP |
 | XV | (bottleneck) | composition | adaptive rate = min stage rate | R |
 | XVI | (exploration) | learning | stationary partition law and finite-N bottleneck; locality diagnostic | R (scoped) / IP |

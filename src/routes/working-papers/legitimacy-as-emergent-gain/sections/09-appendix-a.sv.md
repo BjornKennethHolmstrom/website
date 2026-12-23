@@ -105,7 +105,7 @@ Parametern \(\alpha(t)\) är inte konstant. Den antar olika värden beroende på
 \tag{A.2}
 \]
 
-Denna styckvisa definition fångar den empiriska regelbundenheten att förtroende förloras snabbare än det återuppbyggs. Ett försämrat leveransgap (positiv förändring i kvadrerat fel) producerar en stark negativ uppdatering; ett förbättrat leveransgap producerar endast en svag positiv uppdatering. Hysteresloopen i huvudtexten följer direkt från denna asymmetri.
+Denna styckvisa definition fångar den empiriska regelbundenheten att förtroende förloras snabbare än det återuppbyggs. Ett försämrat leveransgap (positiv förändring i kvadrerat fel) producerar en stark negativ uppdatering; ett förbättrat leveransgap producerar endast en svag positiv uppdatering. Den gör återhämtningen långsammare än nedgången. Den skapar inte i sig ett varaktigt låg-\(L\)-tillstånd (se Figur B.5 och B.6).
 
 **Delat-tillstånd-transparens och sveksmekanismen.**  
 När regulatorn undertrycker information divergerar det rapporterade tillstånd som allmänheten ser från det sanna tillståndet. Vi modellerar detta med en undertryckningsparameter \(\lambda \in [0,1]\) och ett utlovat referenstillstånd \(\mathbf{x}_{\text{utlovat}}\) (typiskt målet \(\mathbf{0}\)):
@@ -156,7 +156,11 @@ När sektorgränserna är smala — dvs. asymmetrin \(\alpha_{\text{nedgång}} /
 
 När sektorgränserna är breda — stort \(\alpha_{\text{nedgång}}\) i förhållande till \(\alpha_{\text{återhämtning}}\), och stort \(\gamma\) — krymper stabilitetscirkelskivan. Cirkelkriteriet kan vara överträtt, vilket innebär att det existerar förstärkningsbanor (legitimitetsvägar) som destabiliserar slingan. I det fallet är systemet endast **betingat stabilt**: en tillräckligt stor perturbation som driver \(L\) under ett kritiskt värde \(L_{\text{krit}}\) kommer att få slingan att divergera från hög-\(L\)-jämviktsläget och inträda i legitimitetsfällan. Detta motsvarar en *lånad*-legitimitets-regim, där den höga känsligheten för leveransmisslyckanden och den katastrofala sveksbestraffningen gör systemet sårbart för en självförstärkande kollaps.
 
-Locus för \(L_{\text{krit}}\) är inte en universell konstant utan beror på de specifika parametrarna \(\alpha_{\text{nedgång}}, \alpha_{\text{återhämtning}}, \beta, \gamma, \delta\) och på anläggningens dynamiska karakteristik (egenvärdena för \(\mathbf{A}\)). I simuleringen i Del IV identifieras \(L_{\text{krit}}\) numeriskt som separatrisen för attraktionsbassängerna.
+Locus för \(L_{\text{krit}}\) är inte en universell konstant utan beror på de specifika parametrarna \(\alpha_{\text{nedgång}}, \alpha_{\text{återhämtning}}, \beta, \gamma, \delta\) och på anläggningens dynamiska karakteristik (egenvärdena för \(\mathbf{A}\)). Det sista är avgörande. För \(\mathbf{A} = a\,\mathbf{I}\), \(\mathbf{B} = \mathbf{I}\) och förstärkningen \(K\) är det styrda tillståndet stabilt när \(a - L K < 1\), så att
+\[
+L^{*} = \frac{a - 1}{K}, \qquad a > 1,
+\]
+och ingen sådan tröskel finns för \(a \le 1\). Med \(a = 1.05\) och \(K \approx 0.96\) är \(L^{*} \approx 0.05\). Cirkelkriteriet har inte beräknats numeriskt i detta papper; påståendena ovan om sektorgränser är kvalitativa.
 
 ## A.5 Byggd vs. lånad legitimitet: Parameteruppsättningar
 
