@@ -31,6 +31,8 @@ export const aboutTranslations = {
 
 			inspirationTitle: 'What Inspires Me',
 			inspirations: [
+    'The human potential',
+    'Compassion for all parts of reality',
 				'The intelligence and interconnectedness found in natural and social systems.',
 				'The possibility of using technology to expand human and ecological flourishing.',
 				'The meeting points between science, mathematics, philosophy, art, and spirituality.',
@@ -73,6 +75,8 @@ export const aboutTranslations = {
 
 			inspirationTitle: 'Det som inspirerar mig',
 			inspirations: [
+    'Den mänskliga potentialen',
+    'Medkänsla för alla delar av verkligheten',
 				'Den intelligens och sammanlänkning som finns i naturliga och sociala system.',
 				'Möjligheten att använda teknik för att främja mänskligt och ekologiskt blomstrande.',
 				'Mötespunkterna mellan vetenskap, matematik, filosofi, konst och andlighet.',
