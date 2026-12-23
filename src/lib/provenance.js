@@ -131,16 +131,17 @@ function normalize(lang) {
 /**
  * @param {string} [lang] e.g. 'en', 'sv', 'pt_br', 'pt-BR'
  * @param {'ai' | 'human'} [kind] 'human' for texts you wrote yourself
+ * @param {string} [models] only when a text was written by other models than MODELS
  * @returns {{ lang: string, dir: 'ltr' | 'rtl', byline: string, note: string | null, more: string, paper: string | null, citeSuffix: string }}
  */
-export function getProvenance(lang = 'en', kind = 'ai') {
+export function getProvenance(lang = 'en', kind = 'ai', models = MODELS) {
 	const key = normalize(lang);
 	const t = TEXT[key];
 	return {
 		lang: key === 'pt_br' ? 'pt-BR' : key,
 		dir: RTL.has(key) ? 'rtl' : 'ltr',
 		byline: kind === 'human' ? t.human : t.byline,
-		note: kind === 'human' ? null : t.note.replaceAll('{models}', MODELS),
+		note: kind === 'human' ? null : t.note.replaceAll('{models}', models),
 		more: t.more,
 		// Working papers only (English and Swedish)
 		paper: kind === 'human' ? null : (t.paper ?? TEXT.en.paper),

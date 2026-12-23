@@ -6,6 +6,7 @@
 	  <Provenance compact />              byline only, for cards and lists
 	  <Provenance align="start" />        left-aligned box, for left-aligned headers (essays)
 	  <Provenance paper />                adds the "derivations not checked" line (working papers)
+	  <Provenance models="Claude" />      names other models than the site default
 -->
 <script lang="ts">
 	import { language } from '$lib/stores/languageStore';
@@ -16,16 +17,18 @@
 		kind = 'ai',
 		compact = false,
 		align = 'center',
-		paper = false
+		paper = false,
+		models = undefined
 	}: {
 		lang?: string;
 		kind?: 'ai' | 'human';
 		compact?: boolean;
 		align?: 'center' | 'start';
 		paper?: boolean;
+		models?: string;
 	} = $props();
 
-	let p = $derived(getProvenance(lang ?? $language, kind));
+	let p = $derived(getProvenance(lang ?? $language, kind, models));
 </script>
 
 {#if compact || kind === 'human'}

@@ -91,6 +91,25 @@
     }
   ] as const;
 
+  // Pilot notes: small tests of the ideas, lighter than the numbered working papers.
+  const pilotNotes = [
+    {
+      url: '/systemic-optimization/when-the-brief-is-wrong',
+      title: {
+        en: 'When the Brief Is Wrong: A Pilot with AI Flood Advisers',
+        sv: 'När uppdraget är fel: en pilot med AI-rådgivare om översvämningar'
+      },
+      desc: {
+        en: 'Do AI advisers question an incomplete brief when a resident says it is wrong? Four diagnostic questions made one model more open about what could overturn its advice, but its plans no better. An unplanned finding: checking the plan against the brief’s rules may help a wrong brief survive.',
+        sv: 'Ifrågasätter AI-rådgivare ett ofullständigt uppdrag när en invånare säger att det är fel? Fyra diagnostiska frågor gjorde en modell öppnare med vad som kunde kullkasta dess råd, men planerna blev inte bättre. Ett oplanerat fynd: att kontrollera planen mot uppdragets regler kan hjälpa ett felaktigt uppdrag att leva kvar.'
+      },
+      status: {
+        en: 'Pilot · 23 December 2026 · One of two models responded · Not peer-reviewed',
+        sv: 'Pilot · 23 december 2026 · En av två modeller påverkades · Ej sakkunniggranskad'
+      }
+    }
+  ] as const;
+
   const content = {
     en: {
       seoTitle: 'Systemic Optimization | Björn Kenneth Holmström',
@@ -133,6 +152,10 @@
       readOnline: 'Read online',
       pdfEn: 'PDF (English)',
       pdfSv: 'PDF (Swedish)',
+      notesTitle: 'Pilot notes',
+      notesIntro:
+        'Small, early tests of the ideas, published with what went wrong. They use an adapted version of the questions from Working Paper 0 with AI models, and do not validate the Decision Audit below.',
+      readNote: 'Read the note',
       auditTitle: 'Decision Audit: a workshop tool',
       auditLead: 'Are we making the right decision — or optimizing the wrong problem?',
       auditIntro:
@@ -204,6 +227,10 @@
       readOnline: 'Läs online',
       pdfEn: 'PDF (engelska)',
       pdfSv: 'PDF (svenska)',
+      notesTitle: 'Pilotnoter',
+      notesIntro:
+        'Små, tidiga test av idéerna, publicerade tillsammans med det som gick fel. De använder en anpassad version av frågorna från arbetsrapport 0 med AI-modeller och validerar inte beslutsgranskningen nedan.',
+      readNote: 'Läs pilotnoten',
       auditTitle: 'Beslutsgranskning: ett workshopverktyg',
       auditLead: 'Fattar vi rätt beslut – eller optimerar vi fel problem?',
       auditIntro:
@@ -317,6 +344,22 @@
               <a href={p.pdf.sv} download class="text-[var(--color-page-accent)] hover:underline">{c.pdfSv}</a>
             </div>
           </div>
+        </div>
+      {/each}
+    </div>
+  </section>
+
+  <!-- Pilot notes -->
+  <section class="mt-16 scroll-mt-24" aria-labelledby="pilot-notes-title" id="pilot-notes">
+    <h2 id="pilot-notes-title" class="mb-2 text-2xl font-semibold" style="color: var(--color-page-accent)">{c.notesTitle}</h2>
+    <p class="mb-6 opacity-70">{c.notesIntro}</p>
+    <div class="space-y-6">
+      {#each pilotNotes as n (n.url)}
+        <div class="rounded-xl border border-[var(--color-separator)] bg-[var(--color-card-bg)] p-6 text-[var(--color-card-text)]">
+          <h3 class="mb-2 text-xl font-bold leading-tight"><a href={n.url} class="hover:underline">{n.title[currentLang]}</a></h3>
+          <p class="mb-3 text-sm leading-relaxed opacity-90">{n.desc[currentLang]}</p>
+          <p class="mb-4 text-xs opacity-70">{n.status[currentLang]}</p>
+          <a href={n.url} class="text-sm font-medium text-[var(--color-page-accent)] hover:underline">{c.readNote} →</a>
         </div>
       {/each}
     </div>
