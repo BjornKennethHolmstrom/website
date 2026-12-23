@@ -93,7 +93,6 @@
     type: 'img',
     key: 'subsidiarity',
     logo: 'logo-subsidiarity.svg',
-				badge: 'NEW',
     url: 'https://svensksubsidiaritet.se'/*,
     badge: 'PILOT'*/
    },
@@ -112,12 +111,6 @@
 			}
 		],
   architecture: [
-			{
-				type: 'emoji',
-				key: 'civicbase',
-				emoji: '🛡️', // Shield for CivicBase (formerly CosmicSyncCore)
-				url: 'https://github.com/GlobalGovernanceFrameworks/CivicBase'
-			},
 			{
 				type: 'img',
 				key: 'mycel',
@@ -236,7 +229,6 @@
           key: 'reportsSweden',
           emoji: '🇸🇪',
           url: '/reports/sweden-competence-trap',
-   	      badge: 'NEW'
       },
       {
           key: 'reportsIndia',
