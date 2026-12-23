@@ -23,7 +23,7 @@ där α fångar dysfunktionens naturliga tendens att fördjupas när den lämnas
 
 *D*_syn(*t*) = *D*(*t*) · (1 − *c*_syn · *B*(*t*))
 
-Synlighetskoefficienten *c*_syn bestämmer hur mycket förbikopplingen maskerar den underliggande dysfunktionen: när *B* ökar avtar den synliga signalen av dysfunktion även om *D* förblir hög.
+Maskeringskoefficienten *c*_syn bestämmer hur mycket förbikopplingen maskerar den underliggande dysfunktionen: när *B* ökar avtar den synliga signalen av dysfunktion även om *D* förblir hög.
 
 Förbikopplingskapaciteten utvecklas enligt:
 
@@ -36,7 +36,7 @@ Tre scenarier jämförs, vart och ett med identiska initialvillkor (*D*(0) = 0,4
 
 1. **Ingen förbikoppling.** *B* är permanent noll; allt reformtryck riktas direkt mot grunden.
 2. **Permanent förbikoppling.** *R*_B(*t*) är positiv och konstant; förbikopplingen expanderar men kopplas aldrig tillbaka till reform av grunden.
-3. **Solnedgångskopplad förbikoppling.** *R*_B(*t*) är positiv, men när *B*(*t*) överstiger ett tröskelvärde *B*_solnedgång ökas kopplingsparametern *c*_syn — förbikopplingens framgång görs medvetet så att den *ökar* synligheten av kvarvarande dysfunktion, vilket överför tryck tillbaka till grunden. Detta är den strukturella mekanismen från avsnitt 4.2.
+3. **Solnedgångskopplad förbikoppling.** *R*_B(*t*) är positiv, men när *B*(*t*) överstiger ett tröskelvärde *B*_solnedgång *sänks* maskeringskoefficienten *c*_syn — förbikopplingens framgång görs medvetet så att den ökar synligheten av kvarvarande dysfunktion, vilket överför tryck tillbaka till grunden. Detta är den strukturella mekanismen från avsnitt 4.2.
 
 **Förväntade utdata.**
 - *Tidsseriepaneler*: *D*(*t*), *B*(*t*) och *D*_syn(*t*) för varje scenario, med fördelningar från Monte Carlo‑ensemblen.
@@ -82,7 +82,9 @@ där **Ŷ**_R och **Ŷ**_I är de brusiga observationer som är tillgängliga f�
 - *Representativa banor*: **X**(*t*)-projektioner för tre illustrativa parameterkombinationer (framgång, absorption, oscillation).
 - *Bekräftelse av förstärkningstak*: överlagring av oscillationsutfall på **K**_R mot 1/(τ_R · |**A**|)-planet, som testar huruvida det förutsagda taket sammanfaller med observerad instabilitet.
 
-Det kritiska syftet med denna simulering är att disciplinera de formella påståendena i avsnitt 2.2. Om en ren tröskel vid Ω = 1 framträder — det vill säga om utfallen övervägande är *framgång* eller *oscillation* när Ω ≥ 1 och *absorption* när Ω `<` 1, över ett intervall av latenskvoter — förtjänar den heuristiska olikheten sin plats i pappret. Om gränsen är oskarp, med framgång och absorption inflätade i Ω ≥ 1‑regionen, måste pappret mjuka upp sitt formella språk och presentera Ω som en diagnostisk indikator snarare än ett tröskelvillkor. Simuleringen körs *innan* den slutliga versionen av avsnitt 2.2 skrivs, inte efter.
+*(Så här var simuleringen planerad. Den publicerade koden skiljer sig på flera punkter, som anges i avsnitt 6.5.)*
+
+Det kritiska syftet med denna simulering är att disciplinera de formella påståendena i avsnitt 2.2. Om en ren tröskel vid Ω = 1 framträder — det vill säga om utfallen övervägande är *framgång* eller *oscillation* när Ω ≥ 1 och *absorption* när Ω `<` 1, över ett intervall av latenskvoter — förtjänar den heuristiska olikheten sin plats i pappret. Om gränsen är oskarp, med framgång och absorption inflätade i Ω ≥ 1‑regionen, måste pappret mjuka upp sitt formella språk och presentera Ω som en diagnostisk indikator snarare än ett tröskelvillkor. Gränsen var oskarp, och avsnitt 2.2 har ändrats.
 
 ## 6.3 Simulering C: Kapplöpningen om övergångsbandbredd
 
@@ -113,7 +115,7 @@ Krishanteringsandelen utvecklas som:
 där *G*_krit är tröskeln för konstitutionell oobserverbarhet från teknisk rapport III och VI. När *G* ≥ *G*_krit konsumeras all kapacitet av krishantering, och β_effektiv faller till noll.
 
 **Kritiska trösklar.**
-- **Övergångsbandbreddsfällans tröskel** *G*_fälla: värdet på *G* vid vilket β_effektiv faller under α (den krävda anpassningstakten). När *G* överstiger *G*_fälla växer gapet autonomt eftersom systemet inte längre kan anpassas tillräckligt snabbt för att stänga det. Denna tröskel nås *före* *G*_krit närhelst α `>` 0 och *c*_koppling `>` 0.
+- **Övergångsbandbreddsfällans tröskel** *G*_fälla: värdet på *G* vid vilket β_effektiv faller under α (den krävda anpassningstakten). När *G* överstiger *G*_fälla växer gapet autonomt eftersom systemet inte längre kan anpassas tillräckligt snabbt för att stänga det. Löser man ut den får man *G*_fälla = (1 − α/β_nominell) / *c*_koppling. Den finns bara när β_nominell `>` α; ett system som är långsammare än så förlorar mark från början. När den finns ligger den aldrig över *G*_krit, eftersom β_effektiv är noll där.
 - **Upplösningströskeln** *G*_krit: värdet vid vilket systemets observationskanaler blir konstitutionellt oinformativa. Detta är punkten utan perceptuell återvändo; före den kan systemet fortfarande se att det sviktar; efter den blir själva misslyckandet osynligt.
 
 Tvåtröskelstrukturen — *G*_fälla `<` *G*_krit — är simuleringens centrala förutsägelse. Ett system korsar *G*_fälla först och förlorar kapaciteten för fredlig självomgestaltning medan det fortfarande framstår som operativt funktionellt. *G*_krit följer senare, och upplösning är då oundviklig.
@@ -139,7 +141,35 @@ Alla simuleringar delar en uppsättning åtaganden som återspeglar seriens epis
 
 Varje simulering använder Monte Carlo‑replikering: 100 oberoende frön för Simulering A och C, och 50 frön per rutnätscell för Simulering B (givet det större parametersvepet, för att hålla beräkningen hanterbar). Resultat rapporteras som fördelningar (median, kvartilavstånd) snarare än enstaka körningars banor. Varje simulering inkluderar minst en parametersveps‑värmekarta som demonstrerar det kvalitativa resultatets robusthet över ett plausibelt intervall av parametervärden.
 
-Simuleringarna är inte kalibrerade mot empiriska data. De är teoretiska instrument vars parametrar är illustrativa snarare än uppskattade. Pappret gör inte anspråk på att de specifika numeriska trösklarna — det exakta värdet på *G*_fälla, den exakta latenskvot vid vilken oscillation inträffar — överförs till något verkligt styrsystem. Påståendet är att de *kvalitativa mönstren* — den stabila attraktorn under en permanent förbikoppling, fasövergången kring Ω = 1, tvåtröskelfällan — är strukturella konsekvenser av de modellerade mekanismerna och bör vara observerbara i varje system som instansierar dessa mekanismer med tillräcklig trohet. Huruvida verkliga styrsystem faktiskt instansierar dem, och med vilka parametervärden, är den empiriska fråga som mätramverket från teknisk rapport VIII är utformat för att adressera.
+Simuleringarna är inte kalibrerade mot empiriska data. De är teoretiska instrument vars parametrar är illustrativa snarare än uppskattade. Pappret gör inte anspråk på att de specifika numeriska trösklarna — det exakta värdet på *G*_fälla, den exakta latenskvot vid vilken oscillation inträffar — överförs till något verkligt styrsystem. Påståendet är att de *kvalitativa mönstren* — den stabila attraktorn under en permanent förbikoppling som döljer problemet, tvåtröskelfällan — är strukturella konsekvenser av de modellerade mekanismerna och bör vara observerbara i varje system som instansierar dessa mekanismer med tillräcklig trohet. Huruvida verkliga styrsystem faktiskt instansierar dem, och med vilka parametervärden, är den empiriska fråga som mätramverket från teknisk rapport VIII är utformat för att adressera.
+
+## 6.5 Resultat, och vad de vilar på
+
+Detta avsnitt lades till i december 2026. Tabellen för Simulering A kommer från [`paper_nine_again.py`](https://github.com/BjornKennethHolmstrom/coupling-lab/blob/main/model/paper_nine_again.py) i Institutional Coupling Lab, en kort version av den publicerade modellen med 200 frön. De andra siffrorna kommer från de publicerade skripten och från `paper_ix_assumption_checks.py` i det åtföljande repositoriet, som slår på och av antagandena.
+
+Den publicerade koden är inte identisk med planerna ovan. Simulering A körs i 500 steg från en dysfunktion på 0,8, med 75 frön; dess dysfunktion växer med en konstant mängd i stället för av sig själv; och dess solnedgång stänger förbikopplingen medan reformen drivs på 2,5 gånger så hårt. Simulering B har tio dimensioner i stället för fyra och ingen klass för oscillation. Simulering C låter förmågan till reform förbrukas och växa tillbaka, med 60 frön.
+
+**Simulering A, som publicerad.** Dysfunktionen i slutet, och hur väl saker fungerar (0 till 1, medianen i slutet och genomsnittet över hela körningen):
+
+| | Dysfunktion | Fungerar, slutet | Fungerar, genomsnitt |
+|---|---|---|---|
+| Ingen förbikoppling | 0,26 | 0,74 | 0,67 |
+| Permanent förbikoppling | 0,38 | 0,65 | 0,61 |
+| Solnedgång vid 45 %, som publicerad | 0,17 | 0,83 | 0,77 |
+| Solnedgång, utan 2,5 gånger hårdare tryck | 0,26 | 0,74 | 0,67 |
+| Permanent förbikoppling som fungerar väl ändå | 0,47 | 0,80 | 0,77 |
+| Permanent förbikoppling som inte döljer något | 0,26 | 0,75 | 0,70 |
+
+Förbikopplingsfällan uppträder som den beskrevs. Den är ett annat viloläge, snarare än ett av två mellan vilka startpunkten avgör. Den försvinner när förbikopplingen inte döljer något, den vänds till en vinst när förbikopplingen fungerar väl oberoende av grunden, och solnedgångens framgång kommer från det antagna hårdare trycket.
+
+**Appendix B, löst för 20 000 kombinationer av parametrar.** Utan förbikoppling läker grunden i 77 % av dem, och med en permanent förbikoppling i 57 %. Av de fall som läker utan förbikoppling fastnar 26 % i fällan med en. Solnedgången som den först var skriven gjorde dysfunktionen värre i 53 % av kombinationerna och bättre i ingen. Med rättat tecken befriar den 59 % av dem som sitter fast; resten blir inte fria, nästan alltid för att för lite görs synligt för att uppfylla (B.11). En förbikoppling som inte döljer något läker i samma fall som ingen förbikoppling.
+
+**Simulering B.** Med en reform som täcker 8 av 10 dimensioner sjunker arkitekturens kvalitet i slutet jämnt, från 0,76 när den etablerade bevakar en dimension till 0,23 när den bevakar alla tio. Inget särskilt händer vid Ω = 1. Där de två möts avgörs utfallet av deras relativa styrka: med Ω = 0,8 går kvaliteten från 0,24 när reformen är en fjärdedel så stark som den etablerade till 0,72 när den är åtta gånger så stark. Effekten av latens kommer från en antagen förstärkning av den snabbare sidan. Utan den ger en latenskvot på allt från 0,13 till 1 samma resultat (0,49). Det tydligaste fyndet är det enklaste: reformen går igenom på de dimensioner som ingen försvarar.
+
+**Simulering C.** Den låsta regimen har förbrukat sin förmåga till reform efter omkring 30 steg, vid *G* ≈ 0,61, och kollapsar omkring hundra steg senare. Men dess punkt utan återvändo är ett gap på 0,04, och den började på 0,30: den var förlorad innan simuleringen började. Det förbikopplingstunga systemet börjar strax under sin egen punkt (0,34) och återhämtar sig, om inte kraven accelererar. Federationen kunde återhämta sig från ett gap på upp till 1,7. Om kriser inte trängde undan reform skulle ingen av de två sista ha någon punkt utan återvändo alls.
+
+![Tre paneler. Vänster: det verkliga problemet läker i 77 procent av kombinationerna utan förbikoppling, 57 med en permanent, 44 med solnedgången som den först var skriven och 69 med rättat tecken. Mitten: arkitekturens kvalitet stiger med reformens styrka både när omega är 0,8 och när det är 1,6. Höger: gapet i den låsta regimen växer från början och passerar den publicerade punkten vid steg 34, långt över sin punkt utan återvändo.](/working-papers/images/political-economy-of-requisite-governance/paper_ix_assumption_checks.png)
+*Vänster:* hur ofta grunden läker i ekvationerna i Appendix B, över 20 000 kombinationer. *Mitten:* kvaliteten i slutet i Simulering B efter hur stark reformen är, för två värden på Ω. *Höger:* Simulering C utan brus; punkten markerar det ögonblick som den första versionen angav.
 
 ---
 

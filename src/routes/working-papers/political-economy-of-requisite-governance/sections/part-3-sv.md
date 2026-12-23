@@ -17,13 +17,15 @@ Förbikopplingen reducerar *synlig* dysfunktion — den signal som skapar politi
 
 Dynamiken är:
 
-**D**(*t*+1) = **D**(*t*) + α · (1 − **D**_syn(*t*)) − β · **R**(*t*)
+**D**(*t*+1) = **D**(*t*) + α · **D**(*t*) · (1 − **D**(*t*)) − β · **R**(*t*)
 
-**B**(*t*+1) = **B**(*t*) + γ · **R**_B(*t*) · (1 − **B**(*t*)/**B**_max(**D**(*t*)))
+**B**(*t*+1) = **B**(*t*) + γ · **R**_B(*t*) · (1 − **B**(*t*)/**B**_max(**D**(*t*))) − δ · **B**(*t*)
 
 där **R**(*t*) är reformansträngning riktad mot grunden, **R**_B(*t*) är ansträngning riktad mot att utvidga förbikopplingen, och **B**_max(**D**) är en avtagande funktion: ju mer dysfunktionell grunden är, desto lägre är taket för förbikopplingens effektivitet. Fällan är det jämviktsläge där **B** är tillräckligt högt för att dämpa **D**_syn till politiskt tolerabla nivåer, men **D** förblir tillräckligt högt för att **B**_max(**D**) ligger långt under prestandan hos en genuint reformerad arkitektur. Systemet har fastnat: förbikopplingen är för framgångsrik för att överges men för begränsad för att lösa det underliggande problemet.
 
-Simulering A (Del VI) demonstrerar detta jämviktsläge och dess beroende av kopplingen mellan **B**_max och **D**. Det kritiska flyktvillkoret är en *solnedgångskoppling*: en mekanism som överför tryck tillbaka till grunden i takt med att förbikopplingens egen prestanda förbättras, så att **B** och **D** inte är oberoende utan länkade genom ett åtagande att förbikopplingen antingen kommer att tvinga fram reform av grunden eller avvecklas. Den mekanismen utvecklas i avsnitt 4.2.
+**När fällan finns.** Tre saker måste sammanfalla (Appendix B). Dysfunktionen måste växa av sig själv när ingen gör något (α större än noll). Förbikopplingen måste dölja den, så att mindre av den syns. Och det som ändå syns måste driva på reformen svagare än dysfunktionen växer. Om någon av de tre saknas läker grunden med förbikopplingen på plats, precis som den skulle ha gjort utan den. En förbikoppling som inte döljer något är alltså ingen fälla, hur stor den än blir. Fällan är inte heller någon förlust när förbikopplingen fungerar väl oberoende av grunden: människor får det då bättre med den än utan den, även om grunden aldrig lagas (avsnitt 6.5).
+
+En väg ut är en *solnedgångskoppling*: en mekanism som överför tryck tillbaka till grunden i takt med att förbikopplingens egen prestanda förbättras, så att **B** och **D** inte är oberoende utan länkade genom ett åtagande att förbikopplingen antingen kommer att tvinga fram reform av grunden eller avvecklas. Den mekanismen utvecklas i avsnitt 4.2.
 
 ## 3.2 Läsbarhetsproblemet
 
@@ -71,6 +73,6 @@ Flykt från denna fälla kräver en av två strukturella förändringar av över
 
 ---
 
-Dessa tre fällor — förbikoppling, läsbarhet, incitamentskompatibilitet — är inte oberoende. De interagerar. Förbikopplingsfällan och läsbarhetsfällan förstärker varandra: förbikopplingen minskar synlig dysfunktion, vilket förminskar reformkoalitionens observationsmatris, vilket gör den kvarvarande dysfunktionen svårare att diagnostisera. Läsbarhetsfällan och incitamentskompatibilitetsfällan förstärker varandra: den etablerade kontrollerar observationskanalerna, vilket tillåter den att kontrollera vad reformkoalitionen uppfattar som framgångsrik implementering, vilket tillåter den att dämpa aktiveringen samtidigt som den rapporterar efterlevnad. Och alla tre fällorna befinner sig inom de aggregerade varietets‑ och latensbegränsningar som fastställts i Del II: en reformkoalition med Ω `<` 1 är strukturellt oförmögen att undkomma någon av dem, eftersom den saknar den dimensionella kapaciteten att skilja fällan från genuina framsteg.
+Dessa tre fällor — förbikoppling, läsbarhet, incitamentskompatibilitet — är inte oberoende. De interagerar. Förbikopplingsfällan och läsbarhetsfällan förstärker varandra: förbikopplingen minskar synlig dysfunktion, vilket förminskar reformkoalitionens observationsmatris, vilket gör den kvarvarande dysfunktionen svårare att diagnostisera. Läsbarhetsfällan och incitamentskompatibilitetsfällan förstärker varandra: den etablerade kontrollerar observationskanalerna, vilket tillåter den att kontrollera vad reformkoalitionen uppfattar som framgångsrik implementering, vilket tillåter den att dämpa aktiveringen samtidigt som den rapporterar efterlevnad. Och alla tre fällorna befinner sig inom de aggregerade varietets‑ och latensbegränsningar som fastställts i Del II: en reformkoalition med ett lågt Ω har svårare att undkomma någon av dem, eftersom den har färre sätt att skilja fällan från verkliga framsteg.
 
 Del IV härleder nu de konstruktionsprinciper som motsvarar varje fälla och specificerar de strukturella egenskaper som övergångsmekanismer måste ha för att bryta de jämviktslägen som beskrivits ovan. Kartläggningen från fälla till princip följer seriens etablerade mönster: varje arkitektoniskt fel adresseras av en specifik strukturell respons, och responsen är bärande — ta bort den, och fällan slår till igen.

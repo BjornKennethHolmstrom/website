@@ -1,6 +1,6 @@
 # Appendix B: En minimal modell av förbikopplingsfällans dynamik
 
-Detta appendix presenterar det formella dynamiska system som ligger till grund för Simulering A (avsnitt 6.1). Det specificerar ekvationerna, identifierar systemets fixpunkter, analyserar deras stabilitet och härleder det bifurkationsvillkor under vilket en solnedgångskopplad förbikoppling undkommer den lågprestations‑attraktor som fångar en permanent förbikoppling.
+Detta appendix presenterar det formella dynamiska system som ligger till grund för Simulering A (avsnitt 6.1). Det specificerar ekvationerna, identifierar systemets fixpunkter, analyserar deras stabilitet och härleder det villkor under vilket en solnedgångskopplad förbikoppling undkommer den lågprestations‑attraktor som fångar en permanent förbikoppling.
 
 ## B.1 Tillståndsvariabler och parametrar
 
@@ -20,10 +20,10 @@ Ytterligare parametrar är:
 
 - α: naturlig takt med vilken dysfunktion fördjupas när den lämnas okontrollerad (logistisk tillväxtparameter).
 - *K*_R: förstärkning av reformtryck med avseende på synlig dysfunktion.
-- *c*_syn: synlighetskoefficient — graden till vilken förbikopplingen maskerar grundens dysfunktion från politisk observation.
+- *c*_syn: maskeringskoefficient — graden till vilken förbikopplingen maskerar grundens dysfunktion från politisk observation.
 - γ: effektivitet av investering i förbikopplingens expansion.
 - δ: avklingningstakt för förbikopplingskapacitet (institutionell entropi).
-- *c*_solnedgång: kopplingsstyrka introducerad av solnedgångsvillkoret (avsnitt B.4).
+- *c*_solnedgång: hur mycket av maskeringen som solnedgången tar bort (avsnitt B.4), 0 ≤ *c*_solnedgång ≤ *c*_syn.
 
 ## B.2 Det permanenta förbikopplingssystemet
 
@@ -65,11 +65,25 @@ Ekvation (B.6) kan arrangeras om till:
 
 *B* = (γ · *R*_B · (1 − *c*_tak · *D*)) / (δ · (1 − *c*_tak · *D*) + γ · *R*_B)  (B.8)
 
-Systemet medger således en familj av inre fixpunkter bestämda av skärningen mellan (B.7) och (B.8).
+Systemet har således sina inre fixpunkter där (B.7) och (B.8) möts.
+
+**Det finns som mest en, och den går att hitta exakt.** Enligt (B.8) sjunker *B* när *D* stiger. Skillnaden mellan de två leden i (B.7), α · (1 − *D*) − β · *K*_R · (1 − *c*_syn · *B*(*D*)), sjunker därför hela vägen från *D* = 0 till *D* = 1 och kan vara noll som mest en gång. Vid *D* = 0 stannar förbikopplingen vid
+
+*B*₀ = γ · *R*_B / (δ + γ · *R*_B)
+
+och den inre fixpunkten finns precis när
+
+α `>` β · *K*_R · (1 − *c*_syn · *B*₀)  (B.8a)
+
+det vill säga när dysfunktionen växer snabbare än det som ännu syns av den driver på reformen. Om olikheten går åt andra hållet läker grunden med förbikopplingen på plats. Utan förbikoppling är villkoret för läkning helt enkelt β · *K*_R `>` α. *Fällan* i strikt mening är området mellan de två, där grunden skulle ha läkt utan förbikopplingen men inte läker med den:
+
+β · *K*_R · (1 − *c*_syn · *B*₀) `<` α `<` β · *K*_R  (B.8b)
+
+Två saker följer. Om *c*_syn = 0, en förbikoppling som inte döljer något, är området tomt och det finns ingen fälla. Och eftersom det bara finns ett ställe att hamna på är en permanent förbikoppling ingen fälla i den meningen att startpunkten avgör; systemet dras dit varifrån det än börjar.
 
 **Fällans jämviktsläge.**
 
-Vi är intresserade av den regim där förbikopplingen är välutvecklad och grunden är måttligt till allvarligt dysfunktionell. Betrakta fallet där *c*_syn är stor — förbikopplingen maskerar dysfunktion väsentligt — och *c*_tak är måttlig — förbikopplingen är delvis men inte fullständigt begränsad av grunden. Under dessa förhållanden har systemet en stabil inre fixpunkt vid något (*D*_fälla, *B*_fälla) med följande egenskaper:
+Vi är intresserade av den regim där förbikopplingen är välutvecklad och grunden är måttligt till allvarligt dysfunktionell. Betrakta fallet där *c*_syn är stor — förbikopplingen maskerar dysfunktion väsentligt — och *c*_tak är måttlig — förbikopplingen är delvis men inte fullständigt begränsad av grunden. När (B.8a) gäller har systemet en inre fixpunkt vid något (*D*_fälla, *B*_fälla) med följande egenskaper:
 
 - *D*_fälla `>` 0: grunden förblir dysfunktionell.
 - *B*_fälla är betydande: förbikopplingen tillhandahåller meningsfull tjänsteleverans.
@@ -80,51 +94,45 @@ Detta är förbikopplingsfällan: ett stabilt jämviktsläge där förbikoppling
 
 **Stabilitet.**
 
-Jacobianen av systemet (B.1)–(B.4) evaluerad vid fällans jämviktsläge bestämmer lokal stabilitet. Utan att reproducera den fullständiga algebraiska härledningen är egenvärdena typiskt sett innanför enhetscirkeln när α är måttlig, *c*_syn är stor och γ · *R*_B är liten i förhållande till δ. Intuitionen är okomplicerad: en stark maskeringseffekt (*c*_syn stor) säkerställer att en ökning i *B* minskar *D*_syn, vilket minskar *R*, vilket tillåter *D* att glida uppåt — en negativ återkoppling som stabiliserar jämviktsläget. En svag investeringstakt i förbikopplingen säkerställer att *B* inte växer tillräckligt snabbt för att överväldiga taket, vilket förhindrar flykt från fällan genom ren förbikopplingsexpansion.
+Jämviktsläget håller sig på plats genom en negativ återkoppling: om *B* stiger syns mindre, *R* sjunker och *D* glider uppåt, vilket åter sänker taket för *B*. I 20 000 kombinationer av parametrar blev slutpunkten densamma vare sig systemet började med lite eller mycket dysfunktion (avsnitt 6.5).
 
 ## B.3 Flykt genom exogent reformtryck
 
-Innan vi introducerar solnedgångskopplingen noterar vi att fällan också kan undkommas om en exogen chock — en kris, en skandal, en extern intervention — tillfälligt ökar synlighetskoefficienten *c*_syn eller minskar förbikopplingens maskeringseffektivitet. Detta motsvarar ett tillfälligt skifte i parameterregimen som destabiliserar fällans jämviktsläge, vilket möjliggör ett fönster under vilket reformtryck på grunden kan bryta attraktorn. Detta är den formella motsvarigheten till begreppet "policyfönster": en kris förändrar tillfälligt systemets strukturella parametrar och möjliggör reform som inte var möjlig tidigare.
+Innan vi introducerar solnedgångskopplingen noterar vi att fällan också kan undkommas om en exogen chock — en kris, en skandal, en extern intervention — tillfälligt minskar maskeringskoefficienten *c*_syn, så att mer av dysfunktionen syns. Detta motsvarar ett tillfälligt skifte i parameterregimen som destabiliserar fällans jämviktsläge, vilket möjliggör ett fönster under vilket reformtryck på grunden kan bryta attraktorn. Detta är den formella motsvarigheten till begreppet "policyfönster": en kris förändrar tillfälligt systemets strukturella parametrar och möjliggör reform som inte var möjlig tidigare.
 
 Att förlita sig på exogena chocker är emellertid ingen konstruktionsprincip. En styrningsarkitektur som endast kan reformera sig själv när kriser framtvingar frågan är just en arkitektur med låg övergångsbandbredd (avsnitt 5.1). Solnedgångskopplingen i avsnitt 4.2 är en mekanism för att *endogenisera* chocken — att göra förbikopplingens egen framgång till den utlösare som tvingar fram reform av grunden.
 
 ## B.4 Den solnedgångskopplade förbikopplingen
 
-Vi introducerar nu solnedgångskopplingen. Kopplingen är en mekanism som ökar synlighetskoefficienten *c*_syn i takt med att förbikopplingskapaciteten *B* växer, så att framgång inte undertrycker reformtryck utan förstärker det. Formellt ersätter vi den konstanta *c*_syn med en funktion:
+Vi introducerar nu solnedgångskopplingen. Kopplingen är en mekanism som sänker maskeringskoefficienten *c*_syn i takt med att förbikopplingskapaciteten *B* växer, så att framgång inte döljer det kvarvarande problemet utan visar det. (Den första versionen av detta appendix hade motsatt tecken i (B.9) och kallade *c*_syn för en synlighetskoefficient. Som den var skriven dolde solnedgången mer och fördjupade fällan.) Formellt ersätter vi den konstanta *c*_syn med en funktion:
 
-*c*_syn(*B*) = *c*_syn⁰ + *c*_solnedgång · *g*(*B* − *B*_solnedgång)  (B.9)
+*c*_syn(*B*) = *c*_syn⁰ − *c*_solnedgång · *g*(*B* − *B*_solnedgång)  (B.9)
 
-där *g*(·) är en jämn stegfunktion (t.ex. en sigmoid) som är nära noll när *B* `<` *B*_solnedgång och nära ett när *B* `>` *B*_solnedgång. Parametern *c*_solnedgång är den ytterligare synlighet som uppnås när förbikopplingen väl korsar tröskeln *B*_solnedgång, och *c*_syn⁰ är den grundläggande maskeringskoefficient som verkar innan solnedgången utlöses.
+där *g*(·) är en jämn stegfunktion (t.ex. en sigmoid) som är nära noll när *B* `<` *B*_solnedgång och nära ett när *B* `>` *B*_solnedgång. Parametern *c*_solnedgång är hur mycket av maskeringen som tas bort när förbikopplingen korsar tröskeln *B*_solnedgång, och *c*_syn⁰ är den grundläggande maskeringskoefficient som verkar innan solnedgången utlöses.
 
 Det modifierade reformtrycket blir:
 
 *R*(*t*) = *K*_R · *D*(*t*) · (1 − *c*_syn(*B*(*t*)) · *B*(*t*))  (B.10)
 
-När *B* `<` *B*_solnedgång beter sig systemet identiskt med det permanenta förbikopplingsfallet och kan slå sig till ro i fällans jämviktsläge om ett sådant existerar. När *B* överstiger *B*_solnedgång ökar den effektiva synligheten av dysfunktion kraftigt. Reformtrycket *R* stiger, vilket driver *D* nedåt. När *D* faller stiger förbikopplingstaket *B*_max(*D*), vilket tillåter *B* att expandera ytterligare. Den positiva återkopplingsslingan — högre *B* → högre *c*_syn → högre *R* → lägre *D* → högre *B*_max → högre *B* — driver systemet ut ur fällan och mot ett nytt jämviktsläge med låg *D* och hög *B*.
+När *B* `<` *B*_solnedgång beter sig systemet identiskt med det permanenta förbikopplingsfallet och kan slå sig till ro i fällans jämviktsläge om ett sådant existerar. När *B* överstiger *B*_solnedgång ökar den effektiva synligheten av dysfunktion kraftigt. Reformtrycket *R* stiger, vilket driver *D* nedåt. När *D* faller stiger förbikopplingstaket *B*_max(*D*), vilket tillåter *B* att expandera ytterligare. Den positiva återkopplingsslingan — högre *B* → lägre *c*_syn → högre *R* → lägre *D* → högre *B*_max → högre *B* — kan föra systemet ut ur fällan och mot ett nytt jämviktsläge med låg *D* och hög *B*.
 
-**Bifurkationsvillkor.**
+**Villkoret för att komma ut.**
 
-Solnedgångskopplingen producerar en kvalitativ förändring i systemets dynamik när *c*_solnedgång överstiger ett kritiskt värde *c*_solnedgång^krit. Under denna tröskel är ökningen i synlighet vid utlösarpunkten otillräcklig för att övervinna grundens tröghetsdynamik, och systemet återgår till fällans jämviktsläge även efter att *B* korsat *B*_solnedgång. Över tröskeln destabiliseras fällans jämviktsläge, och systemets enda stabila fixpunkt är högprestations‑jämviktsläget (*D* låg, *B* hög).
+Resonemanget som gav (B.8a) gäller igen, nu med den maskering som återstår efter solnedgången. Om förbikopplingen är stor nog för att solnedgången ska förbli påslagen när grunden fungerar (*B*₀ `>` *B*_solnedgång) är full funktionalitet stabil när β · *K*_R · (1 − (*c*_syn⁰ − *c*_solnedgång) · *B*₀) `>` α, vilket kan skrivas som
 
-Den kritiska tröskeln bestäms av kraftbalansen vid utlösarpunkten. Låt (*D*_fälla, *B*_fälla) vara fällans jämviktsläge för det permanenta förbikopplingssystemet. Solnedgångskopplingen förändrar den effektiva reformförstärkningen från *K*_R · (1 − *c*_syn⁰ · *B*) till *K*_R · (1 − (*c*_syn⁰ + *c*_solnedgång) · *B*) för *B* `>` *B*_solnedgång. Det ytterligare reformtrycket vid utlösarpunkten är approximativt:
+*c*_solnedgång `>` *c*_syn⁰ − (1 − α / (β · *K*_R)) / *B*₀  (B.11)
 
-Δ*R* ≈ *K*_R · *D*_fälla · *c*_solnedgång · *B*_solnedgång
+Så mycket maskering måste solnedgången minst ta bort. Om β · *K*_R är mindre än α hjälper ingen solnedgång, eftersom grunden inte skulle läka ens om allt syntes. Och om förbikopplingen i fällan aldrig når *B*_solnedgång utlöses solnedgången aldrig, hur stark den än är.
 
-För att fällan ska destabiliseras måste detta ytterligare tryck vara tillräckligt för att reducera *D* under den nivå där fällans självstabiliserande dynamik kan återställa den. Ett nödvändigt villkor är:
-
-*c*_solnedgång `>` (α · (1 − 2*D*_fälla) + δ_effektiv) / (*K*_R · *B*_solnedgång)
-
-där δ_effektiv fångar grundens tröghetsmotstånd mot förändring. Den precisa formen beror på parameteriseringen, men den strukturella poängen är att solnedgångskopplingen måste vara tillräckligt stark — den ytterligare synligheten måste vara tillräckligt stor — för att övervinna fällans stabiliserande återkoppling.
-
-**Simulering A** demonstrerar denna bifurkation genom att svepa *c*_solnedgång och kartlägga det resulterande jämviktsläget. Utdata visar övergången från ett stabilt fäll‑jämviktsläge vid låg *c*_solnedgång till ett stabilt högprestations‑jämviktsläge vid hög *c*_solnedgång, med en kritisk region där systemets öde beror på initialvillkoren och den precisa tidpunkten för utlösaren.
+Den första versionen av detta appendix gav ett annat villkor, med en ospecificerad term för tröghet, och angav att Simulering A hade bekräftat det genom att svepa *c*_solnedgång. Den publicerade koden innehåller inget sådant svep. I 20 000 kombinationer av parametrar befriar den rättade solnedgången 59 % av de fall som en permanent förbikoppling fångar (avsnitt 6.5).
 
 ## B.5 Konstruktionsimplikationer
 
 Den formella analysen ger tre villkor för att en solnedgångskopplad förbikoppling ska lyckas där en permanent förbikoppling misslyckas.
 
-För det första måste solnedgångströskeln *B*_solnedgång sättas *över* den nivå där förbikopplingen kan infångas eller reverseras av den etablerade men *under* den nivå där förbikopplingen stabiliserar fällans jämviktsläge. Om *B*_solnedgång är för låg utlöser förbikopplingen reformtryck innan den har demonstrerat tillräcklig prestanda för att bygga en politisk koalition för reform av grunden; trycket förflyktigas, och förbikopplingen avvecklas eller infångas. Om *B*_solnedgång är för hög når förbikopplingen fällans jämviktsläge och stabiliseras där, utan att någonsin utlösa solnedgången alls.
+För det första måste solnedgångströskeln *B*_solnedgång sättas *över* den nivå där förbikopplingen kan infångas eller reverseras av den etablerade men *under* den nivå där förbikopplingen stabiliserar fällans jämviktsläge. Om *B*_solnedgång är för låg utlöser förbikopplingen reformtryck innan den har demonstrerat tillräcklig prestanda för att bygga en politisk koalition för reform av grunden; trycket förflyktigas, och förbikopplingen avvecklas eller infångas. Om *B*_solnedgång är för hög stannar förbikopplingen under den, och solnedgången utlöses aldrig alls.
 
-För det andra måste kopplingsstyrkan *c*_solnedgång överstiga den kritiska tröskeln *c*_solnedgång^krit för de givna grundparametrarna. Detta innebär att solnedgångsmekanismen måste vara *institutionellt trovärdig*: den måste genuint öka synligheten av kvarvarande dysfunktion, på ett sätt som den etablerade inte kan neutralisera. En solnedgångsklausul som den etablerade kan infånga — genom att omdefiniera utlösarvillkoret, genom att ifrågasätta evidensen för förbikopplingens prestanda, eller genom att helt enkelt ignorera det legislativa mandatet — har *c*_solnedgång ≈ 0 och kommer inte att undkomma fällan.
+För det andra måste *c*_solnedgång vara tillräckligt stor för att uppfylla (B.11) för den givna grunden. Detta innebär att solnedgångsmekanismen måste vara *institutionellt trovärdig*: den måste genuint öka synligheten av kvarvarande dysfunktion, på ett sätt som den etablerade inte kan neutralisera. En solnedgångsklausul som den etablerade kan infånga — genom att omdefiniera utlösarvillkoret, genom att ifrågasätta evidensen för förbikopplingens prestanda, eller genom att helt enkelt ignorera det legislativa mandatet — har *c*_solnedgång ≈ 0 och kommer inte att undkomma fällan.
 
 För det tredje måste de grundläggande parametrarna — särskilt grundtakskoefficienten *c*_tak — tillåta förbikopplingen att nå *B*_solnedgång från första början. Om grunden är så dysfunktionell att förbikopplingstaket *B*_max(*D*) ligger under *B*_solnedgång för alla uppnåbara *D*, kan förbikopplingen aldrig utlösa solnedgången, och systemet är dömt till fällan permanent. I sådana fall måste arkitektonisk reform rikta sig direkt mot grunden (genom ett krisfönster eller en exogen chock) snarare än genom en förbikopplingsstrategi.
 

@@ -1,6 +1,6 @@
 # Appendix B: A Minimal Model of Bypass‑Trap Dynamics
 
-This appendix presents the formal dynamical system underlying Simulation A (Section 6.1). It specifies the equations, identifies the system's fixed points, analyses their stability, and derives the bifurcation condition under which a sunset‑coupled bypass escapes the low‑performance attractor that traps a permanent bypass.
+This appendix presents the formal dynamical system underlying Simulation A (Section 6.1). It specifies the equations, identifies the system's fixed points, analyses their stability, and derives the condition under which a sunset‑coupled bypass escapes the low‑performance attractor that traps a permanent bypass.
 
 ## B.1 State Variables and Parameters
 
@@ -20,10 +20,10 @@ Additional parameters are:
 
 - α: natural rate at which dysfunction deepens when unchecked (logistic growth parameter).
 - *K*_R: gain of reform pressure with respect to visible dysfunction.
-- *c*_vis: visibility coefficient — the degree to which the bypass masks substrate dysfunction from political observation.
+- *c*_vis: masking coefficient — the degree to which the bypass masks substrate dysfunction from political observation.
 - γ: effectiveness of investment in bypass expansion.
 - δ: decay rate of bypass capacity (institutional entropy).
-- *c*_sunset: coupling strength introduced by the sunset condition (Section B.4).
+- *c*_sunset: how much of the masking the sunset removes (Section B.4), 0 ≤ *c*_sunset ≤ *c*_vis.
 
 ## B.2 The Permanent Bypass System
 
@@ -65,11 +65,25 @@ Equation (B.6) can be rearranged to:
 
 *B* = (γ · *R*_B · (1 − *c*_cap · *D*)) / (δ · (1 − *c*_cap · *D*) + γ · *R*_B)  (B.8)
 
-The system thus admits a family of interior fixed points determined by the intersection of (B.7) and (B.8).
+The system thus has its interior fixed points where (B.7) and (B.8) meet.
+
+**There is at most one, and it can be found exactly.** By (B.8), *B* falls as *D* rises. The difference between the two sides of (B.7), α · (1 − *D*) − β · *K*_R · (1 − *c*_vis · *B*(*D*)), therefore falls all the way from *D* = 0 to *D* = 1, and can be zero at most once. At *D* = 0 the bypass settles at
+
+*B*₀ = γ · *R*_B / (δ + γ · *R*_B)
+
+and the interior fixed point exists precisely when
+
+α `>` β · *K*_R · (1 − *c*_vis · *B*₀)  (B.8a)
+
+that is, when dysfunction grows faster than what is still seen of it pushes reform. If the inequality goes the other way, the substrate heals with the bypass in place. Without a bypass the condition for healing is simply β · *K*_R `>` α. The *trap* in the strict sense is the range between the two, where the substrate would have healed without the bypass but does not heal with it:
+
+β · *K*_R · (1 − *c*_vis · *B*₀) `<` α `<` β · *K*_R  (B.8b)
+
+Two things follow. If *c*_vis = 0, a bypass that hides nothing, the range is empty and there is no trap. And since there is only one place to end up, a permanent bypass is not a trap in the sense that the starting point decides; the system is drawn there from anywhere.
 
 **The trap equilibrium.**
 
-We are interested in the regime where the bypass is well‑developed and the substrate is moderately to severely dysfunctional. Consider the case where *c*_vis is large — the bypass substantially masks dysfunction — and *c*_cap is moderate — the bypass is partly but not fully constrained by the substrate. Under these conditions, the system possesses a stable interior fixed point at some (*D*_trap, *B*_trap) with the following properties:
+We are interested in the regime where the bypass is well‑developed and the substrate is moderately to severely dysfunctional. Consider the case where *c*_vis is large — the bypass substantially masks dysfunction — and *c*_cap is moderate — the bypass is partly but not fully constrained by the substrate. When (B.8a) holds, the system possesses an interior fixed point at some (*D*_trap, *B*_trap) with the following properties:
 
 - *D*_trap `>` 0: the substrate remains dysfunctional.
 - *B*_trap is substantial: the bypass provides meaningful service delivery.
@@ -80,51 +94,45 @@ This is the bypass trap: a stable equilibrium in which the bypass is successful 
 
 **Stability.**
 
-The Jacobian of the system (B.1)–(B.4) evaluated at the trap equilibrium determines local stability. Without reproducing the full algebraic derivation, the eigenvalues are typically inside the unit circle when α is moderate, *c*_vis is large, and γ · *R*_B is small relative to δ. The intuition is straightforward: a strong masking effect (*c*_vis large) ensures that an increase in *B* reduces *D*_vis, which reduces *R*, which allows *D* to drift upward — a negative feedback that stabilises the equilibrium. A weak bypass investment rate ensures that *B* does not grow rapidly enough to overwhelm the ceiling, preventing escape from the trap through pure bypass expansion.
+The equilibrium holds itself in place through a negative feedback: if *B* rises, less is seen, *R* falls and *D* drifts upward, which lowers the ceiling on *B* again. In 20,000 combinations of parameters, the end point was the same whether the system started with little or much dysfunction (Section 6.5).
 
 ## B.3 Escape Through Exogenous Reform Pressure
 
-Before introducing the sunset coupling, we note that the trap can also be escaped if an exogenous shock — a crisis, a scandal, an external intervention — temporarily increases the visibility coefficient *c*_vis or reduces the masking effectiveness of the bypass. This corresponds to a temporary shift in the parameter regime that destabilises the trap equilibrium, allowing a window during which reform pressure on the substrate can break the attractor. This is the formal analogue of the "policy window" concept: a crisis temporarily changes the structural parameters of the system, making reform possible that was not possible before.
+Before introducing the sunset coupling, we note that the trap can also be escaped if an exogenous shock — a crisis, a scandal, an external intervention — temporarily reduces the masking coefficient *c*_vis, so that more of the dysfunction is seen. This corresponds to a temporary shift in the parameter regime that destabilises the trap equilibrium, allowing a window during which reform pressure on the substrate can break the attractor. This is the formal analogue of the "policy window" concept: a crisis temporarily changes the structural parameters of the system, making reform possible that was not possible before.
 
 However, reliance on exogenous shocks is not a design principle. A governance architecture that can only reform itself when crises force the issue is precisely an architecture with low transition bandwidth (Section 5.1). The sunset coupling of Section 4.2 is a mechanism for *endogenising* the shock — making the bypass's own success the trigger that forces substrate reform.
 
 ## B.4 The Sunset‑Coupled Bypass
 
-We now introduce the sunset coupling. The coupling is a mechanism that increases the visibility coefficient *c*_vis as bypass capacity *B* grows, so that success does not suppress reform pressure but amplifies it. Formally, we replace the constant *c*_vis with a function:
+We now introduce the sunset coupling. The coupling is a mechanism that lowers the masking coefficient *c*_vis as bypass capacity *B* grows, so that success does not hide the remaining problem but shows it. (The first version of this appendix had the opposite sign in (B.9) and called *c*_vis a visibility coefficient. As written, the sunset hid more and deepened the trap.) Formally, we replace the constant *c*_vis with a function:
 
-*c*_vis(*B*) = *c*_vis⁰ + *c*_sunset · *g*(*B* − *B*_sunset)  (B.9)
+*c*_vis(*B*) = *c*_vis⁰ − *c*_sunset · *g*(*B* − *B*_sunset)  (B.9)
 
-where *g*(·) is a smooth step function (e.g., a sigmoid) that is near zero when *B* `<` *B*_sunset and near one when *B* `>` *B*_sunset. The parameter *c*_sunset is the additional visibility gained once the bypass crosses the threshold *B*_sunset, and *c*_vis⁰ is the baseline masking coefficient that operates before the sunset triggers.
+where *g*(·) is a smooth step function (e.g., a sigmoid) that is near zero when *B* `<` *B*_sunset and near one when *B* `>` *B*_sunset. The parameter *c*_sunset is how much of the masking is removed once the bypass crosses the threshold *B*_sunset, and *c*_vis⁰ is the baseline masking coefficient that operates before the sunset triggers.
 
 The modified reform pressure becomes:
 
 *R*(*t*) = *K*_R · *D*(*t*) · (1 − *c*_vis(*B*(*t*)) · *B*(*t*))  (B.10)
 
-When *B* `<` *B*_sunset, the system behaves identically to the permanent bypass case and may settle into the trap equilibrium if one exists. When *B* exceeds *B*_sunset, the effective visibility of dysfunction increases sharply. Reform pressure *R* rises, driving *D* downward. As *D* falls, the bypass ceiling *B*_max(*D*) rises, allowing *B* to expand further. The positive feedback loop — higher *B* → higher *c*_vis → higher *R* → lower *D* → higher *B*_max → higher *B* — propels the system out of the trap and toward a new equilibrium with low *D* and high *B*.
+When *B* `<` *B*_sunset, the system behaves identically to the permanent bypass case and may settle into the trap equilibrium if one exists. When *B* exceeds *B*_sunset, the effective visibility of dysfunction increases sharply. Reform pressure *R* rises, driving *D* downward. As *D* falls, the bypass ceiling *B*_max(*D*) rises, allowing *B* to expand further. The positive feedback loop — higher *B* → lower *c*_vis → higher *R* → lower *D* → higher *B*_max → higher *B* — can carry the system out of the trap and toward a new equilibrium with low *D* and high *B*.
 
-**Bifurcation condition.**
+**The condition for escape.**
 
-The sunset coupling produces a qualitative change in the system's dynamics when *c*_sunset exceeds a critical value *c*_sunset^crit. Below this threshold, the increase in visibility at the trigger point is insufficient to overcome the substrate's inertial dynamics, and the system returns to the trap equilibrium even after *B* crosses *B*_sunset. Above the threshold, the trap equilibrium is destabilised, and the system's only stable fixed point is the high‑performance equilibrium (*D* low, *B* high).
+The argument that gave (B.8a) applies again, now with the masking that remains after the sunset. If the bypass is large enough for the sunset to stay on when the substrate works (*B*₀ `>` *B*_sunset), full functionality is stable when β · *K*_R · (1 − (*c*_vis⁰ − *c*_sunset) · *B*₀) `>` α, which can be written as
 
-The critical threshold is determined by the balance of forces at the trigger point. Let (*D*_trap, *B*_trap) be the trap equilibrium of the permanent bypass system. The sunset coupling alters the effective reform gain from *K*_R · (1 − *c*_vis⁰ · *B*) to *K*_R · (1 − (*c*_vis⁰ + *c*_sunset) · *B*) for *B* `>` *B*_sunset. The additional reform pressure at the trigger point is approximately:
+*c*_sunset `>` *c*_vis⁰ − (1 − α / (β · *K*_R)) / *B*₀  (B.11)
 
-Δ*R* ≈ *K*_R · *D*_trap · *c*_sunset · *B*_sunset
+The sunset must remove at least as much masking as this. If β · *K*_R is below α, no sunset helps, since the substrate would not heal even if everything were seen. And if the bypass in the trap never reaches *B*_sunset, the sunset is never triggered, however strong it is.
 
-For the trap to be destabilised, this additional pressure must be sufficient to reduce *D* below the level at which the trap's self‑stabilising dynamics can restore it. A necessary condition is:
-
-*c*_sunset `>` (α · (1 − 2*D*_trap) + δ_effective) / (*K*_R · *B*_sunset)
-
-where δ_effective captures the substrate's inertial resistance to change. The precise form depends on the parameterisation, but the structural point is that the sunset coupling must be strong enough — the additional visibility must be large enough — to overcome the trap's stabilising feedback.
-
-**Simulation A** demonstrates this bifurcation by sweeping *c*_sunset and mapping the resulting equilibrium. The output shows the transition from a stable trap equilibrium at low *c*_sunset to a stable high‑performance equilibrium at high *c*_sunset, with a critical region where the system's fate depends on the initial conditions and the precise timing of the trigger.
+The first version of this appendix gave another condition, containing an unspecified term for inertia, and stated that Simulation A had confirmed it by sweeping *c*_sunset. The published code contains no such sweep. In 20,000 combinations of parameters, the corrected sunset frees 59% of the cases that a permanent bypass traps (Section 6.5).
 
 ## B.5 Design Implications
 
 The formal analysis yields three conditions for a sunset‑coupled bypass to succeed where a permanent bypass fails.
 
-First, the sunset threshold *B*_sunset must be set *above* the level at which the bypass can be captured or reversed by the incumbent but *below* the level at which the bypass stabilises the trap equilibrium. If *B*_sunset is too low, the bypass triggers reform pressure before it has demonstrated sufficient performance to build a political coalition for substrate reform; the pressure dissipates, and the bypass is wound down or captured. If *B*_sunset is too high, the bypass reaches the trap equilibrium and stabilises there, never triggering the sunset at all.
+First, the sunset threshold *B*_sunset must be set *above* the level at which the bypass can be captured or reversed by the incumbent but *below* the level at which the bypass stabilises the trap equilibrium. If *B*_sunset is too low, the bypass triggers reform pressure before it has demonstrated sufficient performance to build a political coalition for substrate reform; the pressure dissipates, and the bypass is wound down or captured. If *B*_sunset is too high, the bypass settles below it, and the sunset is never triggered at all.
 
-Second, the coupling strength *c*_sunset must exceed the critical threshold *c*_sunset^crit for the given substrate parameters. This means the sunset mechanism must be *institutionally credible*: it must genuinely increase the visibility of remaining dysfunction, in a way the incumbent cannot neutralise. A sunset clause that the incumbent can capture — by redefining the trigger condition, by challenging the evidence of bypass performance, or by simply ignoring the legislative mandate — has *c*_sunset ≈ 0 and will not escape the trap.
+Second, *c*_sunset must be large enough to satisfy (B.11) for the given substrate. This means the sunset mechanism must be *institutionally credible*: it must genuinely increase the visibility of remaining dysfunction, in a way the incumbent cannot neutralise. A sunset clause that the incumbent can capture — by redefining the trigger condition, by challenging the evidence of bypass performance, or by simply ignoring the legislative mandate — has *c*_sunset ≈ 0 and will not escape the trap.
 
 Third, the baseline parameters — particularly the substrate ceiling coefficient *c*_cap — must permit the bypass to reach *B*_sunset in the first place. If the substrate is so dysfunctional that the bypass ceiling *B*_max(*D*) lies below *B*_sunset for all attainable *D*, the bypass can never trigger the sunset, and the system is consigned to the trap permanently. In such cases, architectural reform must target the substrate directly (through a crisis window or an exogenous shock) rather than through a bypass strategy.
 

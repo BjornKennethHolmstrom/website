@@ -23,7 +23,7 @@ where α captures the natural tendency of dysfunction to deepen when unchecked (
 
 *D*_vis(*t*) = *D*(*t*) · (1 − *c*_vis · *B*(*t*))
 
-The visibility coefficient *c*_vis determines how much the bypass masks the underlying dysfunction: as *B* increases, the visible signal of dysfunction declines even if *D* remains high.
+The masking coefficient *c*_vis determines how much the bypass masks the underlying dysfunction: as *B* increases, the visible signal of dysfunction declines even if *D* remains high.
 
 The bypass capacity evolves according to:
 
@@ -36,7 +36,7 @@ Three scenarios are compared, each with identical initial conditions (*D*(0) = 0
 
 1. **No bypass.** *B* is permanently zero; all reform pressure targets the substrate directly.
 2. **Permanent bypass.** *R*_B(*t*) is positive and constant; the bypass expands but is never coupled back to substrate reform.
-3. **Sunset-coupled bypass.** *R*_B(*t*) is positive, but when *B*(*t*) exceeds a threshold *B*_sunset, the coupling parameter *c*_vis is increased — the bypass's success is deliberately made to *increase* the visibility of remaining dysfunction, transferring pressure back to the substrate. This is the structural mechanism of Section 4.2.
+3. **Sunset-coupled bypass.** *R*_B(*t*) is positive, but when *B*(*t*) exceeds a threshold *B*_sunset, the masking coefficient *c*_vis is *lowered* — the bypass's success is deliberately made to increase the visibility of remaining dysfunction, transferring pressure back to the substrate. This is the structural mechanism of Section 4.2.
 
 **Expected outputs.**
 - *Time-series panels*: *D*(*t*), *B*(*t*), and *D*_vis(*t*) for each scenario, with distributions from the Monte Carlo ensemble.
@@ -82,7 +82,9 @@ where **Ŷ**_R and **Ŷ**_I are the noisy observations available to each control
 - *Representative trajectories*: **X**(*t*) projections for three illustrative parameter combinations (success, absorption, oscillation).
 - *Gain-ceiling confirmation*: overlay of oscillation outcomes on the **K**_R vs. 1/(τ_R · |**A**|) plane, testing whether the predicted ceiling aligns with observed instability.
 
-The critical purpose of this simulation is to discipline the formal claims of Section 2.2. If a clean threshold at Ω = 1 emerges — that is, if outcomes are predominantly *success* or *oscillation* when Ω ≥ 1 and *absorption* when Ω `<` 1, across a range of latency ratios — the heuristic inequality earns its place in the paper. If the boundary is mushy, with success and absorption interleaved in the Ω ≥ 1 region, the paper must soften its formal language and present Ω as a diagnostic indicator rather than a threshold condition. The simulation is run *before* the final version of Section 2.2 is written, not after.
+*(This is how the simulation was planned. The published code differs in several respects, listed in Section 6.5.)*
+
+The critical purpose of this simulation is to discipline the formal claims of Section 2.2. If a clean threshold at Ω = 1 emerges — that is, if outcomes are predominantly *success* or *oscillation* when Ω ≥ 1 and *absorption* when Ω `<` 1, across a range of latency ratios — the heuristic inequality earns its place in the paper. If the boundary is mushy, with success and absorption interleaved in the Ω ≥ 1 region, the paper must soften its formal language and present Ω as a diagnostic indicator rather than a threshold condition. The boundary was mushy, and Section 2.2 has been revised.
 
 ## 6.3 Simulation C: Transition-Bandwidth Race
 
@@ -113,7 +115,7 @@ Crisis management fraction evolves as:
 where *G*_crit is the constitutional unobservability threshold from Papers III and VI. When *G* ≥ *G*_crit, all capacity is consumed by crisis management, and β_effective falls to zero.
 
 **Critical thresholds.**
-- **Transition-bandwidth trap threshold** *G*_trap: the value of *G* at which β_effective falls below α (the demanded adaptation rate). Once *G* exceeds *G*_trap, the gap grows autonomously because the system can no longer adapt fast enough to close it. This threshold is reached *before* *G*_crit whenever α `>` 0 and *c*_coupling `>` 0.
+- **Transition-bandwidth trap threshold** *G*_trap: the value of *G* at which β_effective falls below α (the demanded adaptation rate). Once *G* exceeds *G*_trap, the gap grows autonomously because the system can no longer adapt fast enough to close it. Solving for it gives *G*_trap = (1 − α/β_nominal) / *c*_coupling. It exists only when β_nominal `>` α; a system that is slower than that loses ground from the beginning. When it exists it is never above *G*_crit, since β_effective is zero there.
 - **Dissolution threshold** *G*_crit: the value at which the system's observation channels become constitutionally uninformative. This is the point of no perceptual return; before it, the system can still see that it is failing; after it, the failure itself becomes invisible.
 
 The two-threshold structure — *G*_trap `<` *G*_crit — is the simulation's central prediction. A system crosses *G*_trap first, losing the capacity for peaceful self-redesign while still appearing operationally functional. *G*_crit follows later, and dissolution is by then inevitable.
@@ -139,7 +141,35 @@ All simulations share a set of commitments that reflect the series' epistemic st
 
 Each simulation uses Monte Carlo replication: 100 independent seeds for Simulations A and C, and 50 seeds per grid cell for Simulation B (given the larger parameter sweep, to keep computation tractable). Results are reported as distributions (median, interquartile range) rather than single-run trajectories. Each simulation includes at least one parameter-sweep heatmap that demonstrates the robustness of the qualitative result across a plausible range of parameter values.
 
-The simulations are not calibrated to empirical data. They are theoretical instruments whose parameters are illustrative rather than estimated. The paper does not claim that the specific numerical thresholds — the precise value of *G*_trap, the exact latency ratio at which oscillation occurs — transfer to any real governance system. The claim is that the *qualitative patterns* — the stable attractor under a permanent bypass, the phase transition around Ω = 1, the two-threshold trap — are structural consequences of the modelled mechanisms and should be observable in any system that instantiates those mechanisms with sufficient fidelity. Whether real governance systems do instantiate them, and with what parameter values, is the empirical question the measurement framework of Paper VIII is designed to address.
+The simulations are not calibrated to empirical data. They are theoretical instruments whose parameters are illustrative rather than estimated. The paper does not claim that the specific numerical thresholds — the precise value of *G*_trap, the exact latency ratio at which oscillation occurs — transfer to any real governance system. The claim is that the *qualitative patterns* — the stable attractor under a permanent bypass that hides the problem, the two-threshold trap — are structural consequences of the modelled mechanisms and should be observable in any system that instantiates those mechanisms with sufficient fidelity. Whether real governance systems do instantiate them, and with what parameter values, is the empirical question the measurement framework of Paper VIII is designed to address.
+
+## 6.5 Results, and What They Rest On
+
+This section was added in December 2026. The table for Simulation A comes from [`paper_nine_again.py`](https://github.com/BjornKennethHolmstrom/coupling-lab/blob/main/model/paper_nine_again.py) in the Institutional Coupling Lab, a short version of the published model with 200 seeds. The other numbers come from the published scripts and from `paper_ix_assumption_checks.py` in the companion repository, which turns the assumptions on and off.
+
+The published code is not identical to the plans above. Simulation A runs for 500 steps from a dysfunction of 0.8, with 75 seeds; its dysfunction grows by a constant amount instead of by itself; and its sunset closes the bypass while reform is pushed 2.5 times as hard. Simulation B has ten dimensions instead of four and no class for oscillation. Simulation C lets the capacity for reform be used up and grow back, with 60 seeds.
+
+**Simulation A, as published.** Dysfunction at the end, and how well things work (0 to 1, the median at the end and the average over the whole run):
+
+| | Dysfunction | Works, end | Works, average |
+|---|---|---|---|
+| No bypass | 0.26 | 0.74 | 0.67 |
+| Permanent bypass | 0.38 | 0.65 | 0.61 |
+| Sunset at 45%, as published | 0.17 | 0.83 | 0.77 |
+| Sunset, without the 2.5 times harder push | 0.26 | 0.74 | 0.67 |
+| Permanent bypass that works well regardless | 0.47 | 0.80 | 0.77 |
+| Permanent bypass that hides nothing | 0.26 | 0.75 | 0.70 |
+
+The bypass trap appears as described. It is a different resting point rather than one of two between which the starting point decides. It disappears when the bypass hides nothing, it turns into a gain when the bypass works well regardless of the substrate, and the sunset's success comes from the assumed harder push.
+
+**Appendix B, solved for 20,000 combinations of parameters.** Without a bypass the substrate heals in 77% of them, and with a permanent bypass in 57%. Of the cases that heal without a bypass, 26% are trapped by one. The sunset as first written made dysfunction worse in 53% of the combinations and better in none. With the sign corrected it frees 59% of the trapped; the rest are not freed, nearly always because too little is made visible to satisfy (B.11). A bypass that hides nothing heals in the same cases as no bypass.
+
+**Simulation B.** With a reform that covers 8 of 10 dimensions, the final quality of the architecture falls steadily, from 0.76 when the incumbent watches one dimension to 0.23 when it watches all ten. Nothing special happens at Ω = 1. Where the two meet, the outcome is set by their relative strength: with Ω = 0.8, quality ranges from 0.24 when reform is a quarter as strong as the incumbent to 0.72 when it is eight times as strong. The effect of latency comes from an assumed boost to the faster side. Without it, a latency ratio anywhere from 0.13 to 1 gives the same result (0.49). The clearest finding is the simplest one: reform goes through on the dimensions that nobody defends.
+
+**Simulation C.** The locked regime uses up its capacity for reform after about 30 steps, at *G* ≈ 0.61, and collapses about a hundred steps later. But its point of no return is a gap of 0.04, and it started at 0.30: it was lost before the simulation began. The bypass-heavy system starts just below its own point (0.34) and recovers, unless demand accelerates. The federation could recover from a gap of up to 1.7. If crises did not crowd out reform, neither of the last two would have a point of no return at all.
+
+![Three panels. Left: the real problem heals in 77 percent of combinations without a bypass, 57 with a permanent one, 44 with the sunset as first written and 69 with the sign corrected. Middle: architecture quality rises with the strength of reform both when omega is 0.8 and when it is 1.6. Right: the gap of the locked regime grows from the start and passes the published point at step 34, far above its point of no return.](/working-papers/images/political-economy-of-requisite-governance/paper_ix_assumption_checks.png)
+*Left:* how often the substrate heals in the equations of Appendix B, over 20,000 combinations. *Middle:* final quality in Simulation B by how strong the reform is, for two values of Ω. *Right:* Simulation C without noise; the dot marks the moment that the first version reported.
 
 ---
 

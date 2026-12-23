@@ -17,13 +17,15 @@ The bypass reduces *visible* dysfunction — the signal that creates political p
 
 The dynamics are:
 
-**D**(*t*+1) = **D**(*t*) + α · (1 − **D**_vis(*t*)) − β · **R**(*t*)
+**D**(*t*+1) = **D**(*t*) + α · **D**(*t*) · (1 − **D**(*t*)) − β · **R**(*t*)
 
-**B**(*t*+1) = **B**(*t*) + γ · **R**_B(*t*) · (1 − **B**(*t*)/**B**_max(**D**(*t*)))
+**B**(*t*+1) = **B**(*t*) + γ · **R**_B(*t*) · (1 − **B**(*t*)/**B**_max(**D**(*t*))) − δ · **B**(*t*)
 
 where **R**(*t*) is reform effort directed at the substrate, **R**_B(*t*) is effort directed at expanding the bypass, and **B**_max(**D**) is a decreasing function: the more dysfunctional the substrate, the lower the ceiling on bypass effectiveness. The trap is the equilibrium at which **B** is high enough to suppress **D**_vis to politically tolerable levels, but **D** remains high enough that **B**_max(**D**) is well below the performance of a genuinely reformed architecture. The system is stuck: the bypass is too successful to abandon but too constrained to solve the underlying problem.
 
-Simulation A (Part VI) demonstrates this equilibrium and its dependence on the coupling between **B**_max and **D**. The critical escape condition is a *sunset coupling*: a mechanism that transfers pressure back to the substrate as the bypass’s own performance improves, so that **B** and **D** are not independent but linked through a commitment that the bypass will either force reform of the substrate or wind down. That mechanism is developed in Section 4.2.
+**When the trap exists.** Three things have to come together (Appendix B). The dysfunction must grow by itself when nobody acts (α above zero). The bypass must hide it, so that less of it is seen. And what is still seen must push reform less than the dysfunction grows. If any of the three is missing, the substrate heals with the bypass in place, just as it would without it. In particular, a bypass that hides nothing is no trap, however large it becomes. The trap also stops being a loss when the bypass works well regardless of the substrate: people are then better served with it than without it, even though the substrate is never repaired (Section 6.5).
+
+One way out is a *sunset coupling*: a mechanism that transfers pressure back to the substrate as the bypass’s own performance improves, so that **B** and **D** are not independent but linked through a commitment that the bypass will either force reform of the substrate or wind down. That mechanism is developed in Section 4.2.
 
 ## 3.2 The Legibility Problem
 
@@ -71,6 +73,6 @@ Escape from this trap requires one of two structural changes to the transmission
 
 ---
 
-These three traps — bypass, legibility, incentive‑compatibility — are not independent. They interact. The bypass trap and the legibility trap reinforce each other: the bypass reduces visible dysfunction, which narrows the reform coalition’s observation matrix, which makes the remaining dysfunction harder to diagnose. The legibility trap and the incentive‑compatibility trap reinforce each other: the incumbent controls the observation channels, which allows it to control what the reform coalition perceives as successful implementation, which allows it to attenuate actuation while reporting compliance. And all three traps sit within the aggregate variety and latency constraints established in Part II: a reform coalition with Ω `<` 1 is structurally incapable of escaping any of them, because it lacks the dimensional capacity to distinguish the trap from genuine progress.
+These three traps — bypass, legibility, incentive‑compatibility — are not independent. They interact. The bypass trap and the legibility trap reinforce each other: the bypass reduces visible dysfunction, which narrows the reform coalition’s observation matrix, which makes the remaining dysfunction harder to diagnose. The legibility trap and the incentive‑compatibility trap reinforce each other: the incumbent controls the observation channels, which allows it to control what the reform coalition perceives as successful implementation, which allows it to attenuate actuation while reporting compliance. And all three traps sit within the aggregate variety and latency constraints established in Part II: a reform coalition with a low Ω finds it harder to escape any of them, because it has fewer ways of telling the trap from genuine progress.
 
 Part IV now derives the design principles that correspond to each trap, specifying the structural properties that transition mechanisms must possess to break the equilibria described above. The mapping from trap to principle follows the series’ established pattern: each architectural defect is addressed by a specific structural response, and the response is load‑bearing — remove it, and the trap re‑engages.
