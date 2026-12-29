@@ -6,12 +6,33 @@
 
 	$: t = allTranslations[$language].apps;
  $: currentLang = $language; // 'en' or 'sv'
+
+	const webApps = [
+		{
+			key: 'sammaroster',
+			logo: 'logo-samma-roster.svg',
+			url: 'https://bjornkennethholmstrom.github.io/samma-roster/',
+			repo: 'https://github.com/BjornKennethHolmstrom/samma-roster'
+		},
+		{
+			key: 'epic',
+			logo: 'logo-epic.svg',
+			url: 'https://bkhsoftware.github.io/EPiC/',
+			repo: 'https://github.com/bkhsoftware/EPiC'
+		},
+		{
+			key: 'damp',
+			logo: 'logo-damp.svg',
+			url: 'https://bkhsoftware.github.io/DaMP/',
+			repo: 'https://github.com/bkhsoftware/DaMP'
+		}
+	] as const;
 </script>
 
 <SEO
 	title={t.meta.title}
 	description={t.meta.description}
-	keywords={'apps, tools, timetracker, tito, conceptexplorer, open source'}
+	keywords={'apps, tools, timetracker, tito, conceptexplorer, damp, meal planner, epic, home exercise, samma röster, voting methods, open source'}
 />
 
 <PageHero title={t.hero.title} subtitle={t.hero.subtitle} />
@@ -110,6 +131,46 @@
        </a>
      </div>
    </div>
+			{#each webApps as app (app.key)}
+				<div
+					class="flex flex-col rounded-lg border border-[var(--color-separator)] bg-[var(--color-card-bg)] shadow-md"
+				>
+					<div class="flex-grow p-6">
+						<img
+							src="/apps/images/{app.logo}"
+							alt="{t[app.key].title} logo"
+							class="mb-4 h-12 w-auto rounded-lg"
+						/>
+						<h3 class="text-2xl font-semibold text-[var(--color-card-text)]">
+							{t[app.key].title}
+						</h3>
+						<p class="mt-2 text-[var(--color-card-text)] opacity-80">
+							{t[app.key].tagline}
+						</p>
+					</div>
+					<div
+						class="flex flex-wrap gap-4 rounded-b-lg border-t border-[var(--color-separator)] bg-[var(--color-page-bg)] p-4"
+					>
+						<a
+							href={app.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="rounded-md bg-amber-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-amber-700"
+						>
+							{t.visitOnline}
+						</a>
+						<a
+							href={app.repo}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="rounded-md bg-slate-500/20 px-4 py-2 text-sm font-medium text-[var(--color-page-text)] transition-colors hover:bg-slate-500/30"
+						>
+							{t.viewOnGithub}
+						</a>
+					</div>
+				</div>
+			{/each}
+
 			<div
 				class="flex flex-col rounded-lg border border-[var(--color-separator)] bg-[var(--color-card-bg)] shadow-md"
 			>

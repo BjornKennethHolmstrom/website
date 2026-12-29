@@ -36,6 +36,21 @@ export const appsTranslations = {
      title: 'ECHO',
      tagline: 'An instrument that measures whether the observers you rely on — AI models, experts, indicators — are genuinely independent, or just echoing each other.'
    },
+			sammaroster: {
+				title: 'Same Ballots',
+				tagline:
+					'Twenty-five neighbours have voted on what their yard should become. Count the same ballots in six different ways and watch the winner change.'
+			},
+			epic: {
+				title: 'EPiC',
+				tagline:
+					'Five to fifteen minutes of movement at home, with animated figures and no equipment to buy. Each session becomes a stripe in a rag rug.'
+			},
+			damp: {
+				title: 'DaMP',
+				tagline:
+					'A meal planner that starts from what a body needs, then lets your values choose: climate, cost, time and season. You cook only on the evenings you want to.'
+			},
 			tito: {
 				title: 'TiTo Time Tracker',
 				tagline:
@@ -184,6 +199,21 @@ conceptexplorerDetail: {
      title: 'ECHO',
      tagline: 'Ett instrument som mäter om observatörerna du förlitar dig på — AI-modeller, experter, indikatorer — verkligen är oberoende, eller bara ekar varandra.'
    },
+			sammaroster: {
+				title: 'Samma röster',
+				tagline:
+					'Tjugofem grannar har röstat om vad gården ska bli. Räkna samma röster på sex olika sätt och se hur vinnaren ändras.'
+			},
+			epic: {
+				title: 'EPiC',
+				tagline:
+					'Fem till femton minuters rörelse hemma, med animerade figurer och utan att köpa någon utrustning. Varje pass blir en rand i en trasmatta.'
+			},
+			damp: {
+				title: 'DaMP',
+				tagline:
+					'En matplanerare som utgår från vad kroppen behöver och sedan låter dina värderingar välja: klimat, kostnad, tid och säsong. Du lagar mat bara de kvällar du vill.'
+			},
 			tito: {
 				title: 'TiTo Time Tracker',
 				tagline: 'En enkel och effektiv webbapplikation för att spåra tid spenderad på olika projekt.'
