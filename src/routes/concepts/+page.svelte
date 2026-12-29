@@ -12,7 +12,6 @@
 			'BeSAI',
 			'CommuniTree',
 			'CosmicSyncCore',
-			'EPiC',
 			'ESP',
 			'FUNTIME',
 			'HeaRTS',
@@ -23,7 +22,7 @@
 			'UST',
 			'Z_inf'
 		],
-		bkh: ['COSMOS', 'DaMP', 'HuGeVisiON', 'MOWED']
+		bkh: ['COSMOS', 'HuGeVisiON', 'MOWED']
 	} as const;
 </script>
 
