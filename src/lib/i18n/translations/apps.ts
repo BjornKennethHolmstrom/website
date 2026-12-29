@@ -41,6 +41,11 @@ export const appsTranslations = {
 				tagline:
 					'Twenty-five neighbours have voted on what their yard should become. Count the same ballots in six different ways and watch the winner change.'
 			},
+			rpgme: {
+				title: 'RPGme',
+				tagline:
+					'A character sheet for real life: your abilities, companions and quests, with the story behind each one. Fill in your own, or one for a friend to give away.'
+			},
 			epic: {
 				title: 'EPiC',
 				tagline:
@@ -203,6 +208,11 @@ conceptexplorerDetail: {
 				title: 'Samma röster',
 				tagline:
 					'Tjugofem grannar har röstat om vad gården ska bli. Räkna samma röster på sex olika sätt och se hur vinnaren ändras.'
+			},
+			rpgme: {
+				title: 'RPGme',
+				tagline:
+					'Ett rollformulär för verkliga livet: dina förmågor, följeslagare och uppdrag, med berättelsen bakom. Fyll i ditt eget, eller ett åt en vän att ge bort.'
 			},
 			epic: {
 				title: 'EPiC',

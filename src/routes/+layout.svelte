@@ -3,6 +3,7 @@
 	import '../app.css';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import Nearby from '$lib/components/Nearby.svelte';
 	import { restoreLanguage } from '$lib/stores/languageStore.ts';
 	import { theme } from '$lib/stores/themeStore.ts';
 
@@ -45,6 +46,7 @@
 				{@render children()}
 			</div>
 		{/key}
+		<Nearby />
 	</main>
 
 	<Footer />

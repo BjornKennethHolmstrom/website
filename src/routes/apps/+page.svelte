@@ -15,6 +15,12 @@
 			repo: 'https://github.com/BjornKennethHolmstrom/samma-roster'
 		},
 		{
+			key: 'rpgme',
+			logo: 'logo-rpgme.svg',
+			url: 'https://bjornkennethholmstrom.github.io/RPGme/',
+			repo: 'https://github.com/BjornKennethHolmstrom/RPGme'
+		},
+		{
 			key: 'epic',
 			logo: 'logo-epic.svg',
 			url: 'https://bkhsoftware.github.io/EPiC/',
@@ -32,7 +38,7 @@
 <SEO
 	title={t.meta.title}
 	description={t.meta.description}
-	keywords={'apps, tools, timetracker, tito, conceptexplorer, damp, meal planner, epic, home exercise, samma röster, voting methods, open source'}
+	keywords={'apps, tools, timetracker, tito, conceptexplorer, damp, meal planner, epic, home exercise, samma röster, voting methods, rpgme, character sheet, open source'}
 />
 
 <PageHero title={t.hero.title} subtitle={t.hero.subtitle} />

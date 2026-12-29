@@ -168,6 +168,14 @@
 		</div>
 
 		<div class="flex items-center gap-4">
+			<a
+				href="/map"
+				onclick={closeMobileMenu}
+				class="text-sm font-semibold text-[var(--color-page-text)] underline decoration-amber-500 decoration-2 underline-offset-4 transition-colors hover:text-[var(--color-page-accent)]"
+			>
+				{$t.navMap}
+			</a>
+
 			<button
 				onclick={toggleLanguage}
 				class="text-sm font-medium uppercase text-[var(--color-page-accent)] transition-opacity hover:opacity-80"
