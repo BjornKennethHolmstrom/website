@@ -22,7 +22,7 @@ export const appsTranslations = {
 			// --- App Cards ---
    theward: {
      title: 'The Ward',
-     tagline: 'A hospital-operations puzzle in two lenses: the institutions that read as wasteful overhead on the dashboard are the ones that absorb the crisis it can&rsquo;t see coming. Build them before you know why. You\'ll likely lose a few times before it clicks.'
+     tagline: "A hospital-operations puzzle in two lenses: the institutions that read as wasteful overhead on the dashboard are the ones that absorb the crisis it can't see coming. Build them before you know why. You\'ll likely lose a few times before it clicks."
    },
    threelenses: {
      title: 'Three Lenses',
