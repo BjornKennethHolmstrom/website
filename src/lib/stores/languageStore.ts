@@ -30,13 +30,15 @@ function getInitialLanguage(): 'en' | 'sv' {
 	return 'en';
 }
 
-// 3. Set the initial value of the store
-const initialLang = getInitialLanguage();
-export const language = writable<'en' | 'sv'>(initialLang);
+// 3. Always start in English, like the prerendered pages. Svelte does not correct
+// {@html} text that differs from the prerendered page, so the saved language is
+// applied by restoreLanguage() once the page is ready.
+export const language = writable<'en' | 'sv'>('en');
 
-// 4. Create a subscription that saves to localStorage on change
-if (isBrowser) {
-	language.subscribe((value) => {
+// 4. Switch to the saved language, and from then on save every change
+export function restoreLanguage() {
+	language.set(getInitialLanguage());
+	return language.subscribe((value) => {
 		window.localStorage.setItem('language', value);
 	});
 }

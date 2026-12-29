@@ -58,6 +58,8 @@ export const coreTranslations = {
 
 		// Clusters
 		clusterSystems: 'Planetary & Societal Systems',
+		clusterPeace: 'Peace & Coexistence',
+		clusterPeaceIntro: 'Explorations of how we can move beyond war and learn to live peacefully across our differences.',
 		clusterAwareness: 'The Awareness Quartet',
   clusterPersonal: 'Personal Spaces & Labs',
 		clusterLibrary: 'Writings & Research',
@@ -294,6 +296,10 @@ export const coreTranslations = {
 		cosmicTagline: 'P2P infrastructure for digital sovereignty and data privacy.',
 		spheresTitle: 'SharedSpheres',
 		spheresTagline: 'Prototype for integral social connection and growth.',
+		peaceTitle: 'peace',
+		peaceTagline: 'Understanding armed conflict, exploring paths beyond war, and finding meaningful ways to contribute to peace.',
+		faithForPeaceTitle: 'Faith for Peace',
+		faithForPeaceTagline: 'Exploring wisdom, dialogue and peaceful coexistence across religious, spiritual and secular worldviews.',
 		spiralizeTitle: 'Spiralize.org',
 		spiralizeTagline: 'Explore Spiral Dynamics and consciousness development.',
 		nondualizeTitle: 'Nondualize.org',
@@ -559,6 +565,8 @@ export const coreTranslations = {
 
 		// Clusters
 		clusterSystems: 'Planetära och samhälleliga system',
+		clusterPeace: 'Fred och samexistens',
+		clusterPeaceIntro: 'Om hur vi kan ta oss bortom krig och lära oss att leva fredligt med våra olikheter.',
 		clusterAwareness: 'Medvetandets kvartett',
   clusterPersonal: 'Personliga rum och labb',
 		clusterLibrary: 'Skrifter och forskning',
@@ -794,6 +802,10 @@ export const coreTranslations = {
 		cosmicTagline: 'P2P-infrastruktur för digital suveränitet och dataintegritet.',
 		spheresTitle: 'SharedSpheres',
 		spheresTagline: 'Prototyp för integral social gemenskap och utveckling.',
+		peaceTitle: 'peace',
+		peaceTagline: 'Att förstå väpnade konflikter, utforska vägar bortom krig och hitta meningsfulla sätt att bidra till fred.',
+		faithForPeaceTitle: 'Faith for Peace',
+		faithForPeaceTagline: 'Visdom, dialog och fredlig samexistens mellan religiösa, andliga och sekulära livsåskådningar.',
 		spiralizeTitle: 'Spiralize.org',
 		spiralizeTagline: 'Utforska Spiral Dynamics och medvetandeutveckling.',
 		nondualizeTitle: 'Nondualize.org',

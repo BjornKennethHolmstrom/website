@@ -12,6 +12,10 @@
 		resources: 'Läs och spara',
 		resourceText: 'Ladda ned texterna som PDF eller läs en kort introduktion.',
 		brief: 'Läs introduktionen',
+		related: 'Närliggande initiativ',
+		relatedText: 'Två självständiga projekt, äldre än den här filosofin, som utforskar hur medkänsla, rättvisa och respekt för människovärdet kan ta form i våra relationer och vårt gemensamma liv.',
+		peace: 'Mot en värld bortom krig.',
+		faith: 'Att leva fredligt med olika tro och livsåskådning.',
 		status: 'Ett pågående filosofiskt utforskande av Björn Kenneth Holmström, utvecklat i dialog med AI-språkmodeller.'
 	} : {
 		subtitle: 'A living philosophy for individual, collective and planetary transformation.',
@@ -21,8 +25,24 @@
 		resources: 'Read and keep',
 		resourceText: 'Download the texts as PDFs or read a short introduction.',
 		brief: 'Read the introduction',
+		related: 'Related initiatives',
+		relatedText: 'Two independent projects, older than this philosophy, that explore how compassion, justice and respect for human dignity can find expression in our relationships and collective life.',
+		peace: 'Towards a world beyond war.',
+		faith: 'Living peacefully across differences in belief.',
 		status: 'An evolving philosophical exploration by Björn Kenneth Holmström, developed in dialogue with AI language models.'
 	});
+	const related = $derived([
+		{
+			title: 'peace',
+			description: text.peace,
+			url: 'https://bjornkennethholmstrom.github.io/peace/en/'
+		},
+		{
+			title: 'Faith for Peace',
+			description: text.faith,
+			url: `https://bjornkennethholmstrom.github.io/faith-for-peace/${lang === 'sv' ? 'sv' : 'en'}/`
+		}
+	]);
 	const featured = notes.filter((note) => note.slug === 'declaration' || note.slug === 'vision');
 </script>
 
@@ -76,6 +96,19 @@
 				</a></li>
 			{/each}
 		</ul>
+	</section>
+
+	<section class="heart-section heart-resources">
+		<h2>{text.related}</h2>
+		<p>{text.relatedText}</p>
+		<div class="heart-related">
+			{#each related as project (project.url)}
+				<a class="heart-feature-card" href={project.url} target="_blank" rel="noopener">
+					<span class="heart-link-title">{project.title} <span aria-hidden="true">↗</span></span>
+					<span class="heart-description">{project.description}</span>
+				</a>
+			{/each}
+		</div>
 	</section>
 	<footer class="heart-local-footer">{text.status}</footer>
 </div>

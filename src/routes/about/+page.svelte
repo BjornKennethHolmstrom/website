@@ -47,6 +47,7 @@
 		</p>
 
 		<p>{@html $t.about.exploration_projects}</p>
+		<p>{@html $t.about.exploration_peace}</p>
 
 		<!-- Approach -->
 		<h2>{$t.about.approachTitle}</h2>

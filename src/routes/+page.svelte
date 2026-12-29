@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { t } from '$lib/stores/languageStore.ts';
+	import { language, t } from '$lib/stores/languageStore.ts';
 	import SEO from '$lib/components/SEO.svelte';
 	import WelcomeGuide from '$lib/components/WelcomeGuide.svelte';
  import ResearchSeriesCarousel, { type ResearchSeries } from '$lib/components/ResearchSeriesCarousel.svelte';
@@ -108,6 +108,21 @@
 				emoji: '📘',
 				url: 'https://bjornkennethholmstrom.github.io/change-paradox-field-manual/',
 				githubUrl: 'https://github.com/BjornKennethHolmstrom/change-paradox-field-manual'
+			}
+		],
+		// peace has no Swedish version yet
+		peace: [
+			{
+				key: 'peace',
+				logo: '/logo-peace.svg',
+				url: 'https://bjornkennethholmstrom.github.io/peace/en/',
+				urlSv: 'https://bjornkennethholmstrom.github.io/peace/en/'
+			},
+			{
+				key: 'faithForPeace',
+				logo: '/logo-faith-for-peace.svg',
+				url: 'https://bjornkennethholmstrom.github.io/faith-for-peace/en/',
+				urlSv: 'https://bjornkennethholmstrom.github.io/faith-for-peace/sv/'
 			}
 		],
   architecture: [
@@ -564,6 +579,39 @@
 			</div>
 		</div>
 
+
+		<!-- Peace & Coexistence -->
+		<div>
+			<h2 class="mb-3 text-2xl font-semibold text-[var(--color-page-accent)] sm:text-3xl">
+				{$t.clusterPeace}
+			</h2>
+			<p class="mb-6 max-w-3xl text-lg opacity-80">
+				{$t.clusterPeaceIntro}
+			</p>
+			<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+				{#each projects.peace as project}
+					<a
+						href={$language === 'sv' ? project.urlSv : project.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="group relative block rounded-lg border border-[var(--color-separator)] bg-[var(--color-card-bg)] p-6 shadow-md transition-shadow hover:shadow-lg"
+					>
+						<img src={project.logo} alt="" class="mb-4 h-14 w-auto" />
+						<h3 class="text-xl font-semibold text-[var(--color-card-text)]">
+							{$t[`${project.key}Title`]}
+						</h3>
+						<p class="text-[var(--color-card-text)] opacity-80">
+							{$t[`${project.key}Tagline`]}
+						</p>
+						<div class="absolute top-4 right-4 text-[var(--color-card-text)] opacity-20 transition-opacity group-hover:opacity-60">
+							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-5 w-5">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+							</svg>
+						</div>
+					</a>
+				{/each}
+			</div>
+		</div>
 
   <!-- Country Reports -->
   <div>

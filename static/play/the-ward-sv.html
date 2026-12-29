@@ -235,8 +235,8 @@
       else btn=`<button class="ibtn ${s.active?'on':''}" ${dis} data-toggle="1">${s.active?"reserven hålls (på)":"reserven frisläppt (av)"}</button>`;
     } else {
       const r=S.review; nm="Tvärfunktionell fallgranskning";
-      if(tp){ verdict="mötesomkostnad"; vcol="var(--muted)"; lines={`Klinikertimmar i möten<br>Genomflödespåverkan: <b>negativ</b>`}; }
-      else { verdict="insatsens ryggrad"; vcol="var(--safe)"; lines={`Samordningsberedskap: <b>${Math.round(r.readiness)}%</b><br>Avgör hur väl en insats håller`}; }
+      if(tp){ verdict="mötesomkostnad"; vcol="var(--muted)"; lines=`Klinikertimmar i möten<br>Genomflödespåverkan: <b>negativ</b>`; }
+      else { verdict="insatsens ryggrad"; vcol="var(--safe)"; lines=`Samordningsberedskap: <b>${Math.round(r.readiness)}%</b><br>Avgör hur väl en insats håller`; }
       btn = r.built ? `<div class="mbar"><div class="mf" style="width:${r.readiness}%"></div></div>` :
         `<button class="ibtn" ${dis} data-build="review">upprätta &middot; ${C_REVIEW}</button>`;
     }

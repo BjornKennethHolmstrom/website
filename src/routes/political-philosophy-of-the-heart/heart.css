@@ -37,6 +37,7 @@
 .heart-downloads { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; margin-top: 1.25rem; }
 .heart-downloads a { display: flex; justify-content: space-between; align-items: center; gap: .85rem; padding: .85rem 1rem; background: var(--color-card-bg); border: 1px solid var(--heart-line); border-radius: .5rem; }
 .heart-downloads a:hover { border-color: var(--heart-accent); }
+.heart-related { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; margin-top: 1.25rem; }
 .heart-download-format { font-size: .75rem; color: var(--heart-accent); flex-shrink: 0; font-weight: 650; }
 .heart-local-footer { border-top: 1px solid var(--heart-line); padding-top: 1.5rem; font-size: .875rem; text-align: center; color: var(--heart-muted); }
 .heart-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-bottom: 1.5rem; font-size: .875rem; color: var(--heart-muted); }
@@ -70,5 +71,5 @@
 .heart-sidebar a[aria-current='page'] { color: var(--heart-accent); border-inline-start-color: var(--heart-accent); font-weight: 650; background: var(--heart-soft); }
 .heart-sidebar-intro { margin-top: .65rem; }
 @media (max-width: 900px) { .heart-groups { grid-template-columns: repeat(2,minmax(0,1fr)); } .heart-reading-grid { grid-template-columns: minmax(0, 1fr); } .heart-sidebar { position: static; max-height: none; } }
-@media (max-width: 570px) { .heart-container { padding: 1.7rem .85rem 3rem; } .heart-featured,.heart-groups,.heart-downloads { grid-template-columns: minmax(0,1fr); } .heart-section { margin-block: 2rem; } .heart-prose { font-size: 1.05rem; } }
+@media (max-width: 570px) { .heart-container { padding: 1.7rem .85rem 3rem; } .heart-featured,.heart-groups,.heart-downloads,.heart-related { grid-template-columns: minmax(0,1fr); } .heart-section { margin-block: 2rem; } .heart-prose { font-size: 1.05rem; } }
 @media print { .heart-sidebar,.heart-breadcrumb,.heart-article-footer,.heart-pdf-link { display: none; } .heart-reading-grid { display: block; } .heart-article { padding: 0; border: 0; } .heart-prose { color: #141414; } }
