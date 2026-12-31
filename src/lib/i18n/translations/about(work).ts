@@ -18,7 +18,7 @@ export const aboutTranslations = {
 
 			workTitle: 'What I’m Working On',
 			work: `Much of my current work is connected to <a href="https://globalgovernanceframeworks.org" target="_blank" rel="noopener">GlobalGovernanceFrameworks.org</a>, where I explore ways of designing more adaptive, resilient, participatory, and life-supporting systems of governance. This includes <em>Governance as Engineering</em>: an approach that treats institutional design as something that can be studied through models, evidence, simulation, experimentation, and iterative improvement.`,
-			work_projects: `Alongside this, I develop a number of smaller projects exploring related questions through different lenses, including <a href="/">Spiralize.org</a>, <a href="/">Nondualize.org</a>, <a href="/">Communize.org</a>, and <a href="/">Universalize.org</a>, as well as work connected to <a href="https://fjarilspartiet.se" target="_blank" rel="noopener">Fjärilspartiet</a>.`,
+			work_projects: `Alongside this, I develop a number of smaller projects exploring related questions through different lenses, including <a href="/">Spiralize.org</a>, <a href="/">Nondualize.org</a>, <a href="/">Communize</a>, and <a href="/">Universalize.org</a>, as well as work connected to <a href="https://fjarilspartiet.se" target="_blank" rel="noopener">Fjärilspartiet</a>.`,
 
 			approachTitle: 'How I Approach the Work',
 			approach: `I’m interested in questions that sit between disciplines. I combine systems thinking and mathematical reasoning with philosophy, science, experimentation, and lived experience. I try to remain open to being wrong, and I’m more interested in discovering what holds up under evidence, criticism, and reality than in defending a fixed worldview.`,
@@ -59,7 +59,7 @@ export const aboutTranslations = {
 
 			workTitle: 'Vad jag arbetar med',
 			work: `Mycket av mitt nuvarande arbete är kopplat till <a href="https://globalgovernanceframeworks.org" target="_blank" rel="noopener">GlobalGovernanceFrameworks.org</a>, där jag utforskar hur vi kan utforma mer adaptiva, motståndskraftiga, deltagande och livsfrämjande styrsystem. Detta inkluderar <em>Governance as Engineering</em>: ett angreppssätt där institutionell design betraktas som något som kan studeras genom modeller, evidens, simulering, experiment och iterativ förbättring.`,
-			work_projects: `Parallellt utvecklar jag ett antal mindre projekt som utforskar relaterade frågor ur olika perspektiv, bland annat <a href="/">Spiralize.org</a>, <a href="/">Nondualize.org</a>, <a href="/">Communize.org</a> och <a href="/">Universalize.org</a>, samt arbete kopplat till <a href="https://fjarilspartiet.se" target="_blank" rel="noopener">Fjärilspartiet</a>.`,
+			work_projects: `Parallellt utvecklar jag ett antal mindre projekt som utforskar relaterade frågor ur olika perspektiv, bland annat <a href="/">Spiralize.org</a>, <a href="/">Nondualize.org</a>, <a href="/">Communize</a> och <a href="/">Universalize.org</a>, samt arbete kopplat till <a href="https://fjarilspartiet.se" target="_blank" rel="noopener">Fjärilspartiet</a>.`,
 
 			approachTitle: 'Hur jag arbetar',
 			approach: `Jag är intresserad av frågor som befinner sig mellan olika discipliner. Jag kombinerar systemtänkande och matematiska resonemang med filosofi, vetenskap, experiment och levd erfarenhet. Jag försöker förbli öppen för att ha fel och är mer intresserad av att upptäcka vad som håller under evidens, kritik och verklighet än av att försvara en fast världsbild.`,

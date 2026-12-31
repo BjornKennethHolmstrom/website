@@ -31,7 +31,7 @@ This hub serves as the primary entry point for the following interconnected proj
 * **The Awareness Quartet:**
     * [Spiralize.org](https://spiralize.org)
     * [Nondualize.org](https://nondualize.org)
-    * [Communize.org](https://communize.org)
+    * [Communize](https://globalgovernanceframeworks.github.io/Communize/)
     * [Universalize.org](https://universalize.org)
 * **Personal Spaces:**
     * [Spiritualized.org](https://spiritualized.org)
