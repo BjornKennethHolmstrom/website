@@ -87,7 +87,7 @@ export const places: PlaceData[] = [
 		id: 'nature', at: [330, 890], light: '2019-04-05',
 		name: { en: 'Nature and everyday life', sv: 'Natur och vardag' },
 		about: { en: 'Walks, trees, frost, green food and days with the animals in mind.', sv: 'Promenader, träd, frost, grön mat och dagar för djurens skull.' },
-		pieces: `/creations/food /creations/photography the-mirror-of-the-earth the-spirits-the-state-cannot-hear the-violence-of-the-propeller Beyond_Separation Regenerative_Reciprocity 2018-03-26 2018-06-03 2018-10-03-walk 2018-10-03-yoga 2018-10-10 2018-11-05 2018-11-07 2018-11-08 2018-11-12 2018-11-28 2018-12-05 2018-12-07 2018-12-14 2018-12-28 2019-01-09 2019-02-17 2019-03-11 2019-03-20 2019-03-24 2019-04-05`
+		pieces: `/creations/food /creations/photography the-mirror-of-the-earth the-spirits-the-state-cannot-hear the-violence-of-the-propeller /solvarv Beyond_Separation Regenerative_Reciprocity 2018-03-26 2018-06-03 2018-10-03-walk 2018-10-03-yoga 2018-10-10 2018-11-05 2018-11-07 2018-11-08 2018-11-12 2018-11-28 2018-12-05 2018-12-07 2018-12-14 2018-12-28 2019-01-09 2019-02-17 2019-03-11 2019-03-20 2019-03-24 2019-04-05`
 	},
 	{
 		id: 'play', at: [1240, 870], light: 'samma-roster',
@@ -128,6 +128,7 @@ export const extras: { url: string; kind: Kind; app?: string; title?: Both; abou
 	{ url: '/play/the-ward.html', kind: 'app', app: 'theward', year: 2026 },
 	{ url: '/play/three-lenses.html', kind: 'app', app: 'threelenses', year: 2026 },
 	{ url: '/play/three-tickers.html', kind: 'app', app: 'threetickers', year: 2026 },
+	{ url: 'https://bjornkennethholmstrom.github.io/solvarv/', kind: 'app', app: 'solvarv', year: 2026 },
 	{ url: 'https://bjornkennethholmstrom.github.io/samma-roster/', kind: 'app', app: 'sammaroster', year: 2026 },
 	{ url: 'https://bkhsoftware.github.io/EPiC/', kind: 'app', app: 'epic', year: 2026 },
 	{ url: 'https://bkhsoftware.github.io/DaMP/', kind: 'app', app: 'damp', year: 2026 },

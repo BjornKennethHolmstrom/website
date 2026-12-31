@@ -36,6 +36,11 @@ export const appsTranslations = {
      title: 'ECHO',
      tagline: 'An instrument that measures whether the observers you rely on — AI models, experts, indicators — are genuinely independent, or just echoing each other.'
    },
+			solvarv: {
+				title: 'Solvarv',
+				tagline:
+					'The year as a wheel: the daylight where you live, the moon, and what comes back each year. Turn the hand to any day, add your own days, and print it as a poster.'
+			},
 			sammaroster: {
 				title: 'Same Ballots',
 				tagline:
@@ -222,6 +227,11 @@ conceptexplorerDetail: {
      title: 'ECHO',
      tagline: 'Ett instrument som mäter om observatörerna du förlitar dig på — AI-modeller, experter, indikatorer — verkligen är oberoende, eller bara ekar varandra.'
    },
+			solvarv: {
+				title: 'Solvarv',
+				tagline:
+					'Året som ett hjul: dagsljuset där du bor, månen och det som kommer tillbaka varje år. Vrid visaren till vilken dag du vill, lägg till dina egna dagar och skriv ut det som affisch.'
+			},
 			sammaroster: {
 				title: 'Samma röster',
 				tagline:

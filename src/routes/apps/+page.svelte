@@ -9,6 +9,12 @@
 
 	const webApps = [
 		{
+			key: 'solvarv',
+			logo: 'logo-solvarv.svg',
+			url: 'https://bjornkennethholmstrom.github.io/solvarv/',
+			repo: 'https://github.com/BjornKennethHolmstrom/solvarv'
+		},
+		{
 			key: 'sammaroster',
 			logo: 'logo-samma-roster.svg',
 			url: 'https://bjornkennethholmstrom.github.io/samma-roster/',
@@ -38,7 +44,7 @@
 <SEO
 	title={t.meta.title}
 	description={t.meta.description}
-	keywords={'apps, tools, timetracker, tito, conceptexplorer, damp, meal planner, epic, home exercise, samma röster, voting methods, rpgme, character sheet, open source'}
+	keywords={'apps, tools, timetracker, tito, conceptexplorer, damp, meal planner, epic, home exercise, samma röster, voting methods, rpgme, character sheet, solvarv, circular calendar, year wheel, open source'}
 />
 
 <PageHero title={t.hero.title} subtitle={t.hero.subtitle} />
