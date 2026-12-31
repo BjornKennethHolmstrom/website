@@ -59,7 +59,7 @@ export const appsTranslations = {
 			tito: {
 				title: 'TiTo Time Tracker',
 				tagline:
-					'A simple, efficient web application for tracking time spent on various projects.'
+					'A private time tracker with no account. Press the clock, and see where the hours went.'
 			},
 			conceptexplorer: {
 				title: 'ConceptExplorer',
@@ -81,52 +81,70 @@ export const appsTranslations = {
 					'An AutoHotKey overlay for Spotify from the early 2000s. It auto-muted commercials, fetched lyrics, and downloaded guitar tabs for the currently playing song.'
 			},
    titoDetail: {
-     meta: {
-       title: 'TiTo Time Tracker | Björn Kenneth Holmström',
-       description: 'A simple, efficient web application for tracking time spent on various projects. Free, open source, and works offline.'
-     },
-     download: 'Download TiTo 1.11.0 (ZIP file)',
-     features: {
-       title: 'Features',
-       coreUi: 'Core User Experience',
-       coreTracking: 'Core Time Tracking',
-       management: 'Time Entry Management',
-       reporting: 'Reporting & Visualization',
-       technical: 'Technical & Functional'
-     },
-     updates: {
-       title: 'Latest Updates',
-       v1110: 'Fixed time ranges for reports. Added daily report.',
-       v1100: 'Added time goals.',
-       v1090: 'Removed unnecessary pause function. Customized timer button to dark/light mode.',
-       v1082: 'Made time entries follow local timezone.',
-       v1081: 'Added dark mode. Added support for French, German and Japanese. Added icon.'
-     },
-     planned: 'Planned Features',
-     issues: 'Known Issues',
-     installation: {
-       title: 'Installation & Usage',
-       step1: 'Download the TiTo Time Tracker 1.11.0 ZIP file from the link below.',
-       step2: 'Extract the contents of the ZIP file to a location on your computer.',
-       step3: 'Open the extracted folder and locate the index.html file.',
-       step4: 'Double-click index.html to open it in your default web browser.',
-       bookmarkTitle: 'Recommended: Create a Bookmark',
-       bookmarkText: 'For quick and easy access to TiTo Time Tracker, create a bookmark in your web browser (typically by pressing Ctrl+D or Cmd+D, or by clicking the star icon in the address bar). Move the bookmark to your bookmarks bar for one-click access. This lets you open the time tracker quickly when you need it, enhancing your productivity.'
-     },
-     contributing: {
-       title: 'Contributing',
-       text: 'Feel free to suggest features via my {contactLink}. If you would like to support the project, you can {donateLink} (please write TiTo in the donation message).'
-     },
-     license: {
-       title: 'License',
-       text: 'TiTo is released under a custom license. For more information, see the LICENSE file included in the download or repo.'
-     },
-     acknowledgments: {
-       title: 'Acknowledgments',
-       text: 'Built with the help of Claude 3.5 & 4 Sonnet, an AI assistant created by Anthropic.'
-     },
-     screenshots: 'Screenshots'
-   },
+				meta: {
+					title: 'TiTo Time Tracker | Björn Kenneth Holmström',
+					description:
+						'A private time tracker that runs in the browser. Press the clock, and see where the hours went. No account, works offline, in seven languages.'
+				},
+				download: 'Download TiTo 2.0.0 (ZIP file)',
+				screenshots: {
+					time: 'TiTo with the timer running: the clock on the left, then the projects and the entries of the chosen project.',
+					overview: 'The overview in dark mode, with time per project and when during the week it was used.'
+				},
+				features: {
+					title: 'What it does',
+					items: [
+						['Timer', 'Press the clock to start and stop. It keeps counting even if you close the page or the computer.'],
+						['Projects', 'With colours, in the order you like, each with its own time goal per day, week or month.'],
+						['Entries', 'Add time by hand, change times and descriptions directly in the list, and undo what went wrong.'],
+						['Overview', 'See how the time was shared between projects, and when during the day it was used.'],
+						['Reports', 'By day, week or month, saved as CSV or Markdown, or printed and saved as PDF.'],
+						['Languages', 'English, Spanish, Swedish, Basque, French, German and Japanese.'],
+						['Private', 'Everything is saved in your own browser and sent nowhere. There are no accounts and no tracking.']
+					]
+				},
+				news: {
+					title: 'New in version 2',
+					intro:
+						'TiTo was rebuilt from the ground up in December 2026. The clock from the logo is now the start button: its hands spell T, i, T, and they show the time while the timer runs.',
+					items: [
+						'A running timer is no longer lost when the page is reloaded or closed.',
+						'Time that goes past midnight is shared between the days. Before, it was counted in full on both.',
+						'Monthly and weekly reports no longer leave out a month or the last week, which could happen with some dates. If an old report matters to you, make it again.',
+						'Charts and PDF work without a connection, and the exported file now includes time goals.',
+						'A new look, and room for phones.'
+					],
+					changelog: 'All changes'
+				},
+				upgrade: {
+					title: 'If you already use TiTo',
+					text: 'In the web version, your projects and entries are still there when you open the new one. If you use a downloaded copy, export your data from the old copy first, then import the file in the new one. Exported files from every earlier version can be imported.'
+				},
+				installation: {
+					title: 'Use it from your own computer',
+					text: 'TiTo works in the browser without any installation. If you would rather have your own copy:',
+					steps: [
+						'Download the ZIP file and extract it where you want to keep it.',
+						'Open the TiTo folder and double-click index.html.',
+						'Bookmark the page, so that it is easy to find again.'
+					],
+					note: 'The web version and your own copy keep separate data. Export and import moves it between them. Export a copy now and then in any case: if the browser is cleared, the data is gone.'
+				},
+				contributing: {
+					title: 'Contributing',
+					text: 'Suggestions and reports of mistakes are welcome through the {contactLink} or on {githubLink}. Version 2 has been tested in Chromium but not yet in Firefox or Safari, so word from there is especially useful. If you would like to support the project, you can {donateLink} (please write TiTo in the message).',
+					contact: 'contact page',
+					donate: 'donate here'
+				},
+				license: {
+					title: 'Licence',
+					text: 'TiTo is free for non-commercial use, and the source code is open to read and change under the same terms. The LICENSE file has the details.'
+				},
+				acknowledgments: {
+					title: 'Acknowledgments',
+					text: 'Built with the help of Claude, an AI assistant made by Anthropic. The typeface is Jost.'
+				}
+			},
    // --- Placeholder for ConceptExplorer (EN) ---
 conceptexplorerDetail: {
 				meta: {
@@ -226,7 +244,7 @@ conceptexplorerDetail: {
 			},
 			tito: {
 				title: 'TiTo Time Tracker',
-				tagline: 'En enkel och effektiv webbapplikation för att spåra tid spenderad på olika projekt.'
+				tagline: 'En privat tidtagare utan konto. Tryck på klockan och se vart timmarna tog vägen.'
 			},
 			conceptexplorer: {
 				title: 'ConceptExplorer',
@@ -251,51 +269,66 @@ conceptexplorerDetail: {
 				meta: {
 					title: 'TiTo Time Tracker | Björn Kenneth Holmström',
 					description:
-						'En enkel och effektiv webbapplikation för att spåra tid spenderad på olika projekt. Gratis, öppen källkod och fungerar offline.'
+						'En privat tidtagare som körs i webbläsaren. Tryck på klockan och se vart timmarna tog vägen. Inget konto, fungerar utan uppkoppling, på sju språk.'
 				},
-				download: 'Ladda ner TiTo 1.11.0 (ZIP-fil)',
+				download: 'Ladda ner TiTo 2.0.0 (ZIP-fil)',
+				screenshots: {
+					time: 'TiTo med timern igång: klockan till vänster, sedan projekten och tidsposterna för det valda projektet.',
+					overview: 'Översikten i mörkt läge, med tid per projekt och när under veckan den användes.'
+				},
 				features: {
-					title: 'Funktioner',
-					coreUi: 'Kärnanvändarupplevelse',
-					coreTracking: 'Grundläggande Tidsspårning',
-					management: 'Hantering av Tidsposter',
-					reporting: 'Rapportering och Visualisering',
-					technical: 'Tekniskt och Funktionellt'
+					title: 'Vad det gör',
+					items: [
+						['Timer', 'Tryck på klockan för att starta och stoppa. Den fortsätter att räkna även om du stänger sidan eller datorn.'],
+						['Projekt', 'Med färger, i den ordning du vill, och vart och ett med eget tidsmål per dag, vecka eller månad.'],
+						['Tidsposter', 'Lägg till tid för hand, ändra tider och beskrivningar direkt i listan, och ångra det som blev fel.'],
+						['Översikt', 'Se hur tiden fördelades mellan projekten och när på dagen den användes.'],
+						['Rapporter', 'Per dag, vecka eller månad, sparade som CSV eller Markdown, eller utskrivna och sparade som PDF.'],
+						['Språk', 'Svenska, engelska, spanska, baskiska, franska, tyska och japanska.'],
+						['Privat', 'Allt sparas i din egen webbläsare och skickas ingenstans. Det finns inga konton och ingen spårning.']
+					]
 				},
-				updates: {
-					title: 'Senaste Uppdateringar',
-					v1110: 'Fixade tidsintervall för rapporter. Lade till dagsrapport.',
-					v1100: 'Lade till tidsmål.',
-					v1090: 'Tog bort onödig pausfunktion. Anpassade timer-knapp till mörkt/ljust läge.',
-					v1082: 'Gjorde så att tidsposter följer lokal tidszon.',
-					v1081:
-						'Lade till mörkt läge. Lade till stöd för franska, tyska och japanska. Lade till ikon.'
+				news: {
+					title: 'Nytt i version 2',
+					intro:
+						'TiTo byggdes om från grunden i december 2026. Klockan i logotypen är nu startknappen: visarna stavar T, i, T, och de visar tiden medan timern går.',
+					items: [
+						'En timer som är igång försvinner inte längre när sidan laddas om eller stängs.',
+						'Tid som går över midnatt delas mellan dagarna. Tidigare räknades den fullt ut på båda.',
+						'Månads- och veckorapporter hoppar inte längre över en månad eller den sista veckan, vilket kunde hända med vissa datum. Är en gammal rapport viktig för dig, gör om den.',
+						'Diagram och PDF fungerar utan uppkoppling, och den exporterade filen har nu med tidsmålen.',
+						'Nytt utseende, som också får plats på en telefon.'
+					],
+					changelog: 'Alla ändringar'
 				},
-				planned: 'Planerade Funktioner',
-				issues: 'Kända Problem',
+				upgrade: {
+					title: 'Om du redan använder TiTo',
+					text: 'I webbversionen finns dina projekt och tidsposter kvar när du öppnar den nya. Använder du en nedladdad kopia exporterar du först dina data från den gamla och importerar sedan filen i den nya. Exporterade filer från alla tidigare versioner går att importera.'
+				},
 				installation: {
-					title: 'Installation och Användning',
-					step1: 'Ladda ner TiTo Time Tracker 1.11.0 ZIP-filen från länken nedan.',
-					step2: 'Extrahera innehållet i ZIP-filen till en plats på din dator.',
-					step3: 'Öppna den extraherade mappen och hitta filen index.html.',
-					step4: 'Dubbelklicka på index.html för att öppna den i din standardwebbläsare.',
-					bookmarkTitle: 'Rekommenderat: Skapa ett Bokmärke',
-					bookmarkText:
-						'För snabb och enkel åtkomst till TiTo Time Tracker, skapa ett bokmärke i din webbläsare (vanligtvis genom att trycka Ctrl+D eller Cmd+D, eller genom att klicka på stjärnikonen i adressfältet). Flytta bokmärket till ditt bokmärkesfält för åtkomst med ett klick. Detta låter dig öppna tidspåraren snabbt när du behöver den, vilket förbättrar din produktivitet.'
+					title: 'Använd det från din egen dator',
+					text: 'TiTo fungerar i webbläsaren utan installation. Vill du hellre ha en egen kopia:',
+					steps: [
+						'Ladda ner ZIP-filen och packa upp den där du vill ha den.',
+						'Öppna mappen TiTo och dubbelklicka på index.html.',
+						'Gör ett bokmärke av sidan, så att den är lätt att hitta igen.'
+					],
+					note: 'Webbversionen och din egen kopia har var sina data. Med export och import flyttar du mellan dem. Exportera hur som helst en kopia ibland: rensas webbläsaren försvinner allt.'
 				},
 				contributing: {
 					title: 'Bidra',
-					text: 'Föreslå gärna funktioner via min {contactLink}. Om du vill stödja projektet kan du {donateLink} (skriv gärna TiTo i donationsmeddelandet).'
+					text: 'Förslag och felrapporter är välkomna via {contactLink} eller på {githubLink}. Version 2 är testad i Chromium men ännu inte i Firefox eller Safari, så hör gärna av dig om hur det går där. Vill du stödja projektet kan du {donateLink} (skriv gärna TiTo i meddelandet).',
+					contact: 'kontaktsidan',
+					donate: 'donera här'
 				},
 				license: {
 					title: 'Licens',
-					text: 'TiTo släpps under en anpassad licens. För mer information, se LICENS-filen som ingår i nedladdningen eller repot.'
+					text: 'TiTo är fritt att använda icke-kommersiellt, och källkoden får läsas och ändras på samma villkor. Detaljerna står i filen LICENSE.'
 				},
 				acknowledgments: {
 					title: 'Tack',
-					text: 'Byggd med hjälp av Claude 3.5 & 4 Sonnet, en AI-assistent skapad av Anthropic.'
-				},
-				screenshots: 'Skärmdumpar'
+					text: 'Byggt med hjälp av Claude, en AI-assistent från Anthropic. Typsnittet heter Jost.'
+				}
 			},
 			conceptexplorerDetail: {
 				meta: {
